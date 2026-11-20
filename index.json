@@ -8,7 +8,7 @@
       "description": "亚洲男同影片，标签分类、搜索与关注度排序",
       "api": 1,
       "adult": true,
-      "repo": "jqk4388/guoapp-modules-private",
+      "repo": "wokaotianshi123/guoapp-modules-private",
       "tag": "fullboys-v0.1.0",
       "path": "fullboys",
       "sha256": {
@@ -23,7 +23,7 @@
       "description": "六个男同影片站点的分站浏览：点一个标签只加载一个站点",
       "api": 1,
       "adult": true,
-      "repo": "jqk4388/guoapp-modules-private",
+      "repo": "wokaotianshi123/guoapp-modules-private",
       "tag": "gayfusion-v0.2.3",
       "path": "gayfusion",
       "sha256": {
@@ -38,7 +38,7 @@
       "description": "欧美男同影片与片商合集，170+ 分类、排行榜与搜索",
       "api": 1,
       "adult": true,
-      "repo": "jqk4388/guoapp-modules-private",
+      "repo": "wokaotianshi123/guoapp-modules-private",
       "tag": "gaypornhot-v0.1.5",
       "path": "gaypornhot",
       "sha256": {
@@ -53,7 +53,7 @@
       "description": "日本男同影片合集，播放前需在应用内浏览器完成短链验证",
       "api": 1,
       "adult": true,
-      "repo": "jqk4388/guoapp-modules-private",
+      "repo": "wokaotianshi123/guoapp-modules-private",
       "tag": "horlover-v0.1.6",
       "path": "horlover",
       "sha256": {
@@ -68,12 +68,27 @@
       "description": "成人向竖屏短剧 · 分类 · 搜索 · 详情 · 直接取流",
       "api": 1,
       "adult": true,
-      "repo": "jqk4388/guoapp-modules-private",
+      "repo": "wokaotianshi123/guoapp-modules-private",
       "tag": "huangdou-v0.1.3",
       "path": "huangdou",
       "sha256": {
         "manifest.json": "650cdd765bb5f86e351bc13a4af118751ea88174c113a6f4b44d653be4c18241",
         "main.js": "7f189026448370563a1c467ed8f9e81e2308ca2ed9b5367c3aec42e6c7528017"
+      }
+    },
+    {
+      "id": "ikanbot",
+      "name": "爱看机器人",
+      "version": "1.0.5",
+      "description": "爱看机器人（ikanbot）——全网聚合搜索式影视源，多线路可切换",
+      "api": 1,
+      "adult": false,
+      "repo": "wokaotianshi123/guoapp-modules-private",
+      "tag": "ikanbot-v1.0.5",
+      "path": "ikanbot",
+      "sha256": {
+        "manifest.json": "9d82d8e679a28a3f39b491647784c59934fa1fc4f9980f814f874e78d8520191",
+        "main.js": "48bcfa937ab27829a3c2510c88b4d70cd97cd5fa54ecee734699d01d1e08d458"
       }
     },
     {
@@ -83,7 +98,7 @@
       "description": "日本 · 韩国 · 欧美男同影片，按分类浏览与搜索",
       "api": 1,
       "adult": true,
-      "repo": "jqk4388/guoapp-modules-private",
+      "repo": "wokaotianshi123/guoapp-modules-private",
       "tag": "javboys-v0.1.5",
       "path": "javboys",
       "sha256": {
@@ -98,7 +113,7 @@
       "description": "真人剧 · AI 剧 · 账号登录 · 自动签到 · 金币解锁",
       "api": 1,
       "adult": true,
-      "repo": "jqk4388/guoapp-modules-private",
+      "repo": "wokaotianshi123/guoapp-modules-private",
       "tag": "jise-v1.3.1",
       "path": "jise",
       "sha256": {
@@ -113,7 +128,7 @@
       "description": "男同短剧 · AI 剧 · 男同 GV · 自动找最新域名",
       "api": 1,
       "adult": true,
-      "repo": "jqk4388/guoapp-modules-private",
+      "repo": "wokaotianshi123/guoapp-modules-private",
       "tag": "languo-v1.2.0",
       "path": "languo",
       "sha256": {
@@ -128,7 +143,7 @@
       "description": "日本 JAV 男同影片，含片商与系列分类，支持搜索",
       "api": 1,
       "adult": true,
-      "repo": "jqk4388/guoapp-modules-private",
+      "repo": "wokaotianshi123/guoapp-modules-private",
       "tag": "netfuck-v0.1.4",
       "path": "netfuck",
       "sha256": {
@@ -143,7 +158,7 @@
       "description": "欧美男同影片，230 个分类与关键词搜索",
       "api": 1,
       "adult": true,
-      "repo": "jqk4388/guoapp-modules-private",
+      "repo": "wokaotianshi123/guoapp-modules-private",
       "tag": "thegay-v0.1.0",
       "path": "thegay",
       "sha256": {
