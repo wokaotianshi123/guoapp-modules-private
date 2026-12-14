@@ -1,0 +1,24 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://danbooru.donmai.us",
+  "capabilities": [
+    "search",
+    "comic"
+  ],
+  "comic": true,
+  "description": "Danbooru（danbooru.donmai.us）圖片圖集模組：熱門／評分／最新、標籤搜尋、分級篩選、單圖閱讀（需 app +149 起的漫畫閱讀器）",
+  "hostSuffixes": [
+    ".donmai.us"
+  ],
+  "hosts": [
+    "danbooru.donmai.us",
+    "cdn.donmai.us",
+    "*.donmai.us"
+  ],
+  "id": "danbooru",
+  "name": "Danbooru",
+  "runtime": "js",
+  "version": "1.0.200",
+  "image": true
+}

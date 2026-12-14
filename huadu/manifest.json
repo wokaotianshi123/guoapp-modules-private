@@ -1,0 +1,39 @@
+{
+  "adult": true,
+  "aliases": [
+    "花都",
+    "huaduys"
+  ],
+  "api": 1,
+  "baseUrl": "https://org.huaduzy.vip",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations"
+  ],
+  "description": "花都影视 · 分类视频 · 在线搜索 · 推荐与同番号版本",
+  "hosts": [
+    "huaduys.vip",
+    "www.huaduys.vip",
+    "*.huaduys.vip",
+    "*.7976.top",
+    "hdzy.cc",
+    "*.hdzy.cc",
+    "2767.org",
+    "*.2767.org",
+    "org.huaduzy.vip",
+    "*.huaduzy.vip",
+    "huaduzy.vip",
+    "hd.huadutx.net",
+    "*.huadutx.net",
+    "cdn2.hdys00.com",
+    "*.hdys00.com"
+  ],
+  "id": "huadu",
+  "name": "花都影视",
+  "runtime": "js",
+  "version": "1.0.440",
+  "browserFingerprint": true,
+  "sameCodeVersions": true,
+  "coverAlign": "right"
+}

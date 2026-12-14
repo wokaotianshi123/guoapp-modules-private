@@ -1,0 +1,35 @@
+{
+  "adult": true,
+  "aliases": [
+    "camwhoresbay.com",
+    "www.camwhoresbay.com"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://www.camwhoresbay.com",
+  "browserFetch": true,
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "CamwhoresBay 亞洲錄播：韓國／日本／中國主播錄播、排序篩選、搜尋、推薦與 MP4 播放",
+  "hostSuffixes": [
+    ".camwhoresbay.com",
+    ".cdntrex.com"
+  ],
+  "hosts": [
+    "camwhoresbay.com",
+    "www.camwhoresbay.com",
+    "*.camwhoresbay.com",
+    "cdntrex.com",
+    "*.cdntrex.com"
+  ],
+  "id": "camwhoresbay",
+  "name": "CamwhoresBay录播",
+  "runtime": "js",
+  "verifyUrl": "https://www.camwhoresbay.com/",
+  "version": "1.0.198"
+}

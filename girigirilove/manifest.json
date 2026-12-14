@@ -1,0 +1,36 @@
+{
+  "adult": false,
+  "aliases": [
+    "girigiri",
+    "anime.girigirilove.com",
+    "anime.girigirilove.icu"
+  ],
+  "api": 1,
+  "baseUrl": "https://bg.girigirilove.com",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "comic": false,
+  "coverAspect": "portrait",
+  "description": "GiriGiri愛動漫（bg.girigirilove.com）：日番／美番／劇場版／真人番劇分類篩選（排序／類型／季度／語言／改編／版本／年份）、演員、免驗證碼搜尋、搜尋建議、推薦流、首選線路 HLS 播放",
+  "hostSuffixes": [
+    ".girigirilove.com",
+    ".girigirilove.icu"
+  ],
+  "hosts": [
+    "anime.girigirilove.com",
+    "anime.girigirilove.icu",
+    "akua.girigirilove.com",
+    "bg.girigirilove.com",
+    "*.girigirilove.com",
+    "*.girigirilove.icu"
+  ],
+  "id": "girigirilove",
+  "name": "GiriGiri愛動漫",
+  "runtime": "js",
+  "version": "1.0.411"
+}

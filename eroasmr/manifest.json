@@ -1,0 +1,32 @@
+{
+  "adult": true,
+  "aliases": [
+    "eroasmr.com",
+    "www.eroasmr.com"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://eroasmr.com",
+  "browserFetch": true,
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "EroASMR 真人 ASMR 影片：最新與九大分類、排序／分類篩選、搜尋、推薦與 MP4 播放",
+  "hostSuffixes": [
+    ".eroasmr.com"
+  ],
+  "hosts": [
+    "eroasmr.com",
+    "www.eroasmr.com",
+    "*.eroasmr.com"
+  ],
+  "id": "eroasmr",
+  "name": "EroASMR",
+  "runtime": "js",
+  "verifyUrl": "https://eroasmr.com/",
+  "version": "1.0.189"
+}

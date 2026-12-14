@@ -1,0 +1,106 @@
+{
+  "id": "69shuba",
+  "name": "69書吧",
+  "version": "1.0.422",
+  "description": "69書吧（69shuba.com）小說模組：分類瀏覽、完結篩選、人氣/點擊/更新排行榜、搜尋與聯想、推薦書流、作者跳轉、書架同步與正文閱讀（站點啟用 Cloudflare，可在模組卡用瀏覽器驗證／登入）",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "novel": true,
+  "browserFetch": true,
+  "coverAspect": "portrait",
+  "baseUrl": "https://www.69shuba.com",
+  "verifyUrl": "https://www.69shuba.com/",
+  "aliases": [
+    "69shuba",
+    "69shuba.com",
+    "www.69shuba.com",
+    "69shuba.cx",
+    "69shu"
+  ],
+  "hostSuffixes": [
+    ".69shuba.com",
+    ".69shuba.cx",
+    ".cdnshu.com"
+  ],
+  "hosts": [
+    "www.69shuba.com",
+    "69shuba.com",
+    "69shuba.cx",
+    "cdn.69shuba.com",
+    "cdn.cdnshu.com",
+    "*.cdnshu.com",
+    "*.69shuba.com",
+    "*.69shuba.cx"
+  ],
+  "capabilities": [
+    "novel",
+    "search",
+    "suggestions",
+    "recommendations",
+    "rankings",
+    "cover",
+    "metadata",
+    "account",
+    "library"
+  ],
+  "rankings": [
+    {
+      "id": "69shuba-newhot",
+      "name": "人氣熱榜",
+      "description": "69書吧熱門人氣小說榜"
+    },
+    {
+      "id": "69shuba-allvisit",
+      "name": "總點擊榜",
+      "description": "69書吧總點擊排行榜"
+    },
+    {
+      "id": "69shuba-monthvisit",
+      "name": "月點擊榜",
+      "description": "69書吧本月點擊排行榜"
+    },
+    {
+      "id": "69shuba-weekvisit",
+      "name": "週點擊榜",
+      "description": "69書吧本週點擊排行榜"
+    },
+    {
+      "id": "69shuba-allvote",
+      "name": "推薦票榜",
+      "description": "69書吧總推薦排行榜"
+    },
+    {
+      "id": "69shuba-lastupdate",
+      "name": "最近更新",
+      "description": "69書吧最近更新列表"
+    },
+    {
+      "id": "69shuba-full",
+      "name": "全本完本榜",
+      "description": "69書吧已完結熱門小說"
+    }
+  ],
+  "auth": {
+    "type": "browser",
+    "bridge": true,
+    "saveMode": "manual",
+    "label": "瀏覽器登入",
+    "url": "https://www.69shuba.com/login.php"
+  },
+  "libraryKinds": [
+    {
+      "id": "bookshelf",
+      "name": "書架",
+      "style": "cover"
+    }
+  ],
+  "settings": [
+    {
+      "id": "baseUrl",
+      "label": "站點域名",
+      "type": "text",
+      "default": "https://www.69shuba.com"
+    }
+  ]
+}

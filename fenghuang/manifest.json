@@ -1,0 +1,25 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://s2etf0.fenghuangdjpop.buzz",
+  "capabilities": [
+    "search",
+    "cover",
+    "metadata"
+  ],
+  "description": "鳳凰短劇：AI 成人短劇、AI 成人漫劇、AI 劇集，全站免費 HLS 播放",
+  "hosts": [
+    "s2etf0.fenghuangdjpop.buzz",
+    "*.fenghuangdjpop.buzz",
+    "fenghuangdjpop.buzz",
+    "98jpg1.vip",
+    "*.98jpg1.vip",
+    "pic.drleao.cn",
+    "*.drleao.cn"
+  ],
+  "id": "fenghuang",
+  "name": "鳳凰短劇",
+  "runtime": "js",
+  "shortDrama": true,
+  "version": "1.0.336"
+}

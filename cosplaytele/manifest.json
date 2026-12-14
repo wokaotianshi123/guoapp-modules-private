@@ -1,0 +1,27 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://cosplaytele.com",
+  "capabilities": [
+    "search",
+    "comic",
+    "suggestions"
+  ],
+  "comic": true,
+  "description": "CosplayTele Cosplay 寫真圖集模組：熱門／最新／裸露／Ero 分類、分級與作品篩選、角色搜尋、整套寫真閱讀（需 app +149 起的漫畫閱讀器）",
+  "hostSuffixes": [
+    ".cosplaytele.com",
+    ".wp.com"
+  ],
+  "hosts": [
+    "cosplaytele.com",
+    "*.cosplaytele.com",
+    "*.wp.com"
+  ],
+  "id": "cosplaytele",
+  "name": "CosplayTele",
+  "runtime": "js",
+  "verifyUrl": "https://cosplaytele.com/",
+  "version": "1.0.204",
+  "image": true
+}

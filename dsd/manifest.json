@@ -1,0 +1,30 @@
+{
+  "adult": true,
+  "aliases": [
+    "dsd.com.se",
+    "www.dsd.com.se"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://www.dsd.com.se",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata",
+    "catalogState"
+  ],
+  "coverAlign": "right",
+  "description": "分类视频 · 在线搜索",
+  "hosts": [
+    "dsd.com.se",
+    "www.dsd.com.se"
+  ],
+  "id": "dsd",
+  "name": "帝果",
+  "runtime": "js",
+  "skipVipPrompt": true,
+  "version": "1.0.395",
+  "shortDrama": false
+}

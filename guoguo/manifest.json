@@ -1,0 +1,49 @@
+{
+  "adult": true,
+  "aliases": [
+    "果果短剧",
+    "guoguo"
+  ],
+  "api": 1,
+  "baseUrl": "https://app.ggduanju.com/",
+  "capabilities": [
+    "search"
+  ],
+  "description": "短剧/电影/电视剧/动漫 · 多线路选集",
+  "hosts": [
+    "baidu.com.ifengying.cn",
+    "cdn.power34play.vip",
+    "fffgood.com",
+    "img.bfzypic.com",
+    "img.dytt-tupian.com",
+    "img.feifeiimg.vip",
+    "img.ffzy888.com",
+    "img.picbf.com",
+    "p.bfp261112.com",
+    "p.bfvp26.com",
+    "pic.feifeixiang.com",
+    "pic3.yzzyimg.online",
+    "play.modujx17.com",
+    "super.ffzy-online6.com",
+    "tu.moduzytupian.com",
+    "tyyswimg1.com",
+    "tyyswimg2.com",
+    "tyyswimg3.com",
+    "tyyszywvod2.com",
+    "v10.baofeng10.com",
+    "vip.dytt-broadcast.com",
+    "vip.dytt-img.com",
+    "wangwangzyimg.com",
+    "wangwangzyimg1.com",
+    "wangwangzyvod.com",
+    "www.mdzypic.com",
+    "www.mdzywtupian.com",
+    "www.moduzytuuu.com",
+    "wwzycdn.10cong.com"
+  ],
+  "id": "guoguo",
+  "name": "果果短剧",
+  "runtime": "js",
+  "shortDrama": true,
+  "version": "1.0.320"
+}

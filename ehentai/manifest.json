@@ -1,0 +1,42 @@
+{
+  "adult": true,
+  "api": 1,
+  "auth": {
+    "bridge": true,
+    "saveMode": "manual",
+    "type": "browser",
+    "url": "https://forums.e-hentai.org/index.php?act=Login&CODE=00"
+  },
+  "baseUrl": "https://e-hentai.org",
+  "capabilities": [
+    "search",
+    "comic",
+    "account"
+  ],
+  "comic": true,
+  "coverAspect": "portrait",
+  "description": "E-Hentai 畫廊模組：最新／當前熱門／排行榜、分類與語言篩選、標籤語法搜尋、整本閱讀；可登入 E-Hentai 帳號（需 app +149 起的漫畫閱讀器）",
+  "hostSuffixes": [
+    ".e-hentai.org",
+    ".exhentai.org",
+    ".ehgt.org",
+    ".hath.network"
+  ],
+  "hosts": [
+    "e-hentai.org",
+    "api.e-hentai.org",
+    "forums.e-hentai.org",
+    "exhentai.org",
+    "ehgt.org",
+    "hath.network",
+    "*.e-hentai.org",
+    "*.exhentai.org",
+    "*.ehgt.org",
+    "*.hath.network"
+  ],
+  "id": "ehentai",
+  "name": "E-Hentai",
+  "runtime": "js",
+  "verifyUrl": "https://e-hentai.org/",
+  "version": "1.0.183"
+}

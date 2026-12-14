@@ -1,0 +1,36 @@
+{
+  "adult": false,
+  "api": 1,
+  "baseUrl": "https://cj.rycjapi.com",
+  "capabilities": [
+    "search",
+    "cover",
+    "metadata"
+  ],
+  "description": "短劇合集：影視天堂／量子片庫／非凡片庫／如意片庫四庫短劇聚合，最新混排、分庫瀏覽與跨庫搜尋",
+  "hosts": [
+    "caiji.dyttzyapi.com",
+    "*.dyttzyapi.com",
+    "cj.lziapi.com",
+    "*.lziapi.com",
+    "api.ffzyapi.com",
+    "*.ffzyapi.com",
+    "cj.rycjapi.com",
+    "*.rycjapi.com",
+    "dytt-tupian.com",
+    "*.dytt-tupian.com",
+    "lzp261118.com",
+    "*.lzp261118.com",
+    "feifeixiang.com",
+    "*.feifeixiang.com",
+    "ry-pic.com",
+    "*.ry-pic.com",
+    "ryzypics.com",
+    "*.ryzypics.com"
+  ],
+  "id": "duanjuhe",
+  "name": "短劇合集",
+  "runtime": "js",
+  "shortDrama": true,
+  "version": "1.0.333"
+}

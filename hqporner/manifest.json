@@ -1,0 +1,38 @@
+{
+  "adult": true,
+  "aliases": [
+    "hqporner.com",
+    "www.hqporner.com"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://hqporner.com",
+  "browserFetch": true,
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "HQPorner 成人視頻：最新／熱門榜與 64 個分類、搜尋、多畫質 MP4 播放",
+  "hostSuffixes": [
+    ".hqporner.com",
+    ".mydaddy.cc",
+    ".bigcdn.cc"
+  ],
+  "hosts": [
+    "hqporner.com",
+    "www.hqporner.com",
+    "*.hqporner.com",
+    "mydaddy.cc",
+    "*.mydaddy.cc",
+    "bigcdn.cc",
+    "*.bigcdn.cc"
+  ],
+  "id": "hqporner",
+  "name": "HQPorner",
+  "runtime": "js",
+  "verifyUrl": "https://hqporner.com/",
+  "version": "1.0.253"
+}

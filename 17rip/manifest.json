@@ -1,0 +1,51 @@
+{
+  "id": "17rip",
+  "name": "17RIP",
+  "version": "1.0.453",
+  "description": "限制级站源：AV、国产、动漫、OnlyFans、网曝门与演员合集分类浏览、搜索、推荐与在线播放",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "baseUrl": "https://17rip.com",
+  "browserFingerprint": true,
+  "hosts": [
+    "17rip.com",
+    "*.17rip.com",
+    "17rib.com",
+    "*.17rib.com",
+    "17rip.net",
+    "*.17rip.net",
+    "17rib.net",
+    "*.17rib.net",
+    "17rip.org",
+    "*.17rip.org",
+    "17rip.vip",
+    "*.17rip.vip",
+    "17rip.me",
+    "*.17rip.me",
+    "omutf.com",
+    "*.omutf.com",
+    "hwzcfz.com",
+    "*.hwzcfz.com"
+  ],
+  "aliases": [
+    "17rip.com",
+    "www.17rip.com",
+    "17rib.com",
+    "www.17rib.com"
+  ],
+  "hostSuffixes": [
+    ".17rip.com",
+    ".17rib.com",
+    ".omutf.com",
+    ".hwzcfz.com"
+  ],
+  "coverAlign": "right"
+}

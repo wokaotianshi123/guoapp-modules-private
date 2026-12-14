@@ -1,0 +1,36 @@
+{
+  "adult": true,
+  "aliases": [
+    "hgaihub.com",
+    "hgdju.com",
+    "黄瓜短剧"
+  ],
+  "api": 1,
+  "baseUrl": "https://hgaihub.com",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata",
+    "catalogState"
+  ],
+  "continuousFeed": true,
+  "description": "原创 · AI短剧 · AI魔改 · AI漫剧 · 真人短剧",
+  "hosts": [
+    "hgaihub.com",
+    "*.hgaihub.com",
+    "hgdju.com",
+    "*.hgdju.com",
+    "*.mmgbaa.cn",
+    "*.ohjzmm.cn",
+    "*.zhixunkeji.xyz",
+    "*.doudou520.online",
+    "api-hgdju.zvdumduz.cc"
+  ],
+  "id": "hgdju",
+  "name": "黃瓜短劇",
+  "runtime": "js",
+  "version": "1.0.316",
+  "shortDrama": true
+}

@@ -1,0 +1,38 @@
+{
+  "adult": true,
+  "aliases": [
+    "cam4.com",
+    "www.cam4.com"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://www.cam4.com",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "cover"
+  ],
+  "coverAspect": "landscape",
+  "description": "CAM4 公開直播間：女性／男性／跨性別／情侶分類、熱門／最多觀看／最新排序與標籤篩選、主播搜尋、HLS 直播播放",
+  "hostSuffixes": [
+    ".cam4.com",
+    ".xcdnpro.com"
+  ],
+  "hosts": [
+    "www.cam4.com",
+    "cam4.com",
+    "*.cam4.com",
+    "snapshots.xcdnpro.com",
+    "cam4-hls.xcdnpro.com",
+    "stackvaults-hls.xcdnpro.com",
+    "stackvaults-media.xcdnpro.com",
+    "*.xcdnpro.com",
+    "xcdnpro.com"
+  ],
+  "id": "cam4",
+  "live": true,
+  "livePublic": false,
+  "name": "CAM4",
+  "runtime": "js",
+  "version": "1.0.199"
+}

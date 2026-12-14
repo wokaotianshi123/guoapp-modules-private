@@ -1,0 +1,38 @@
+{
+  "adult": true,
+  "aliases": [
+    "gravurelab",
+    "gravurelab.com"
+  ],
+  "api": 1,
+  "baseUrl": "https://gravurelab.com",
+  "browserFingerprint": true,
+  "capabilities": [
+    "search",
+    "comic",
+    "suggestions",
+    "recommendations"
+  ],
+  "comic": true,
+  "coverAspect": "portrait",
+  "description": "GravureLab（gravurelab.com）：日韓華語寫真圖集、Cosplay、標籤分類與搜尋",
+  "hostSuffixes": [
+    ".gravurelab.com"
+  ],
+  "hosts": [
+    "gravurelab.com",
+    "www.gravurelab.com",
+    "*.gravurelab.com",
+    "*.fujibox.top",
+    "*.airibox.top",
+    "blogger.googleusercontent.com",
+    "*.googleusercontent.com",
+    "www.24fa.com",
+    "*.24fa.com"
+  ],
+  "id": "gravurelab",
+  "image": true,
+  "name": "GravureLab",
+  "runtime": "js",
+  "version": "1.0.441"
+}

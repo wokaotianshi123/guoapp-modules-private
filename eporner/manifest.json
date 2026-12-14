@@ -1,0 +1,32 @@
+{
+  "adult": true,
+  "aliases": [
+    "eporner.com",
+    "www.eporner.com"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://www.eporner.com",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "Eporner 官方公開 API：分類瀏覽、搜尋、HLS + MP4 多畫質播放",
+  "hostSuffixes": [
+    ".eporner.com",
+    ".eporner.net"
+  ],
+  "hosts": [
+    "www.eporner.com",
+    "eporner.com",
+    "*.eporner.com",
+    "*.eporner.net"
+  ],
+  "id": "eporner",
+  "name": "Eporner",
+  "runtime": "js",
+  "version": "1.0.255"
+}

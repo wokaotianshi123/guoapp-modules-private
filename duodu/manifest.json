@@ -1,0 +1,20 @@
+{
+  "adult": true,
+  "aliases": [
+    "多读短剧",
+    "duodu"
+  ],
+  "api": 1,
+  "baseUrl": "https://read.api.duodutek.com",
+  "capabilities": [],
+  "description": "短剧 · 甜宠/逆袭/热血/现代/古代分类",
+  "hosts": [
+    "read.api.duodutek.com",
+    "img.novel.wsljf.xyz"
+  ],
+  "id": "duodu",
+  "name": "多读短剧",
+  "runtime": "js",
+  "shortDrama": true,
+  "version": "1.0.319"
+}

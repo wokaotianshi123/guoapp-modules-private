@@ -1,0 +1,44 @@
+{
+  "id": "czzy",
+  "name": "廠長資源",
+  "version": "1.0.414",
+  "description": "廠長資源（www.4kcz.com）：最新電影／豆瓣Top250／高分影視／華語／歐美／日本／韓國／印度／俄羅斯／加拿大電影／國產劇／美劇／韓劇／日劇／番劇／劇場版分類、關鍵字搜尋與 1080P MP4 直連播放",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "comic": false,
+  "coverAspect": "portrait",
+  "baseUrl": "https://www.4kcz.com",
+  "aliases": [
+    "czzy",
+    "4kcz",
+    "cz4k",
+    "cz01",
+    "www.4kcz.com",
+    "www.cz4k.com",
+    "czzy.top"
+  ],
+  "hostSuffixes": [
+    ".4kcz.com",
+    ".cz4k.com",
+    ".czzy.top",
+    ".czzy66.com",
+    ".py1080p.com",
+    ".bytetos.com"
+  ],
+  "hosts": [
+    "www.4kcz.com",
+    "www.cz4k.com",
+    "czzy.top",
+    "*.py1080p.com",
+    "*.baidu.com",
+    "*.bytetos.com"
+  ],
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ]
+}

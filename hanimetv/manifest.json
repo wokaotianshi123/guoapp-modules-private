@@ -1,0 +1,42 @@
+{
+  "adult": true,
+  "aliases": [
+    "hanime.tv",
+    "www.hanime.tv"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://hanime.tv",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "Hanime.tv 里番：排行／熱門／最新與標籤分類、標籤／作者／排序篩選、搜尋、推薦與多畫質 HLS 播放",
+  "hostSuffixes": [
+    ".hanime.tv",
+    ".hanime-cdn.com",
+    ".freeanimehentai.net",
+    ".htv-services.com",
+    ".htv-tsukuyomi.com"
+  ],
+  "hosts": [
+    "hanime.tv",
+    "www.hanime.tv",
+    "*.hanime.tv",
+    "hanime-cdn.com",
+    "*.hanime-cdn.com",
+    "freeanimehentai.net",
+    "*.freeanimehentai.net",
+    "htv-services.com",
+    "*.htv-services.com",
+    "htv-tsukuyomi.com",
+    "*.htv-tsukuyomi.com"
+  ],
+  "id": "hanimetv",
+  "name": "Hanime.tv",
+  "runtime": "js",
+  "version": "1.0.273"
+}

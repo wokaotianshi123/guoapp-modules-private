@@ -1,0 +1,24 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://57duanju.org",
+  "capabilities": [
+    "search",
+    "cover",
+    "metadata"
+  ],
+  "description": "57短劇：成人AI短劇、連載、熱播、人氣、高分，含搜尋與 HLS/MP4 播放（轉自上游 i短剧插件）",
+  "hosts": [
+    "57duanju.org",
+    "www.57duanju.org",
+    "s.chigua.media",
+    "*.chigua.media",
+    "stream.megafile.media",
+    "*.megafile.media"
+  ],
+  "id": "duanju57",
+  "name": "57短劇",
+  "runtime": "js",
+  "version": "1.0.328",
+  "shortDrama": true
+}

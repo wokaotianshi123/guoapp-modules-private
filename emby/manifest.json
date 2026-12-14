@@ -1,0 +1,60 @@
+{
+  "adult": false,
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://emby.media",
+  "capabilities": [
+    "search",
+    "account",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata",
+    "library"
+  ],
+  "description": "连接你的 Emby / Jellyfin 服务器（在本应用的模块页登录后使用）",
+  "download": false,
+  "hosts": [
+    "*"
+  ],
+  "id": "emby",
+  "libraryKinds": [
+    {
+      "id": "favorites",
+      "name": "影片",
+      "style": "cover"
+    },
+    {
+      "id": "actors",
+      "name": "演員",
+      "style": "avatar"
+    }
+  ],
+  "name": "Emby/Jellyfin",
+  "runtime": "js",
+  "version": "1.0.287",
+  "auth": {
+    "type": "form",
+    "fields": [
+      {
+        "id": "server",
+        "label": "服务器地址",
+        "type": "text",
+        "required": true,
+        "hint": "http://192.168.1.10:8096"
+      },
+      {
+        "id": "username",
+        "label": "用户名",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "password",
+        "label": "密码（如有）",
+        "type": "password",
+        "hint": "没有密码可留空"
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://aa.dtfjefgfr.cc",
+  "capabilities": [
+    "search",
+    "cover",
+    "metadata"
+  ],
+  "description": "51短劇：AI成人短劇、51原創、AI漫劇、AI換臉、AI魔改、專題、排行榜，含搜尋與簽名 HLS 播放（轉自上游 i短剧插件）",
+  "hosts": [
+    "aa.dtfjefgfr.cc",
+    "ab.dtfjefgfr.cc",
+    "ac.dtfjefgfr.cc",
+    "*.dtfjefgfr.cc",
+    "51dj20.com",
+    "51djweb.com",
+    "51hub.com",
+    "pic.ollkqg.cn",
+    "*.ollkqg.cn",
+    "hls.ohjzmm.cn",
+    "*.ohjzmm.cn",
+    "mts.hhjd.mobi",
+    "*.hhjd.mobi",
+    "ts.zhixunkeji.xyz",
+    "*.zhixunkeji.xyz",
+    "*.doudou520.online"
+  ],
+  "id": "duanju51",
+  "name": "51短劇",
+  "runtime": "js",
+  "shortDrama": true,
+  "version": "1.0.329"
+}

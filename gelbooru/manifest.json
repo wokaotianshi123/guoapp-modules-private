@@ -1,0 +1,25 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://gelbooru.com",
+  "browserFetch": true,
+  "capabilities": [
+    "search",
+    "comic"
+  ],
+  "comic": true,
+  "description": "Gelbooru（gelbooru.com）圖片圖集模組：熱門／評分／最新、標籤搜尋、分級篩選、單圖閱讀（需 app +149 起的漫畫閱讀器）",
+  "hostSuffixes": [
+    ".gelbooru.com"
+  ],
+  "hosts": [
+    "gelbooru.com",
+    "*.gelbooru.com"
+  ],
+  "id": "gelbooru",
+  "name": "Gelbooru",
+  "runtime": "js",
+  "verifyUrl": "https://gelbooru.com/",
+  "version": "1.0.201",
+  "image": true
+}

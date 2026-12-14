@@ -1,0 +1,33 @@
+{
+  "adult": true,
+  "aliases": [
+    "hentaihaven.xxx",
+    "www.hentaihaven.xxx"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://hentaihaven.xxx",
+  "browserFetch": true,
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "HentaiHaven 裏番模組：最新／熱門目錄、排序篩選、搜尋與 HLS 播放",
+  "hostSuffixes": [
+    ".hentaihaven.xxx"
+  ],
+  "hosts": [
+    "hentaihaven.xxx",
+    "www.hentaihaven.xxx",
+    "img.hentaihaven.xxx",
+    "*.hentaihaven.xxx"
+  ],
+  "id": "hentaihaven",
+  "name": "HentaiHaven",
+  "runtime": "js",
+  "verifyUrl": "https://hentaihaven.xxx/",
+  "version": "1.0.177"
+}

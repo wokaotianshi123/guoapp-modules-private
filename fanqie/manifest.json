@@ -1,0 +1,28 @@
+{
+  "adult": false,
+  "api": 1,
+  "baseUrl": "https://fanqienovel.com",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "novel"
+  ],
+  "coverAspect": "portrait",
+  "description": "番茄小说（fanqienovel.com）小说模組：书城推荐、排行榜、搜尋、目錄與正文閱讀（需 app 小說閱讀器；正文字體混淆喺模組內解碼）",
+  "hostSuffixes": [
+    ".byteimg.com",
+    ".fqnovelpic.com",
+    ".fanqiesdkpic.com"
+  ],
+  "hosts": [
+    "fanqienovel.com",
+    "*.byteimg.com",
+    "*.fqnovelpic.com",
+    "*.fanqiesdkpic.com"
+  ],
+  "id": "fanqie",
+  "name": "番茄小说",
+  "novel": true,
+  "runtime": "js",
+  "version": "1.0.353"
+}

@@ -1,0 +1,32 @@
+{
+  "adult": true,
+  "aliases": [
+    "cat3movie.club",
+    "www.cat3movie.club"
+  ],
+  "api": 1,
+  "baseUrl": "https://www.cat3movie.club",
+  "capabilities": [
+    "search"
+  ],
+  "description": "Cat3Movie 亞洲成人影視：韓國／日本／中國／泰國／菲律賓／歐美／TBONX 分類、搜尋與直連播放",
+  "hostSuffixes": [
+    ".cat3movie.club",
+    ".fembed.com"
+  ],
+  "hosts": [
+    "cat3movie.club",
+    "www.cat3movie.club",
+    "*.cat3movie.club",
+    "fembed.com",
+    "www.fembed.com",
+    "*.fembed.com",
+    "fembed.net",
+    "femax20.com",
+    "fembed.xyz"
+  ],
+  "id": "cat3movie",
+  "name": "Cat3Movie",
+  "runtime": "js",
+  "version": "1.0.279"
+}

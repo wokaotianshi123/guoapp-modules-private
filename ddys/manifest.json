@@ -1,0 +1,41 @@
+{
+  "adult": false,
+  "aliases": [
+    "ddys.cloud",
+    "ddys.fyi",
+    "ddys.ceo",
+    "ddys.io"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://ddys.cloud",
+  "capabilities": [
+    "search",
+    "cover",
+    "metadata"
+  ],
+  "description": "低端影視（ddys.cloud，官方備用域名 ddys.fyi／ddys.ceo／ddys.io 同站兜底）：首頁、電影、劇集、綜藝、動漫五分類，排序／分類／地區／年份篩選，搜尋，詳情多源 m3u8 可選線路播放，站方狀態徽章",
+  "hosts": [
+    "ddys.cloud",
+    "ddys.fyi",
+    "ddys.ceo",
+    "ddys.io",
+    "img.ddys.cloud",
+    "img.ddys.fyi",
+    "img.ddys.ceo",
+    "img.ddys.io",
+    "*.ppqrrs.com",
+    "ppqrrs.com",
+    "*.ddbbffcdn.com",
+    "ddbbffcdn.com",
+    "*.modujx10.com",
+    "*.modujx11.com",
+    "*.fengbao8.com",
+    "*.baofeng9.com",
+    "*.maowushi.com"
+  ],
+  "id": "ddys",
+  "name": "低端影視",
+  "runtime": "js",
+  "version": "1.0.369"
+}

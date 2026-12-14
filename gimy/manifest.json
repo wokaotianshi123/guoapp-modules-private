@@ -1,0 +1,45 @@
+{
+  "id": "gimy",
+  "name": "Gimy愛劇迷",
+  "version": "1.0.420",
+  "description": "Gimy愛劇迷（aigm.tv）：電視劇／電影／動漫／綜藝／短劇／陸韓美日台港劇／動作／喜劇／愛情／科幻／恐怖／劇情／戰爭／動畫電影／海外劇／AI漫劇共22分類、排序篩選、詳情選集與多線路 HLS 直連播放；站方 Cloudflare 會擋直連請求，可在模組卡用瀏覽器驗證",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "comic": false,
+  "browserFetch": true,
+  "coverAspect": "portrait",
+  "baseUrl": "https://aigm.tv",
+  "aliases": [
+    "gimy",
+    "aigm",
+    "gimy.tv",
+    "aigm.tv"
+  ],
+  "hostSuffixes": [
+    ".aigm.tv",
+    ".gimy.tv",
+    ".picsu.pics",
+    ".yzzy30-play.com"
+  ],
+  "hosts": [
+    "aigm.tv",
+    "www.aigm.tv",
+    "gimy.tv",
+    "cdn2.picsu.pics",
+    "*.dytt-kan.com",
+    "*.czzyplay.com",
+    "*.ryiplay18.com",
+    "*.yzzy33-play.vip",
+    "*.yzzy30-play.com",
+    "*.modujx17.com",
+    "*.ppqrrs.com"
+  ],
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://huanghuo.ai",
+  "capabilities": [
+    "search",
+    "cover",
+    "metadata"
+  ],
+  "description": "黄火短劇：AI 成人短劇／漫劇／成人視頻，分類、搜尋與 HLS 播放",
+  "hosts": [
+    "huanghuo.ai",
+    "www.huanghuo.ai"
+  ],
+  "id": "huanghuo",
+  "name": "黄火短劇",
+  "runtime": "js",
+  "shortDrama": true,
+  "version": "1.0.323"
+}

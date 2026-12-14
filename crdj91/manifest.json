@@ -1,0 +1,35 @@
+{
+  "adult": true,
+  "aliases": [
+    "91crdjai.com",
+    "www.91crdjai.com"
+  ],
+  "api": 1,
+  "baseUrl": "https://91crdjai.com",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "comic": false,
+  "coverAspect": "portrait",
+  "description": "91成人短劇（91crdjai.com）：成人短劇／成人漫劇／真人劇／成人視頻／熱播榜、搜尋、多集切換與 HLS 播放",
+  "hostSuffixes": [
+    ".91crdjai.com",
+    ".adjykj.com"
+  ],
+  "hosts": [
+    "91crdjai.com",
+    "www.91crdjai.com",
+    "*.91crdjai.com",
+    "pic.adjykj.com",
+    "*.adjykj.com"
+  ],
+  "id": "crdj91",
+  "name": "91成人短劇",
+  "runtime": "js",
+  "shortDrama": true,
+  "version": "1.0.394"
+}

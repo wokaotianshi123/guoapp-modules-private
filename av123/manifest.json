@@ -1,0 +1,57 @@
+{
+  "adult": true,
+  "aliases": [
+    "123av.com",
+    "www.123av.com"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://123av.com",
+  "browserFetch": true,
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "coverAlign": "right",
+  "description": "123AV JAV 模組：熱門／最新上市／有碼無碼分類與熱門類型、類型／年份／排序篩選、搜尋、推薦與 HLS 播放",
+  "hostSuffixes": [
+    ".123av.com",
+    ".123av.me",
+    ".sadie-shop.site",
+    ".noah-blog.site",
+    ".freeboldspirit.site",
+    ".deepfreespace.site",
+    ".pureheartsoul.site",
+    ".maya-shop.site",
+    ".parker-shop.site"
+  ],
+  "hosts": [
+    "123av.com",
+    "www.123av.com",
+    "*.123av.com",
+    "123av.me",
+    "*.123av.me",
+    "sadie-shop.site",
+    "*.sadie-shop.site",
+    "noah-blog.site",
+    "*.noah-blog.site",
+    "freeboldspirit.site",
+    "*.freeboldspirit.site",
+    "deepfreespace.site",
+    "*.deepfreespace.site",
+    "pureheartsoul.site",
+    "*.pureheartsoul.site",
+    "maya-shop.site",
+    "*.maya-shop.site",
+    "parker-shop.site",
+    "*.parker-shop.site"
+  ],
+  "id": "av123",
+  "name": "123AV",
+  "runtime": "js",
+  "verifyUrl": "https://123av.com/cn",
+  "version": "1.0.303"
+}

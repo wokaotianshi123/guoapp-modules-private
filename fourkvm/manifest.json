@@ -1,0 +1,23 @@
+{
+  "id": "fourkvm",
+  "name": "4k影视",
+  "version": "1.1.4",
+  "description": "4kvm.net 影视站适配，含分类、筛选、搜索与播放解析",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "hosts": [
+    "www.4kvm.net",
+    "4kvm.staticimgjs.org",
+    "gimg0.baidu.com",
+    "oss.douyinbit.com"
+  ],
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "baseUrl": "https://www.4kvm.net"
+}
