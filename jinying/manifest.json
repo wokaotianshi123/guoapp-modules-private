@@ -1,0 +1,17 @@
+{
+  "id": "jinying",
+  "name": "金鹰资源",
+  "version": "1.0.2",
+  "description": "金鹰资源：MacCMS 采集接口，12 万条片库，分类、搜索、详情与播放。",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "hosts": [
+    "jyzyapi.com"
+  ],
+  "baseUrl": "https://jyzyapi.com",
+  "capabilities": [
+    "search",
+    "recommendations"
+  ]
+}

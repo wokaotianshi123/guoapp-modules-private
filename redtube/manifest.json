@@ -1,0 +1,38 @@
+{
+  "adult": true,
+  "aliases": [
+    "redtube.com",
+    "www.redtube.com"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://www.redtube.com",
+  "browserFetch": true,
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "RedTube 綜合成人視頻：熱門／最新／排行與全站分類、搜尋篩選、HLS + MP4 多畫質播放",
+  "hostSuffixes": [
+    ".redtube.com",
+    ".rdtcdn.com",
+    ".phncdn.com"
+  ],
+  "hosts": [
+    "redtube.com",
+    "www.redtube.com",
+    "*.redtube.com",
+    "rdtcdn.com",
+    "*.rdtcdn.com",
+    "phncdn.com",
+    "*.phncdn.com"
+  ],
+  "id": "redtube",
+  "name": "RedTube",
+  "runtime": "js",
+  "verifyUrl": "https://www.redtube.com/",
+  "version": "1.0.252"
+}

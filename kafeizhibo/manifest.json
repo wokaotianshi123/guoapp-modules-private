@@ -1,0 +1,31 @@
+{
+  "adult": false,
+  "api": 1,
+  "baseUrl": "https://kafeizhibo.cc",
+  "capabilities": [
+    "search",
+    "cover"
+  ],
+  "coverAspect": "landscape",
+  "description": "咖啡體育：體育賽事直播＋錄像回放（足球／籃球／NBA），直播與錄像都是一條信號一條線路（原聲在前），錄像含 NBA 分類（轉自小多倉庫版）",
+  "hosts": [
+    "kafeizhibo.cc",
+    "www.kafeizhibo.cc",
+    "cdn.sportnanoapi.com",
+    "*.sportnanoapi.com",
+    "hello.ooo0ooo.top",
+    "*.ooo0ooo.top",
+    "pul-tenm.gkykp.com",
+    "*.gkykp.com",
+    "live01-cn-ali.kdptepw.cn",
+    "*.kdptepw.cn",
+    "123kq.live",
+    "*.123kq.live"
+  ],
+  "id": "kafeizhibo",
+  "live": true,
+  "livePublic": true,
+  "name": "咖啡體育",
+  "runtime": "js",
+  "version": "1.0.344"
+}

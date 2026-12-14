@@ -1,0 +1,67 @@
+{
+  "adult": true,
+  "aliases": [
+    "18comic.vip",
+    "jmcomic-zzz.one",
+    "jmcomic-zzz.org",
+    "comic18j-fufi.com",
+    "comic18j-bubu.com",
+    "comic18j-kiki.com",
+    "jmcomicgo.org",
+    "cdn-msp2.18comic.vip",
+    "cdn-msp.jmapiproxy1.cc",
+    "cdn-msp.jmapiproxy2.cc",
+    "cdn-msp2.jmapiproxy2.cc",
+    "cdn-msp3.jmapiproxy2.cc",
+    "cdn-msp.jmapinodeudzn.net",
+    "cdn-msp3.jmapinodeudzn.net"
+  ],
+  "api": 1,
+  "auth": {
+    "bridge": true,
+    "saveMode": "manual",
+    "type": "browser",
+    "url": "https://18comic.vip/login"
+  },
+  "baseUrl": "https://18comic.vip",
+  "browserFetch": true,
+  "capabilities": [
+    "search",
+    "comic",
+    "account",
+    "library"
+  ],
+  "comic": true,
+  "coverAspect": "portrait",
+  "description": "禁漫天堂（18comic.vip）漫畫模組：分類瀏覽、每周連載、搜尋、章節閱讀、會員收藏同步（需 app +149 起的漫畫閱讀器）",
+  "hostSuffixes": [
+    ".jmapiproxy1.cc",
+    ".jmapiproxy2.cc",
+    ".jmapinodeudzn.net"
+  ],
+  "hosts": [
+    "18comic.vip",
+    "jmcomic-zzz.one",
+    "jmcomic-zzz.org",
+    "comic18j-fufi.com",
+    "comic18j-bubu.com",
+    "comic18j-kiki.com",
+    "jmcomicgo.org",
+    "*.jmapiproxy1.cc",
+    "*.jmapiproxy2.cc",
+    "*.jmapinodeudzn.net",
+    "cdn-msp2.18comic.vip"
+  ],
+  "id": "jmcomic",
+  "libraryKinds": [
+    {
+      "id": "favorites",
+      "name": "收藏",
+      "style": "cover"
+    }
+  ],
+  "name": "禁漫天堂",
+  "runtime": "js",
+  "verifyUrl": "https://18comic.vip/",
+  "version": "1.0.376"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "idj-yaguo",
+  "name": "芽果",
+  "version": "1.0.458",
+  "description": "芽果短剧（app.whjzjx.cn 接口站，设备号登录换令牌）。分类与原 py 一致（接口 classes 解析、兜底剧场/榜单），详情集数自带 mp4 直链播放。由内置 py 蜘蛛改写。适配：5 个顶层分类（剧场/新剧/热播剧/星选好剧/排行榜）、剧场类型筛选（filters）、竖版封面（coverAspect portrait）、详情简介/标签/徽标、集数纯数字。",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "coverAspect": "portrait",
+  "hosts": [
+    "*.rongjuwh.cn",
+    "*.shytkjgs.com",
+    "*.whjzjx.cn",
+    "*.xingya.com.cn",
+    "app.whjzjx.cn",
+    "qcapp.xingya.com.cn",
+    "qiniu.rongjuwh.cn",
+    "u.shytkjgs.com"
+  ],
+  "capabilities": [
+    "search"
+  ],
+  "allowEmptyCatalog": true,
+  "noHostRotation": true
+}

@@ -1,0 +1,43 @@
+{
+  "id": "idj-ffv1",
+  "name": "星空影院",
+  "version": "1.0.466",
+  "description": "星空影院（www.882nnn.com）。分类与原 py 1:1：电视剧、电影、综艺、动漫。HTML 正则解析列表/详情/搜索，播放页现取 m3u8/mp4 直链。由内置 py 蜘蛛改写。1.0.451：加类别筛选 filters（各分类子分类路径段）、详情演员 cast、集数纯数字标题、封面 portrait。1.0.460：修详情多线路集数重复——同一集在各线路各出现一次导致总集数虚增（如 55 集变 220 集），现按集数标题去重只保留首次出现的线路。",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "hosts": [
+    "*.139.com",
+    "*.189.cn",
+    "*.882nnn.com",
+    "*.baidu.com",
+    "*.feifeiacc.vip",
+    "*.feifeixiang.com",
+    "*.quark.cn",
+    "*.uc.cn",
+    "*.wo.cn",
+    "*.xunlei.com",
+    "*.yzzyimg.online",
+    "*.yzzyvip-35.com",
+    "882nnn.com",
+    "bfikuncdn.com",
+    "caiyun.139.com",
+    "cloud.189.cn",
+    "drive.uc.cn",
+    "feifeiacc.vip",
+    "kkzycdn.com",
+    "pan.189.cn",
+    "pan.baidu.com",
+    "pan.quark.cn",
+    "pan.wo.cn",
+    "pan.xunlei.com",
+    "player.yzzyvip-35.com",
+    "www.882nnn.com"
+  ],
+  "capabilities": [
+    "search"
+  ],
+  "coverAspect": "portrait",
+  "allowEmptyCatalog": true,
+  "noHostRotation": true
+}

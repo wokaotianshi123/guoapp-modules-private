@@ -1,0 +1,29 @@
+{
+  "id": "huangtao",
+  "name": "黄桃短剧",
+  "version": "1.0.404",
+  "description": "黄桃短剧：自动发现最新可用线路（发布页 + 跳板子域），6 分类分页，搜索，POST playback 取 HLS",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "shortDrama": true,
+  "hosts": [
+    "aihuangdou.com",
+    "*.aihuangdou.com",
+    "huangdougw.com",
+    "huangtaob.com",
+    "*.mcdkghtu.cc",
+    "*.mtgmgdcw.cc",
+    "*.xnghjjvj.cc",
+    "huangdoudj.github.io",
+    "huangdoudj.pages.dev",
+    "*.adjykj.com",
+    "*.tjyyjk.cn",
+    "*.eisees.com",
+    "pic.adjykj.com"
+  ],
+  "capabilities": [
+    "search"
+  ],
+  "baseUrl": "https://aihuangdou.com"
+}
