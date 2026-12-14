@@ -1,0 +1,32 @@
+{
+  "id": "yeshe",
+  "name": "夜社短剧",
+  "version": "1.0.401",
+  "description": "夜社短剧（AI短剧、擦边短剧、国产视频、日本AV、欧美无码、韩国BJ）：分类浏览、搜索建议、推荐流、封面与详情元数据补全、直连 m3u8 播放",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "comic": false,
+  "shortDrama": true,
+  "coverAspect": "portrait",
+  "continuousFeed": true,
+  "allowEmptyCatalog": true,
+  "baseUrl": "https://xn--3fhusmytbx-cw5pa9362nhc9a.huazhouren.net",
+  "hostSuffixes": [
+    ".huazhouren.net",
+    ".wztswx5izri7ulks1e.com"
+  ],
+  "hosts": [
+    "*.huazhouren.net",
+    "*.wztswx5izri7ulks1e.com",
+    "*.yzzyimg.online",
+    "xn--3fhusmytbx-cw5pa9362nhc9a.huazhouren.net"
+  ],
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ]
+}

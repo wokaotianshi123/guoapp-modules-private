@@ -1,0 +1,37 @@
+{
+  "adult": true,
+  "aliases": [
+    "xlovecam.com",
+    "www.xlovecam.com"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://www.xlovecam.com",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover"
+  ],
+  "coverAspect": "landscape",
+  "description": "XloveCam 公開直播間：全部／年輕女性／女士／成熟女性／情侶／女同性戀／戀物女性／跨性別／男性分類、熱門／評分／最新等排序與族裔／語言／身材篩選、主播搜尋、HLS 直播播放",
+  "hostSuffixes": [
+    ".xlovecam.com",
+    ".wlresources.com"
+  ],
+  "hosts": [
+    "www.xlovecam.com",
+    "xlovecam.com",
+    "*.xlovecam.com",
+    "spg1-eu-nl.wlresources.com",
+    "spcdn1.wlresources.com",
+    "*.wlresources.com",
+    "wlresources.com"
+  ],
+  "id": "xlovecam",
+  "live": true,
+  "livePublic": false,
+  "name": "XloveCam",
+  "runtime": "js",
+  "version": "1.0.212"
+}

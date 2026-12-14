@@ -1,0 +1,22 @@
+{
+  "adult": true,
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "capabilities": [
+    "search"
+  ],
+  "coverAlign": "right",
+  "description": "杏吧资源（xingba111.com）。MacCMS 资源接口（JSON 主、XML 备）列表/详情/搜索，列表无封面时经详情补封面，播放为详情直给的 m3u8 主清单、play 内预解析到子清单。",
+  "hosts": [
+    "*.xbp261111.top",
+    "*.xbv2608.com",
+    "2608.xbv2608.com",
+    "pp2.xbp261111.top",
+    "xingba111.com"
+  ],
+  "id": "xingbazy",
+  "name": "杏吧资源",
+  "noHostRotation": true,
+  "runtime": "js",
+  "version": "1.0.444"
+}

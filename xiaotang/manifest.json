@@ -1,0 +1,25 @@
+{
+  "adult": true,
+  "aliases": [
+    "小唐短剧",
+    "xiaotang",
+    "bikamanhuaapp.com"
+  ],
+  "api": 1,
+  "baseUrl": "https://bikamanhuaapp.com",
+  "capabilities": [
+    "search"
+  ],
+  "description": "短剧 · 最新/排行榜/26 个题材分类",
+  "hosts": [
+    "bikamanhuaapp.com",
+    "www.bikamanhuaapp.com",
+    "cdn.kubokjcdn.com",
+    "dbsegppl939ic.cloudfront.net"
+  ],
+  "id": "xiaotang",
+  "name": "小唐短剧",
+  "runtime": "js",
+  "shortDrama": true,
+  "version": "1.0.318"
+}

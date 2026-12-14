@@ -1,0 +1,27 @@
+{
+  "adult": true,
+  "aliases": [
+    "恐龙短剧",
+    "xiaokonglong",
+    "svipys"
+  ],
+  "api": 1,
+  "baseUrl": "https://m.svipys.cn",
+  "capabilities": [
+    "search"
+  ],
+  "description": "真人短剧 · 热播榜/全部剧集/题材频道",
+  "hosts": [
+    "m.svipys.cn",
+    "p3-reading-sign.fqnovelpic.com",
+    "p3-sign.toutiaoimg.com",
+    "v3.toutiaovod.com",
+    "v3-dy-o.zjcdn.com",
+    "svipys-cover.web.zaka.live"
+  ],
+  "id": "xiaokonglong",
+  "name": "恐龙短剧",
+  "runtime": "js",
+  "shortDrama": true,
+  "version": "1.0.322"
+}

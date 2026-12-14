@@ -1,0 +1,38 @@
+{
+  "adult": true,
+  "aliases": [
+    "youporn.com",
+    "www.youporn.com"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://www.youporn.com",
+  "browserFetch": true,
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "YouPorn 成人影片模組：最新／好評／最多觀看與分類瀏覽、搜尋、HLS + MP4 多畫質播放（站點驗證經瀏覽器自愈）",
+  "hostSuffixes": [
+    ".youporn.com",
+    ".ypncdn.com",
+    ".phncdn.com"
+  ],
+  "hosts": [
+    "youporn.com",
+    "www.youporn.com",
+    "*.youporn.com",
+    "ypncdn.com",
+    "*.ypncdn.com",
+    "phncdn.com",
+    "*.phncdn.com"
+  ],
+  "id": "youporn",
+  "name": "YouPorn",
+  "runtime": "js",
+  "verifyUrl": "https://www.youporn.com/",
+  "version": "1.0.251"
+}

@@ -1,0 +1,116 @@
+{
+  "id": "wenku8",
+  "name": "輕小說文庫",
+  "version": "1.0.423",
+  "description": "輕小說文庫（wenku8.net）小說模組：全站文庫分類、完結篩選、十大排行榜、書名/作者搜尋與聯想、推薦書流、分卷目錄、作者跳轉、書架同步與全文閱讀（站點啟用 Cloudflare，可在模組卡用瀏覽器驗證／登入）",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "novel": true,
+  "browserFetch": true,
+  "coverAspect": "portrait",
+  "baseUrl": "https://www.wenku8.net",
+  "verifyUrl": "https://www.wenku8.net/",
+  "aliases": [
+    "wenku8",
+    "wenku8.net",
+    "www.wenku8.net",
+    "wenku8.cc"
+  ],
+  "hostSuffixes": [
+    ".wenku8.net",
+    ".wenku8.com"
+  ],
+  "hosts": [
+    "www.wenku8.net",
+    "wenku8.net",
+    "img.wenku8.com",
+    "*.wenku8.net",
+    "*.wenku8.com"
+  ],
+  "capabilities": [
+    "novel",
+    "search",
+    "suggestions",
+    "recommendations",
+    "rankings",
+    "cover",
+    "metadata",
+    "account",
+    "library"
+  ],
+  "rankings": [
+    {
+      "id": "wenku8-allvisit",
+      "name": "總點擊榜",
+      "description": "輕小說文庫總點擊排行榜"
+    },
+    {
+      "id": "wenku8-allvote",
+      "name": "總推薦榜",
+      "description": "輕小說文庫總推薦排行榜"
+    },
+    {
+      "id": "wenku8-goodnum",
+      "name": "總收藏榜",
+      "description": "輕小說文庫總收藏排行榜"
+    },
+    {
+      "id": "wenku8-monthvisit",
+      "name": "月點擊榜",
+      "description": "輕小說文庫本月熱門點擊"
+    },
+    {
+      "id": "wenku8-monthvote",
+      "name": "月推薦榜",
+      "description": "輕小說文庫本月熱門推薦"
+    },
+    {
+      "id": "wenku8-weekvisit",
+      "name": "週點擊榜",
+      "description": "輕小說文庫本週熱門點擊"
+    },
+    {
+      "id": "wenku8-dayvisit",
+      "name": "日點擊榜",
+      "description": "輕小說文庫今日熱門點擊"
+    },
+    {
+      "id": "wenku8-lastupdate",
+      "name": "最近更新",
+      "description": "輕小說文庫最近更新列表"
+    },
+    {
+      "id": "wenku8-postdate",
+      "name": "最新入庫",
+      "description": "輕小說文庫最新收錄輕小說"
+    },
+    {
+      "id": "wenku8-size",
+      "name": "字數排行",
+      "description": "輕小說文庫總字數排行"
+    }
+  ],
+  "auth": {
+    "type": "browser",
+    "bridge": true,
+    "saveMode": "manual",
+    "label": "瀏覽器登入",
+    "url": "https://www.wenku8.net/login.php"
+  },
+  "libraryKinds": [
+    {
+      "id": "bookshelf",
+      "name": "書架",
+      "style": "cover"
+    }
+  ],
+  "settings": [
+    {
+      "id": "baseUrl",
+      "label": "站點域名",
+      "type": "text",
+      "default": "https://www.wenku8.net"
+    }
+  ]
+}

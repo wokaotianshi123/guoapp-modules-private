@@ -1,0 +1,63 @@
+{
+  "adult": false,
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://example.com",
+  "capabilities": [
+    "search",
+    "comic",
+    "novel",
+    "cover",
+    "metadata",
+    "mediaAuth"
+  ],
+  "description": "连接你的 WebDAV 服务器浏览和播放视频、看漫画、读 EPUB 小说（同名 srt／ass 字幕自动加载；在模块设置中填写服务器地址、账号和起始路径）",
+  "hosts": [
+    "*"
+  ],
+  "id": "webdav",
+  "mediaAuthPaths": [
+    "/"
+  ],
+  "name": "WebDAV",
+  "runtime": "js",
+  "settings": [
+    {
+      "default": "",
+      "id": "server",
+      "label": "服务器地址",
+      "type": "text"
+    },
+    {
+      "default": "",
+      "id": "username",
+      "label": "用户名",
+      "type": "text"
+    },
+    {
+      "default": "",
+      "id": "password",
+      "label": "密码",
+      "type": "text"
+    },
+    {
+      "default": "/",
+      "id": "startPath",
+      "label": "起始路径",
+      "type": "text"
+    },
+    {
+      "default": true,
+      "id": "showCovers",
+      "label": "显示封面",
+      "type": "toggle"
+    },
+    {
+      "default": "",
+      "id": "uploadPath",
+      "label": "預設上傳路徑",
+      "type": "text"
+    }
+  ],
+  "version": "1.0.436"
+}

@@ -1,0 +1,20 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://99xs.sbs",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "novel"
+  ],
+  "coverAspect": "portrait",
+  "description": "99小说（99xs.sbs）小说模組：最新更新、9 個分類、搜尋、詳情與正文閱讀（一篇文章按頁拆成多章；需 app 小說閱讀器）",
+  "hosts": [
+    "99xs.sbs"
+  ],
+  "id": "xs99",
+  "name": "99小说",
+  "novel": true,
+  "runtime": "js",
+  "version": "1.0.350"
+}

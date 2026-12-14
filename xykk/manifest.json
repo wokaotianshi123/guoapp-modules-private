@@ -1,0 +1,44 @@
+{
+  "adult": false,
+  "aliases": [
+    "小鴨看看",
+    "xykk",
+    "xykk.tv"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://xykk.tv",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "小鴨看看影視站适配（電影／電視劇／動漫／綜藝／短劇），含分類、篩選、搜索與多線路播放解析",
+  "hosts": [
+    "xykk.tv",
+    "img.1777cdn.com",
+    "cdn.picsu.pics",
+    "play.modujx10.com",
+    "play.modujx17.com",
+    "svip.ryiplay18.com",
+    "vip.dytt-cinema.com",
+    "v3.ppqrrs.com",
+    "cdn1.yzzyhd-play.com",
+    "v3.yaaabc.com",
+    "play.xluuss.com",
+    "vv.jisuzyv.com",
+    "play.dyttzyv.com",
+    "player.yzzy37-play.vip",
+    "svip.ryplay14.com",
+    "cdn.yzzy31-play.com",
+    "v4.ppqrrs.com",
+    "vip.dytt-kan.com",
+    "vip.dytt-see.com"
+  ],
+  "id": "xykk",
+  "name": "小鴨看看",
+  "runtime": "js",
+  "version": "1.0.246"
+}

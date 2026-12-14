@@ -1,0 +1,24 @@
+{
+  "adult": false,
+  "api": 1,
+  "baseUrl": "https://v4api.zaimanhua.com",
+  "capabilities": [
+    "search",
+    "comic"
+  ],
+  "comic": true,
+  "coverAspect": "portrait",
+  "description": "再漫畫（zaimanhua.com）漫畫模組：分類瀏覽、搜尋、章節閱讀（需 app +149 起的漫畫閱讀器）",
+  "hostSuffixes": [
+    ".zaimanhua.com"
+  ],
+  "hosts": [
+    "v4api.zaimanhua.com",
+    "images.zaimanhua.com",
+    "*.zaimanhua.com"
+  ],
+  "id": "zaimanhua",
+  "name": "再漫畫",
+  "runtime": "js",
+  "version": "1.0.123"
+}

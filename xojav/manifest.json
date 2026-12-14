@@ -1,0 +1,24 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://xojav.tv",
+  "capabilities": [
+    "search",
+    "cover",
+    "metadata"
+  ],
+  "coverAlign": "right",
+  "description": "XOJAV 模組：最近更新／熱門／近期最佳與中文字幕、無碼、台灣AV、日本AV等分類，排序篩選、搜尋與 HLS 播放",
+  "hosts": [
+    "xojav.tv",
+    "www.xojav.tv",
+    "*.xojav.tv",
+    "cdn.18jav.tv",
+    "*.18jav.tv",
+    "*.hshdkshd.com"
+  ],
+  "id": "xojav",
+  "name": "XOJAV",
+  "runtime": "js",
+  "version": "1.0.349"
+}

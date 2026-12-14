@@ -1,0 +1,38 @@
+{
+  "adult": true,
+  "aliases": [
+    "thumbzilla.com",
+    "www.thumbzilla.com"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://www.thumbzilla.com",
+  "browserFetch": true,
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "Thumbzilla 成人視頻：熱門與 39 個分類、排序篩選、搜尋、多畫質 MP4 播放",
+  "hostSuffixes": [
+    ".thumbzilla.com",
+    ".ypncdn.com",
+    ".phncdn.com"
+  ],
+  "hosts": [
+    "www.thumbzilla.com",
+    "thumbzilla.com",
+    "*.thumbzilla.com",
+    "ypncdn.com",
+    "*.ypncdn.com",
+    "phncdn.com",
+    "*.phncdn.com"
+  ],
+  "id": "thumbzilla",
+  "name": "Thumbzilla",
+  "runtime": "js",
+  "verifyUrl": "https://www.thumbzilla.com/",
+  "version": "1.0.257"
+}

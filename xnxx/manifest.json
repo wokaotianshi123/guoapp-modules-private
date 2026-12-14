@@ -1,0 +1,38 @@
+{
+  "adult": true,
+  "aliases": [
+    "xnxx.com",
+    "www.xnxx.com"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://www.xnxx.com",
+  "browserFetch": true,
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "XNXX 成人影片模組：今日精選／熱門／上月最佳與標籤分類、搜尋篩選、HLS 自適應 + MP4 播放",
+  "hostSuffixes": [
+    ".xnxx.com",
+    ".xnxx-cdn.com",
+    ".xvideos-cdn.com"
+  ],
+  "hosts": [
+    "xnxx.com",
+    "www.xnxx.com",
+    "*.xnxx.com",
+    "xnxx-cdn.com",
+    "*.xnxx-cdn.com",
+    "xvideos-cdn.com",
+    "*.xvideos-cdn.com"
+  ],
+  "id": "xnxx",
+  "name": "XNXX",
+  "runtime": "js",
+  "verifyUrl": "https://www.xnxx.com/",
+  "version": "1.0.301"
+}

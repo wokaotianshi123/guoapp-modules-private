@@ -1,0 +1,18 @@
+{
+  "id": "uku",
+  "name": "U酷资源",
+  "version": "1.0.2",
+  "description": "U酷资源：MacCMS 采集接口，ukyun + ukm3u8 双线路，分类、搜索、详情与播放。",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "hosts": [
+    "api.ukuapi88.com",
+    "ukuapi88.com"
+  ],
+  "baseUrl": "https://api.ukuapi88.com",
+  "capabilities": [
+    "search",
+    "recommendations"
+  ]
+}

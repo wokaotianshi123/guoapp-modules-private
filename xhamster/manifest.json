@@ -1,0 +1,38 @@
+{
+  "adult": true,
+  "aliases": [
+    "xhamster.com",
+    "www.xhamster.com"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://xhamster.com",
+  "browserFetch": true,
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "xHamster 綜合成人視頻：推薦／最新／最佳／HD／4K 與熱門分類、搜尋篩選、HLS + MP4 多畫質播放",
+  "hostSuffixes": [
+    ".xhamster.com",
+    ".xhcdn.com",
+    ".xhpingcdn.com"
+  ],
+  "hosts": [
+    "xhamster.com",
+    "www.xhamster.com",
+    "*.xhamster.com",
+    "xhcdn.com",
+    "*.xhcdn.com",
+    "xhpingcdn.com",
+    "*.xhpingcdn.com"
+  ],
+  "id": "xhamster",
+  "name": "xHamster",
+  "runtime": "js",
+  "verifyUrl": "https://xhamster.com/",
+  "version": "1.0.254"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "zy360",
+  "name": "360资源",
+  "version": "1.0.2",
+  "description": "360资源：MacCMS 采集接口，360zy 线路，分类、搜索、详情与播放。",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "hosts": [
+    "360zyzz.com"
+  ],
+  "baseUrl": "https://360zyzz.com",
+  "capabilities": [
+    "search",
+    "recommendations"
+  ]
+}

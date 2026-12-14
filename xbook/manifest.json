@@ -1,0 +1,24 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://book.xbookcn.net",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "novel"
+  ],
+  "coverAspect": "portrait",
+  "description": "xbook小说（xbookcn.net）小说模組：长篇目录、短篇 8 分类、双站搜尋、目錄與正文閱讀（需 app 小說閱讀器；长篇按 label 目录分章，短篇一帖一篇）",
+  "hostSuffixes": [
+    ".xbookcn.net"
+  ],
+  "hosts": [
+    "book.xbookcn.net",
+    "blog.xbookcn.net"
+  ],
+  "id": "xbook",
+  "name": "xbook小说",
+  "novel": true,
+  "runtime": "js",
+  "version": "1.0.345"
+}

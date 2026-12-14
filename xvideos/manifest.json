@@ -1,0 +1,33 @@
+{
+  "adult": true,
+  "aliases": [
+    "xvideos.com",
+    "www.xvideos.com"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://www.xvideos.com",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "XVideos 綜合成人影片：最新／上月最佳與全分類瀏覽、搜尋篩選、HLS + MP4 播放",
+  "hostSuffixes": [
+    ".xvideos.com",
+    ".xvideos-cdn.com"
+  ],
+  "hosts": [
+    "www.xvideos.com",
+    "xvideos.com",
+    "*.xvideos.com",
+    "xvideos-cdn.com",
+    "*.xvideos-cdn.com"
+  ],
+  "id": "xvideos",
+  "name": "XVideos",
+  "runtime": "js",
+  "version": "1.0.249"
+}
