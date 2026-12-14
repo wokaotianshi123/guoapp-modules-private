@@ -1,0 +1,35 @@
+{
+  "adult": true,
+  "api": 1,
+  "auth": {
+    "bridge": true,
+    "saveMode": "auto",
+    "type": "browser",
+    "url": "https://supjav.com/zh/"
+  },
+  "authUrl": "https://supjav.com/zh/",
+  "baseUrl": "https://supjav.com",
+  "capabilities": [
+    "search",
+    "account",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "coverAlign": "right",
+  "description": "supjav.com JAV 模組，含分類、搜尋與 ST 播放解析（需先在模組頁完成瀏覽器驗證）",
+  "hosts": [
+    "supjav.com",
+    "www.supjav.com",
+    "img.supjav.com",
+    "lk1.supremejav.com",
+    "streamtape.com",
+    "*.tapecontent.net"
+  ],
+  "id": "supjav-cookie",
+  "name": "SupJAV",
+  "runtime": "js",
+  "verifyUrl": "https://supjav.com/zh/",
+  "version": "1.0.259"
+}

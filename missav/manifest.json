@@ -1,0 +1,56 @@
+{
+  "adult": true,
+  "aliases": [
+    "missav.live",
+    "www.missav.live"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "auth": {
+    "bridge": false,
+    "saveMode": "manual",
+    "type": "browser",
+    "url": "https://missav01.com/saved"
+  },
+  "authUrl": "https://missav01.com/saved",
+  "baseUrl": "https://missav01.com",
+  "browserFingerprint": true,
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata",
+    "catalogState",
+    "account",
+    "library"
+  ],
+  "description": "分类视频 · 在线搜索 · 账号收藏同步",
+  "hosts": [
+    "missav01.com",
+    "www.missav01.com",
+    "missav.live",
+    "www.missav.live",
+    "surrit.com",
+    "*.surrit.com",
+    "wsrv.nl"
+  ],
+  "id": "missav",
+  "libraryKinds": [
+    {
+      "id": "favorites",
+      "name": "影片",
+      "style": "cover"
+    },
+    {
+      "id": "actresses",
+      "name": "女優",
+      "style": "avatar"
+    }
+  ],
+  "name": "MissAV",
+  "noHostRotation": true,
+  "runtime": "js",
+  "sameCodeVersions": true,
+  "version": "1.0.445"
+}

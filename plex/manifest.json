@@ -1,0 +1,44 @@
+{
+  "adult": false,
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "auth": {
+    "fields": [
+      {
+        "id": "username",
+        "label": "用户名或邮箱",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "id": "password",
+        "label": "密码",
+        "required": true,
+        "type": "password"
+      },
+      {
+        "hint": "帐号开了两步验证才需要填",
+        "id": "code",
+        "label": "两步验证码（如有）",
+        "type": "text"
+      }
+    ],
+    "type": "form"
+  },
+  "baseUrl": "https://plex.tv",
+  "capabilities": [
+    "search",
+    "account",
+    "suggestions",
+    "metadata"
+  ],
+  "description": "连接你的 Plex 帐号（在本应用的模块页登录后使用，含好友分享的服务器）",
+  "download": false,
+  "hosts": [
+    "*"
+  ],
+  "id": "plex",
+  "name": "Plex",
+  "runtime": "js",
+  "version": "1.0.286"
+}

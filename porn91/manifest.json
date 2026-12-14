@@ -1,0 +1,52 @@
+{
+  "adult": true,
+  "aliases": [
+    "91porn.com",
+    "www.91porn.com"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "auth": {
+    "saveMode": "manual",
+    "type": "browser",
+    "url": "https://91porn.com/login.php"
+  },
+  "authUrl": "https://91porn.com/login.php",
+  "baseUrl": "https://91porn.com",
+  "browserFetch": true,
+  "capabilities": [
+    "search",
+    "account",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "91Porn 模組：分類瀏覽、搜尋、MP4 播放（近 7 日影片需登入站點）",
+  "hostSuffixes": [
+    ".91porn.com",
+    ".btc620.com",
+    ".91p52.com",
+    ".killcovid2021.com",
+    ".rsc.cdn77.org"
+  ],
+  "hosts": [
+    "91porn.com",
+    "www.91porn.com",
+    "*.91porn.com",
+    "btc620.com",
+    "la.btc620.com",
+    "*.btc620.com",
+    "91p52.com",
+    "*.91p52.com",
+    "killcovid2021.com",
+    "*.killcovid2021.com",
+    "rsc.cdn77.org",
+    "*.rsc.cdn77.org"
+  ],
+  "id": "porn91",
+  "name": "91Porn",
+  "runtime": "js",
+  "verifyUrl": "https://91porn.com/index.php",
+  "version": "1.0.372"
+}

@@ -1,0 +1,25 @@
+{
+  "adult": true,
+  "aliases": [
+    "糯米短剧",
+    "nuomi"
+  ],
+  "api": 1,
+  "baseUrl": "https://2563.mggr2.com",
+  "capabilities": [
+    "search"
+  ],
+  "description": "短剧 · 热播/新剧/VIP/题材标签分类",
+  "hosts": [
+    "2563.mggr2.com",
+    "4f1232983465fdg.jdvxgik.com",
+    "zchht7.ws4ge.com",
+    "666996.drephjq.com",
+    "98991.cg22d.com"
+  ],
+  "id": "nuomi",
+  "name": "糯米短剧",
+  "runtime": "js",
+  "shortDrama": true,
+  "version": "1.0.321"
+}

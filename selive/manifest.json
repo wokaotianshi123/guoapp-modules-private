@@ -1,0 +1,24 @@
+{
+  "adult": true,
+  "aliases": [
+    "色live",
+    "色live直播",
+    "hclyz"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "http://api.hclyz.com:81",
+  "browserFingerprint": true,
+  "description": "130 個直播平台聚合 · 房間即時列表 · 直接播 FLV 直播流",
+  "hosts": [
+    "api.hclyz.com",
+    "*.hclyz.com",
+    "cdn.gcufbd.top"
+  ],
+  "id": "selive",
+  "live": true,
+  "name": "色live",
+  "noHostRotation": true,
+  "runtime": "js",
+  "version": "1.0.113"
+}

@@ -1,0 +1,24 @@
+{
+  "adult": false,
+  "api": 1,
+  "baseUrl": "https://www.libvio.lat",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "libvio.lat 影视站适配，含分类、筛选、搜索与播放解析",
+  "hosts": [
+    "www.libvio.lat",
+    "libvio.lat",
+    "hd.ticktockwow.com",
+    "img.meituan.net",
+    "gimg0.baidu.com"
+  ],
+  "id": "libvio",
+  "name": "LIBVIO",
+  "runtime": "js",
+  "version": "1.0.297"
+}

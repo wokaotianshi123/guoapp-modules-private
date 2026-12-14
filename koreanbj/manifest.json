@@ -1,0 +1,33 @@
+{
+  "adult": true,
+  "aliases": [
+    "koreanbj.club",
+    "ww1.koreanbj.club"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://ww1.koreanbj.club",
+  "browserFetch": true,
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "KoreanBJ 韓國主播錄播：熱門／最新、排序篩選、搜尋、推薦與原生播放",
+  "hostSuffixes": [
+    ".koreanbj.club"
+  ],
+  "hosts": [
+    "ww1.koreanbj.club",
+    "koreanbj.club",
+    "*.koreanbj.club",
+    "io12379storege.xyz"
+  ],
+  "id": "koreanbj",
+  "name": "KoreanBJ录播",
+  "runtime": "js",
+  "verifyUrl": "https://ww1.koreanbj.club/",
+  "version": "1.0.300"
+}

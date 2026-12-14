@@ -1,0 +1,36 @@
+{
+  "adult": true,
+  "aliases": [
+    "女優庫",
+    "女优库",
+    "nyku"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "http://152.69.197.88:8787",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "coverAlign": "right",
+  "description": "32 萬部影片庫 · 女優／標籤索引 · 有碼／無碼／4K 分類",
+  "hosts": [
+    "152.69.197.88",
+    "v.hersav.me"
+  ],
+  "id": "nyku",
+  "name": "女優庫",
+  "runtime": "js",
+  "version": "1.0.261",
+  "settings": [
+    {
+      "id": "apiBase",
+      "label": "API 地址",
+      "type": "text",
+      "default": "http://152.69.197.88:8787"
+    }
+  ]
+}

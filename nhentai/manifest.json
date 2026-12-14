@@ -1,0 +1,33 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://nhentai.net",
+  "capabilities": [
+    "search",
+    "comic"
+  ],
+  "comic": true,
+  "coverAspect": "portrait",
+  "description": "nhentai 同人誌模組：官方 API v2，最新／熱門分類、標籤語法搜尋、語言過濾、整本閱讀（需 app +149 起的漫畫閱讀器）",
+  "hostSuffixes": [
+    ".nhentai.net"
+  ],
+  "hosts": [
+    "nhentai.net",
+    "i.nhentai.net",
+    "t.nhentai.net",
+    "i1.nhentai.net",
+    "i2.nhentai.net",
+    "i3.nhentai.net",
+    "i4.nhentai.net",
+    "t1.nhentai.net",
+    "t2.nhentai.net",
+    "t3.nhentai.net",
+    "t4.nhentai.net",
+    "*.nhentai.net"
+  ],
+  "id": "nhentai",
+  "name": "nhentai",
+  "runtime": "js",
+  "version": "1.0.166"
+}

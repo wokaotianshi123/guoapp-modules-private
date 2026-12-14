@@ -1,0 +1,33 @@
+{
+  "adult": true,
+  "aliases": [
+    "ppp.porn",
+    "www.ppp.porn"
+  ],
+  "api": 1,
+  "baseUrl": "https://ppp.porn",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "comic": false,
+  "coverAspect": "landscape",
+  "description": "PPP 亞洲素人（ppp.porn）：流出／台灣／香港／韓國／日本／素人自拍分類、搜尋、推薦與 HLS 播放",
+  "hostSuffixes": [
+    ".ppp.porn",
+    ".cdnlab.live"
+  ],
+  "hosts": [
+    "ppp.porn",
+    "www.ppp.porn",
+    "*.ppp.porn",
+    "*.cdnlab.live"
+  ],
+  "id": "ppp",
+  "name": "PPP 亞洲素人",
+  "runtime": "js",
+  "version": "1.0.390"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "nunuyy",
+  "name": "努努影院",
+  "version": "1.0.425",
+  "description": "努努影院（nnyy.in）：電影／電視劇／綜藝／動漫分類、類型／地區／年代／排序篩選、導演／主演、關鍵字搜尋、多線路 HLS 高清直連播放",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "comic": false,
+  "coverAspect": "portrait",
+  "baseUrl": "https://nnyy.in",
+  "aliases": [
+    "nnyy",
+    "nunuyy",
+    "nnyy.in",
+    "www.nnyy.in"
+  ],
+  "hostSuffixes": [
+    ".nnyy.in"
+  ],
+  "hosts": [
+    "nnyy.in",
+    "www.nnyy.in",
+    "hn.bfvvs.com",
+    "v.gsuus.com",
+    "vv.jisuzyv.com",
+    "play.xluuss.com"
+  ],
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ]
+}

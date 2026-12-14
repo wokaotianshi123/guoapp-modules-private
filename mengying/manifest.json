@@ -1,0 +1,18 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://myzys.cc",
+  "capabilities": [
+    "search"
+  ],
+  "description": "成人AI短劇 · 在线搜索（仅成人AI短剧分类）",
+  "hosts": [
+    "myzys.cc",
+    "www.myzys.cc"
+  ],
+  "id": "mengying",
+  "name": "夢影資源社",
+  "runtime": "js",
+  "shortDrama": true,
+  "version": "1.0.435"
+}

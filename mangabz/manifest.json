@@ -1,0 +1,33 @@
+{
+  "adult": false,
+  "aliases": [
+    "mangabz",
+    "www.mangabz.com"
+  ],
+  "api": 1,
+  "baseUrl": "https://mangabz.com",
+  "capabilities": [
+    "search",
+    "comic",
+    "suggestions"
+  ],
+  "comic": true,
+  "coverAspect": "portrait",
+  "description": "MangaBz（mangabz.com）：繁體日漫／題材分類、搜尋、章節列表與漫畫閱讀（章節圖片經 chapterimage.ashx 簽名取回，圖片需帶章節頁 Referer）",
+  "hostSuffixes": [
+    ".mangabz.com"
+  ],
+  "hosts": [
+    "mangabz.com",
+    "*.mangabz.com",
+    "image.mangabz.com",
+    "cover.mangabz.com",
+    "css.mangabz.com",
+    "static.mangabz.com"
+  ],
+  "id": "mangabz",
+  "name": "MangaBz",
+  "runtime": "js",
+  "version": "1.0.431",
+  "browserFingerprint": true
+}

@@ -1,0 +1,36 @@
+{
+  "adult": true,
+  "aliases": [
+    "live.sooplive.co.kr"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://play.sooplive.co.kr",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover"
+  ],
+  "coverAspect": "landscape",
+  "description": "SOOP 韓國性感舞蹈與比基尼直播：性感直播／性感舞蹈／比基尼分類、最多觀看／最新排序、主播搜尋與 HLS 直播播放",
+  "hostSuffixes": [
+    ".sooplive.com"
+  ],
+  "hosts": [
+    "sch.sooplive.co.kr",
+    "live.sooplive.co.kr",
+    "livestream-manager.sooplive.com",
+    "play.sooplive.co.kr",
+    "sooplive.co.kr",
+    "*.sooplive.co.kr",
+    "sooplive.com",
+    "*.sooplive.com"
+  ],
+  "id": "sooplive",
+  "live": true,
+  "livePublic": false,
+  "name": "SOOP",
+  "runtime": "js",
+  "version": "1.0.280"
+}

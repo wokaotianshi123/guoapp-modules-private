@@ -1,0 +1,47 @@
+{
+  "id": "lvguo",
+  "name": "绿果短剧",
+  "version": "1.0.398",
+  "description": "绿果短剧：7 分类、筛选排序、热播/新剧榜、搜索建议、推荐流、详情元数据补全与 CDN 直连播放",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "comic": false,
+  "shortDrama": true,
+  "coverAspect": "portrait",
+  "continuousFeed": true,
+  "aliases": [
+    "lvguodj.com",
+    "www.lvguodj.com"
+  ],
+  "hostSuffixes": [
+    ".lvguodj.com"
+  ],
+  "hosts": [
+    "www.lvguodj.com",
+    "lvguodj.com",
+    "cdn.lvguodj.com",
+    "*.lvguodj.com"
+  ],
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "rankings",
+    "cover",
+    "metadata"
+  ],
+  "rankings": [
+    {
+      "id": "lvguo-hot",
+      "name": "绿果热播榜",
+      "description": "绿果短剧播放最多热榜"
+    },
+    {
+      "id": "lvguo-new",
+      "name": "绿果新剧榜",
+      "description": "绿果短剧最新上架榜"
+    }
+  ],
+  "baseUrl": "https://www.lvguodj.com"
+}

@@ -1,0 +1,31 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://komikindo.blog",
+  "capabilities": [
+    "search",
+    "comic",
+    "suggestions"
+  ],
+  "comic": true,
+  "coverAspect": "portrait",
+  "description": "Komikindo（印尼語）成人漫畫模組：最近更新／熱門／最新上架及 Manhwa／Manga／Mature 等題材分類、搜尋與建議、章節閱讀（圖片需 Referer，已處理；需 app +149 起的漫畫閱讀器）",
+  "hostSuffixes": [
+    ".komikindo.blog",
+    ".linksaya.com"
+  ],
+  "hosts": [
+    "*.linksaya.com",
+    "i0.wp.com",
+    "i1.wp.com",
+    "i2.wp.com",
+    "i3.wp.com",
+    "komikindo.blog",
+    "linksaya.com",
+    "www.komikindo.blog"
+  ],
+  "id": "komikindo",
+  "name": "Komikindo",
+  "runtime": "js",
+  "version": "1.0.186"
+}

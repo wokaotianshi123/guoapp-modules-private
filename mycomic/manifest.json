@@ -1,0 +1,26 @@
+{
+  "adult": false,
+  "api": 1,
+  "baseUrl": "https://mycomic.com",
+  "browserFetch": true,
+  "capabilities": [
+    "search",
+    "comic"
+  ],
+  "comic": true,
+  "coverAspect": "portrait",
+  "description": "MyComic（mycomic.com）漫畫模組：分類瀏覽、搜尋、章節閱讀（需 app +149 起的漫畫閱讀器）",
+  "hostSuffixes": [
+    ".biccam.com"
+  ],
+  "hosts": [
+    "mycomic.com",
+    "biccam.com",
+    "*.biccam.com"
+  ],
+  "id": "mycomic",
+  "name": "MyComic",
+  "runtime": "js",
+  "verifyUrl": "https://mycomic.com/comics",
+  "version": "1.0.290"
+}

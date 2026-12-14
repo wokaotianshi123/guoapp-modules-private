@@ -1,0 +1,18 @@
+{
+  "id": "mdzy",
+  "name": "魔都资源",
+  "version": "1.0.2",
+  "description": "魔都资源：MacCMS 采集接口，独立 modum3u8 线路，分类、搜索、详情与播放。",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "hosts": [
+    "www.mdzyapi.com",
+    "mdzyapi.com"
+  ],
+  "baseUrl": "https://www.mdzyapi.com",
+  "capabilities": [
+    "search",
+    "recommendations"
+  ]
+}

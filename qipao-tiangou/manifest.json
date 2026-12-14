@@ -1,0 +1,55 @@
+{
+  "id": "qipao-tiangou",
+  "name": "气泡TV·闪电秒播",
+  "version": "1.0.399",
+  "description": "气泡TV（qipaotv）— 闪电秒播线路，三域名自动切换，支持分类浏览、搜索建议、推荐流、封面与详情元数据补全、多线路分集播放。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "*.18bb.sxyjspsc.com",
+    "*.aliyun.cctv05.com",
+    "*.eu7tu.shuma5588.com",
+    "*.fvw.fvwqohg.com",
+    "*.hweu2.hulichuang.mobi",
+    "*.qipaosp.dpdns.org",
+    "*.qipaotv.dpdns.org",
+    "*.t0.97img.com",
+    "*.tgqp.rhpeda.com",
+    "*.www.qipaotv.com",
+    "18bb.sxyjspsc.com",
+    "aliyun.cctv05.com",
+    "eu7tu.shuma5588.com",
+    "fvw.fvwqohg.com",
+    "fvw.fvwqohg.com:51666",
+    "hweu2.hulichuang.mobi",
+    "qipaosp.dpdns.org",
+    "qipaotv.dpdns.org",
+    "t0.97img.com",
+    "tgqp.rhpeda.com",
+    "www.qipaotv.com"
+  ],
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "allowEmptyCatalog": true,
+  "noHostRotation": true,
+  "comic": false,
+  "coverAspect": "portrait",
+  "baseUrl": "https://qipaotv.dpdns.org",
+  "aliases": [
+    "qipaotv",
+    "qipaotv.dpdns.org",
+    "www.qipaotv.com",
+    "qipaosp.dpdns.org"
+  ],
+  "hostSuffixes": [
+    ".qipaotv.dpdns.org",
+    ".qipaotv.com",
+    ".qipaosp.dpdns.org"
+  ]
+}

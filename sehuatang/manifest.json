@@ -1,0 +1,47 @@
+{
+  "id": "sehuatang",
+  "name": "98堂 (色花堂)",
+  "version": "1.0.466",
+  "description": "98堂（sehuatang.org）在线视频区：中文字幕、国产自拍、日韩无码/有码、欧美、动漫、三级在线播放",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "coverAspect": "landscape",
+  "browserFingerprint": true,
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata",
+    "account"
+  ],
+  "baseUrl": "https://www.sehuatang.org",
+  "aliases": [
+    "sehuatang.org",
+    "www.sehuatang.org",
+    "sehuatang.net",
+    "www.sehuatang.net"
+  ],
+  "hostSuffixes": [
+    ".sehuatang.org",
+    ".sehuatang.net"
+  ],
+  "hosts": [
+    "www.sehuatang.org",
+    "sehuatang.org",
+    "*.sehuatang.org",
+    "www.sehuatang.net",
+    "sehuatang.net",
+    "*.sehuatang.net",
+    "tu.jhdnsd1.courses",
+    "*.jhdnsd1.courses"
+  ],
+  "auth": {
+    "type": "browser",
+    "url": "https://www.sehuatang.org/member.php?mod=logging&action=login",
+    "saveMode": "manual",
+    "bridge": false,
+    "label": "98堂登入"
+  }
+}

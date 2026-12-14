@@ -1,0 +1,34 @@
+{
+  "adult": true,
+  "aliases": [
+    "sooplive.co.kr",
+    "vod.sooplive.co.kr"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://vod.sooplive.co.kr",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "SOOP 韓國主播錄播：性感舞蹈／比基尼／內衣、排序與時間篩選、搜尋、推薦與 HLS 播放",
+  "hostSuffixes": [
+    ".sooplive.com"
+  ],
+  "hosts": [
+    "vod.sooplive.co.kr",
+    "sch.sooplive.co.kr",
+    "api.m.sooplive.co.kr",
+    "sooplive.co.kr",
+    "*.sooplive.co.kr",
+    "sooplive.com",
+    "*.sooplive.com"
+  ],
+  "id": "sooprec",
+  "name": "SOOP录播",
+  "runtime": "js",
+  "version": "1.0.281"
+}

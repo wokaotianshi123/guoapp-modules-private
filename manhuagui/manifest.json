@@ -1,0 +1,27 @@
+{
+  "adult": false,
+  "api": 1,
+  "baseUrl": "https://www.manhuagui.com",
+  "capabilities": [
+    "search",
+    "comic"
+  ],
+  "comic": true,
+  "coverAspect": "portrait",
+  "description": "漫畫櫃（manhuagui.com）漫畫模組：分類瀏覽、搜尋、章節閱讀（需 app +149 起的漫畫閱讀器）",
+  "hostSuffixes": [
+    ".hamreus.com",
+    ".mhgui.com"
+  ],
+  "hosts": [
+    "www.manhuagui.com",
+    "cf.mhgui.com",
+    "us.hamreus.com",
+    "*.hamreus.com",
+    "*.mhgui.com"
+  ],
+  "id": "manhuagui",
+  "name": "漫畫櫃",
+  "runtime": "js",
+  "version": "1.0.161"
+}

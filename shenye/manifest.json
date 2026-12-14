@@ -1,0 +1,22 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://licefor.aisydj.cc",
+  "capabilities": [
+    "search",
+    "cover",
+    "metadata"
+  ],
+  "description": "深夜短劇：AI成人短劇、AI成人漫劇，含搜尋與加密 HLS 播放（轉自上游 i短剧插件）",
+  "hosts": [
+    "licefor.aisydj.cc",
+    "*.aisydj.cc",
+    "media.hgpicimg.cc",
+    "*.hgpicimg.cc"
+  ],
+  "id": "shenye",
+  "name": "深夜短劇",
+  "runtime": "js",
+  "shortDrama": true,
+  "version": "1.0.330"
+}

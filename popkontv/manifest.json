@@ -1,0 +1,35 @@
+{
+  "adult": true,
+  "aliases": [
+    "popkontv.com",
+    "www.popkontv.com"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://www.popkontv.com",
+  "browserFetch": true,
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "PopkonTV 韓國主播錄播：推薦／最新／熱門、排序篩選、標籤搜尋、推薦與 MP4 播放",
+  "hostSuffixes": [
+    ".popkontv.com",
+    ".hscdn.com"
+  ],
+  "hosts": [
+    "www.popkontv.com",
+    "popkontv.com",
+    "*.popkontv.com",
+    "*.hscdn.com",
+    "hscdn.com"
+  ],
+  "id": "popkontv",
+  "name": "PopkonTV录播",
+  "runtime": "js",
+  "verifyUrl": "https://www.popkontv.com/vod",
+  "version": "1.0.207"
+}

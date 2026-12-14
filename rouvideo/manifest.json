@@ -1,0 +1,40 @@
+{
+  "adult": true,
+  "aliases": [
+    "rou.video",
+    "www.rou.video"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://rou.video",
+  "browserFetch": true,
+  "capabilities": [
+    "search",
+    "suggestions",
+    "cover",
+    "metadata"
+  ],
+  "description": "肉视频成人影片庫：推薦／最新與自拍流出、國產AV、探花、日本、麻豆傳媒、OnlyFans 分類、排序篩選、搜尋與 HLS 播放",
+  "hostSuffixes": [
+    ".rou.video",
+    ".rn252.xyz",
+    ".mekz27.xyz",
+    ".qimg55.xyz"
+  ],
+  "hosts": [
+    "rou.video",
+    "www.rou.video",
+    "*.rou.video",
+    "rn252.xyz",
+    "*.rn252.xyz",
+    "mekz27.xyz",
+    "*.mekz27.xyz",
+    "qimg55.xyz",
+    "*.qimg55.xyz"
+  ],
+  "id": "rouvideo",
+  "name": "肉视频",
+  "runtime": "js",
+  "verifyUrl": "https://rou.video/",
+  "version": "1.0.208"
+}

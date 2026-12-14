@@ -1,0 +1,24 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://nudecosplay.biz",
+  "capabilities": [
+    "search",
+    "comic",
+    "suggestions"
+  ],
+  "comic": true,
+  "description": "NudeCosplay Cosplay 寫真圖集模組：總熱門／本月熱門／本週熱門／最新、分級與排序篩選、標籤搜尋與建議、整套寫真閱讀（需 app +149 起的漫畫閱讀器）",
+  "hostSuffixes": [
+    ".nudecosplay.biz"
+  ],
+  "hosts": [
+    "nudecosplay.biz",
+    "*.nudecosplay.biz"
+  ],
+  "id": "nudecosplay",
+  "name": "NudeCosplay",
+  "runtime": "js",
+  "version": "1.0.205",
+  "image": true
+}

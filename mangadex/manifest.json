@@ -1,0 +1,27 @@
+{
+  "adult": false,
+  "api": 1,
+  "baseUrl": "https://api.mangadex.org",
+  "capabilities": [
+    "search",
+    "comic",
+    "suggestions"
+  ],
+  "comic": true,
+  "coverAspect": "portrait",
+  "description": "MangaDex（mangadex.org）漫畫模組：官方公開 API，分類瀏覽、搜尋、章節閱讀（僅全齡／輕度分級，中英文章節；需 app +149 起的漫畫閱讀器）",
+  "hostSuffixes": [
+    ".mangadex.org",
+    ".mangadex.network"
+  ],
+  "hosts": [
+    "api.mangadex.org",
+    "uploads.mangadex.org",
+    "*.mangadex.org",
+    "*.mangadex.network"
+  ],
+  "id": "mangadex",
+  "name": "MangaDex",
+  "runtime": "js",
+  "version": "1.0.397"
+}

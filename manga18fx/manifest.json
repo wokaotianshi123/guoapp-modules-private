@@ -1,0 +1,24 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://manga18fx.com",
+  "capabilities": [
+    "search",
+    "comic",
+    "suggestions"
+  ],
+  "comic": true,
+  "coverAspect": "portrait",
+  "description": "Manga18fx 英文成人韓漫模組：最新更新／熱門／韓漫 Raw 及 29 個類型分類瀏覽、搜尋、章節閱讀（免登入；需 app +149 起的漫畫閱讀器）",
+  "hostSuffixes": [
+    ".manga18fx.com"
+  ],
+  "hosts": [
+    "manga18fx.com",
+    "*.manga18fx.com"
+  ],
+  "id": "manga18fx",
+  "name": "Manga18fx",
+  "runtime": "js",
+  "version": "1.0.188"
+}

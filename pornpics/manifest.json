@@ -1,0 +1,26 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://www.pornpics.com",
+  "capabilities": [
+    "search",
+    "comic",
+    "suggestions"
+  ],
+  "comic": true,
+  "description": "PornPics 寫真圖集模組：評分榜／熱門／分類（171 類動態清單）、搜尋與建議、整套原圖閱讀（需 app +149 起的漫畫閱讀器）",
+  "hostSuffixes": [
+    ".pornpics.com"
+  ],
+  "hosts": [
+    "www.pornpics.com",
+    "pornpics.com",
+    "*.pornpics.com"
+  ],
+  "id": "pornpics",
+  "name": "PornPics",
+  "runtime": "js",
+  "verifyUrl": "https://www.pornpics.com/",
+  "version": "1.0.203",
+  "image": true
+}

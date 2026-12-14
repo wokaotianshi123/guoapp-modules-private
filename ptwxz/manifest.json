@@ -1,0 +1,130 @@
+{
+  "id": "ptwxz",
+  "name": "飄天文學",
+  "version": "1.0.421",
+  "description": "飄天文學（piaotia.com / ptwxz.com）小說模組：十大分類、全本專區、篩選排序、八大排行榜、搜尋與聯想、推薦書流、作者跳轉、書架登入同步與正文閱讀",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "novel": true,
+  "coverAspect": "portrait",
+  "baseUrl": "https://www.piaotia.com",
+  "aliases": [
+    "ptwxz",
+    "piaotia",
+    "ptwxz.com",
+    "piaotia.com",
+    "www.ptwxz.com",
+    "www.piaotia.com"
+  ],
+  "hostSuffixes": [
+    ".piaotia.com",
+    ".ptwxz.com"
+  ],
+  "hosts": [
+    "www.piaotia.com",
+    "piaotia.com",
+    "www.ptwxz.com",
+    "ptwxz.com",
+    "*.piaotia.com",
+    "*.ptwxz.com"
+  ],
+  "capabilities": [
+    "novel",
+    "search",
+    "suggestions",
+    "recommendations",
+    "rankings",
+    "cover",
+    "metadata",
+    "account",
+    "library"
+  ],
+  "rankings": [
+    {
+      "id": "ptwxz-toptime",
+      "name": "最新更新榜",
+      "description": "飄天文學最近更新小說排行"
+    },
+    {
+      "id": "ptwxz-allvisit",
+      "name": "總點擊榜",
+      "description": "飄天文學總點擊最高小說排行"
+    },
+    {
+      "id": "ptwxz-allvote",
+      "name": "總推薦榜",
+      "description": "飄天文學總推薦票最多小說排行"
+    },
+    {
+      "id": "ptwxz-goodnum",
+      "name": "總收藏榜",
+      "description": "飄天文學總收藏最多小說排行"
+    },
+    {
+      "id": "ptwxz-monthvisit",
+      "name": "月點擊榜",
+      "description": "飄天文學本月熱門點擊排行"
+    },
+    {
+      "id": "ptwxz-weekvisit",
+      "name": "週點擊榜",
+      "description": "飄天文學本週熱門點擊排行"
+    },
+    {
+      "id": "ptwxz-size",
+      "name": "字數排行榜",
+      "description": "飄天文學總字數排行"
+    },
+    {
+      "id": "ptwxz-postdate",
+      "name": "最新入庫榜",
+      "description": "飄天文學新書入庫排行"
+    }
+  ],
+  "auth": {
+    "type": "form",
+    "label": "帳號登入",
+    "url": "https://www.piaotia.com/login.php",
+    "registerUrl": "https://www.piaotia.com/register.php",
+    "fields": [
+      {
+        "id": "username",
+        "label": "帳號",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "password",
+        "label": "密碼",
+        "type": "password",
+        "required": true
+      }
+    ]
+  },
+  "libraryKinds": [
+    {
+      "id": "bookshelf",
+      "name": "書架",
+      "style": "cover"
+    }
+  ],
+  "settings": [
+    {
+      "id": "baseUrl",
+      "label": "站點域名",
+      "type": "select",
+      "default": "https://www.piaotia.com",
+      "options": [
+        {
+          "id": "https://www.piaotia.com",
+          "name": "piaotia.com（主站）"
+        },
+        {
+          "id": "https://www.ptwxz.com",
+          "name": "ptwxz.com（備用）"
+        }
+      ]
+    }
+  ]
+}

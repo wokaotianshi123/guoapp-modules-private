@@ -1,0 +1,44 @@
+{
+  "id": "mutefun",
+  "name": "MuteFun動漫",
+  "version": "1.0.424",
+  "description": "MuteFun動漫（www.mutedm.com / www.2kdm.com）：日漫／美漫／特攝／日劇／今日更新／新片上線／週期表分類、詳情選集、首選線路 MP4/HLS 直連播放",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "comic": false,
+  "coverAspect": "portrait",
+  "baseUrl": "https://www.mutedm.com",
+  "aliases": [
+    "mutefun",
+    "mutedm",
+    "2kdm",
+    "www.mutedm.com",
+    "www.2kdm.com",
+    "www.mutefun.tv"
+  ],
+  "hostSuffixes": [
+    ".mutedm.com",
+    ".2kdm.com",
+    ".mutefun.tv",
+    ".31dm.com",
+    ".anibt.net"
+  ],
+  "hosts": [
+    "www.mutedm.com",
+    "www.2kdm.com",
+    "www.mutefun.tv",
+    "r2.31dm.com",
+    "r2s.31dm.com",
+    "bgmimg.anibt.net",
+    "*.mutedm.com",
+    "*.31dm.com"
+  ],
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ]
+}

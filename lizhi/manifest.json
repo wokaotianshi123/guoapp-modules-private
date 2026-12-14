@@ -1,0 +1,28 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://liz01.com",
+  "capabilities": [
+    "search",
+    "cover",
+    "metadata"
+  ],
+  "description": "荔枝短劇：全部/熱門/熱播周榜及都市、古裝、玄幻等 18 分類，含搜尋與簽名 HLS 播放（轉自上游 i短剧插件；站方封面為加密圖，app 下載時自動解密）",
+  "hosts": [
+    "liz01.com",
+    "www.liz01.com",
+    "www.xnimgaaa.com",
+    "*.xnimgaaa.com",
+    "media.locals3canplaycdn.com",
+    "*.locals3canplaycdn.com",
+    "*.hcubam.com",
+    "*.iwanna.tv",
+    "videos.xncfcdnserver.com",
+    "*.xncfcdnserver.com"
+  ],
+  "id": "lizhi",
+  "name": "荔枝短劇",
+  "runtime": "js",
+  "shortDrama": true,
+  "version": "1.0.335"
+}

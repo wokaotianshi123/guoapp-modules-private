@@ -1,0 +1,35 @@
+{
+  "adult": true,
+  "aliases": [
+    "pornhub.com",
+    "www.pornhub.com"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://www.pornhub.com",
+  "browserFetch": true,
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "Pornhub 成人視頻：熱門／最新／最多觀看／好評與主要分類、搜尋排序、HLS 多畫質播放",
+  "hostSuffixes": [
+    ".pornhub.com",
+    ".phncdn.com"
+  ],
+  "hosts": [
+    "pornhub.com",
+    "www.pornhub.com",
+    "*.pornhub.com",
+    "phncdn.com",
+    "*.phncdn.com"
+  ],
+  "id": "pornhub",
+  "name": "Pornhub",
+  "runtime": "js",
+  "verifyUrl": "https://www.pornhub.com/",
+  "version": "1.0.248"
+}

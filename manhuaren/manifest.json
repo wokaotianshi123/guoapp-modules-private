@@ -1,0 +1,32 @@
+{
+  "adult": false,
+  "aliases": [
+    "manhuaren",
+    "www.manhuaren.com"
+  ],
+  "api": 1,
+  "baseUrl": "https://www.manhuaren.com",
+  "capabilities": [
+    "search",
+    "comic",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "comic": true,
+  "coverAspect": "portrait",
+  "description": "漫畫人（www.manhuaren.com）：全部／原創／日韓／熱血／冒險等 29 個分類、搜尋、章節列表與漫畫閱讀；章節圖片一次取齊，唔使逐頁等",
+  "hostSuffixes": [
+    ".manhuaren.com",
+    ".cdndm5.com"
+  ],
+  "hosts": [
+    "www.manhuaren.com",
+    "*.cdndm5.com"
+  ],
+  "id": "manhuaren",
+  "name": "漫畫人",
+  "runtime": "js",
+  "version": "1.0.439"
+}

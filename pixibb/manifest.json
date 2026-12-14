@@ -1,0 +1,28 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://hub.pixibb.com",
+  "capabilities": [
+    "search",
+    "comic",
+    "suggestions"
+  ],
+  "comic": true,
+  "description": "PixiBB Cosplay 與寫真圖集模組：推薦／最新／Cosplay／Sexy Girls 分類、分類與 AI 篩選、角色搜尋、整套圖集閱讀（需 app +149 起的漫畫閱讀器）",
+  "hostSuffixes": [
+    ".pixibb.com"
+  ],
+  "hosts": [
+    "hub.pixibb.com",
+    "sexy.pixibb.com",
+    "cosplay.pixibb.com",
+    "*.pixibb.com",
+    "pixibb.com"
+  ],
+  "id": "pixibb",
+  "name": "PixiBB",
+  "runtime": "js",
+  "verifyUrl": "https://hub.pixibb.com/",
+  "version": "1.0.206",
+  "image": true
+}

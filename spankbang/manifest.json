@@ -1,0 +1,35 @@
+{
+  "adult": true,
+  "aliases": [
+    "spankbang.com",
+    "www.spankbang.com"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://spankbang.com",
+  "browserFetch": true,
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "SpankBang 成人影片模組：推薦／標籤分類、搜尋、多畫質 MP4 播放（站點驗證經瀏覽器自愈）",
+  "hostSuffixes": [
+    ".spankbang.com",
+    ".sb-cd.com"
+  ],
+  "hosts": [
+    "spankbang.com",
+    "www.spankbang.com",
+    "*.spankbang.com",
+    "sb-cd.com",
+    "*.sb-cd.com"
+  ],
+  "id": "spankbang",
+  "name": "SpankBang",
+  "runtime": "js",
+  "verifyUrl": "https://spankbang.com/",
+  "version": "1.0.178"
+}

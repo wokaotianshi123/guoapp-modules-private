@@ -1,0 +1,29 @@
+{
+  "adult": true,
+  "aliases": [],
+  "api": 1,
+  "baseUrl": "https://ok.xxx",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "comic": false,
+  "coverAspect": "landscape",
+  "description": "OKXXX（ok.xxx）：最新／熱門／飆升影片分類、搜尋、推薦與多畫質 MP4 播放（720p / 480p / 360p）",
+  "hostSuffixes": [
+    ".ok.xxx"
+  ],
+  "hosts": [
+    "ok.xxx",
+    "www.ok.xxx",
+    "static.ok.xxx",
+    "*.ok.xxx"
+  ],
+  "id": "okxxx",
+  "name": "OKXXX",
+  "runtime": "js",
+  "version": "1.0.393"
+}

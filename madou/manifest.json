@@ -1,0 +1,27 @@
+{
+  "adult": true,
+  "aliases": [
+    "麻豆社",
+    "madou",
+    "madou.club"
+  ],
+  "allowEmptyCatalog": true,
+  "api": 1,
+  "baseUrl": "https://madou.club",
+  "capabilities": [
+    "search",
+    "suggestions",
+    "recommendations",
+    "cover",
+    "metadata"
+  ],
+  "description": "國產劇情片聚合 · 麻豆傳媒等製片廠分類",
+  "hosts": [
+    "madou.club",
+    "dash.madou.club"
+  ],
+  "id": "madou",
+  "name": "麻豆社",
+  "runtime": "js",
+  "version": "1.0.155"
+}

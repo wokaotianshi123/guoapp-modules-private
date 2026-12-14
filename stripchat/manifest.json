@@ -1,0 +1,23 @@
+{
+  "adult": true,
+  "api": 1,
+  "baseUrl": "https://stripchat.com",
+  "capabilities": [
+    "search"
+  ],
+  "coverAspect": "landscape",
+  "description": "StripChat 成人直播：女主播／情侶／男主播／Trans",
+  "hosts": [
+    "stripchat.com",
+    "*.stripchat.com",
+    "*.doppiocdn.org",
+    "*.doppiocdn.com",
+    "*.doppiocdn.media"
+  ],
+  "id": "stripchat",
+  "live": true,
+  "livePublic": false,
+  "name": "StripChat",
+  "runtime": "js",
+  "version": "1.0.238"
+}
