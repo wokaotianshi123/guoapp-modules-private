@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SKIP_DIRS = {"dist", "build", ".git", ".github", "node_modules"}
 MODULE_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
 MODULE_VERSION = re.compile(r"^\d+\.\d+\.\d+$")
-API_VERSION = 1
+INDEX_FORMAT = 1
+SUPPORTED_API_VERSIONS = (1, 2)
 DEFAULT_REPO = "jqk4388/guoapp-modules-private"
 
 
@@ -63,7 +64,7 @@ def read_entry(directory: Path, repo: str) -> dict | None:
         return None
     if not isinstance(version, str) or not MODULE_VERSION.match(version):
         return None
-    if manifest.get("api") != API_VERSION:
+    if manifest.get("api") not in SUPPORTED_API_VERSIONS:
         return None
     name = manifest.get("name")
     if not isinstance(name, str) or not name.strip():
@@ -73,7 +74,7 @@ def read_entry(directory: Path, repo: str) -> dict | None:
         "name": name.strip(),
         "version": version,
         "description": str(manifest.get("description") or ""),
-        "api": API_VERSION,
+        "api": manifest["api"],
         "adult": bool(manifest.get("adult")),
         "repo": repo,
         "tag": f"{identifier}-v{version}",
@@ -91,7 +92,7 @@ def build(repo: str) -> dict:
         if entry is not None:
             modules.append(entry)
     modules.sort(key=lambda item: item["id"])
-    return {"format": API_VERSION, "modules": modules}
+    return {"format": INDEX_FORMAT, "modules": modules}
 
 
 def main() -> int:
