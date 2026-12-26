@@ -92,6 +92,7 @@ function fetchRaw(url, referer, method) {
   var res = host.fetch({
     method: method || "GET",
     url: url,
+    followRedirects: true,
     headers: { Referer: referer || SITE + "/", "User-Agent": USER_AGENT },
     timeoutMs: 30000,
     limit: 6 * 1024 * 1024,

@@ -720,11 +720,12 @@ function resolveMedia(task) {
     throw new Error("肉视频 請求失敗（HTTP " + res.status + "）");
   }
   var playlist = playlistFromPng(res.body);
+  var mediaUrl = String(res.url || hlsUrl);
   var media = host.prepareWebMedia(
-    { url: hlsUrl, playlist: playlist, referer: detailUrl, quality: 720, label: "原画 · HLS" },
+    { url: mediaUrl, playlist: playlist, referer: detailUrl, quality: 720, label: "原画 · HLS" },
     "肉视频");
   var result = {
-    url: media.url || hlsUrl,
+    url: media.url || mediaUrl,
     referer: media.referer || detailUrl,
     quality: media.quality || 720,
     label: media.label || "原画 · HLS"

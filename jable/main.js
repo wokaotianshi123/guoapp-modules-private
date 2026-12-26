@@ -2,7 +2,26 @@
 // 分类 id 仅用小写/数字/连字符（无斜杠），避免客户端路由丢参
 // 列表优先使用 /page/ 分页，兼容 ?page=
 
-const SITE = "https://jable.tv";
+const LINE_POOL = ["https://jable66.com", "https://jable.tv", "https://jable02.net"];
+let SITE = LINE_POOL[0];
+function rememberLine(base) {
+  if (LINE_POOL.indexOf(base) < 0) return;
+  SITE = base;
+  try { host.cacheSet("line", base, 0); } catch (e) {}
+}
+function storedLine() {
+  let v = "";
+  try { v = host.cacheGet("line"); } catch (e) { v = ""; }
+  return typeof v === "string" && LINE_POOL.indexOf(v) >= 0 ? v : "";
+}
+function lineOrder() {
+  const out = [];
+  const push = function (b) { if (b && out.indexOf(b) < 0) out.push(b); };
+  push(storedLine());
+  push(SITE);
+  for (let i = 0; i < LINE_POOL.length; i++) push(LINE_POOL[i]);
+  return out;
+}
 const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
@@ -100,19 +119,18 @@ function headers(st, referer) {
 function isChallenge(body, status) {
   const s = String(body || "");
   if (status === 403 || status === 503) return true;
-  return /cf-browser-verification|challenge-platform|Just a moment|Checking your browser|cdn-cgi\/challenge/i.test(
+  return /cf-browser-verification|Just a moment|Checking your browser/i.test(
     s
   );
 }
 
-function fetchHtml(st, url, soft) {
-  const full = /^https?:/i.test(url) ? url : SITE + url;
+function fetchOnce(st, full, referer, soft) {
   let res = null;
   try {
     res = host.fetch({
       url: full,
       method: "GET",
-      headers: headers(st, SITE + "/"),
+      headers: headers(st, referer),
       timeoutMs: 25000,
       anyStatus: true,
       followRedirects: true,
@@ -121,7 +139,7 @@ function fetchHtml(st, url, soft) {
   } catch (e) {
     const msg = String((e && e.message) || e);
     if (soft) return { ok: false, body: "", error: msg };
-    throw new Error("连不上 jable.tv：" + msg);
+    throw new Error("连不上 Jable 线路：" + msg);
   }
   if (res && res.headers) {
     jarMerge(st, res.headers["set-cookie"] || res.headers["Set-Cookie"] || "");
@@ -146,6 +164,30 @@ function fetchHtml(st, url, soft) {
     throw new Error("返回内容为空");
   }
   return { ok: true, body: body, error: "" };
+}
+
+function fetchHtml(st, url, soft) {
+  if (/^https?:/i.test(url)) return fetchOnce(st, url, SITE + "/", soft);
+  const order = lineOrder();
+  let last = null;
+  for (let i = 0; i < order.length; i++) {
+    const base = order[i];
+    let r;
+    try {
+      r = fetchOnce(st, base + url, base + "/", true);
+    } catch (e) {
+      r = { ok: false, body: "", error: String((e && e.message) || e) };
+    }
+    if (r.ok || /^(404|HTTP )/.test(String(r.error || ""))) {
+      rememberLine(base);
+      return r;
+    }
+    last = r;
+  }
+  if (soft) {
+    return last || { ok: false, body: "", error: "empty" };
+  }
+  throw new Error("Jable 线路都连不上：" + String((last && last.error) || ""));
 }
 
 function abs(u) {
@@ -321,7 +363,7 @@ function parseList(html) {
   const chunks = s.split(/class=["'][^"']*video-img-box/i);
   for (let i = 1; i < chunks.length; i++) {
     const seg = chunks[i].slice(0, 5000);
-    const hm = seg.match(/href=["'](?:https?:\/\/(?:www\.)?jable\.tv)?\/videos\/([a-z0-9\-]+)\//i);
+    const hm = seg.match(/href=["'](?:https?:\/\/[^"'\/]+)?\/videos\/([a-z0-9\-]+)\//i);
     if (!hm) continue;
     const id = hm[1].toLowerCase();
     if (seen[id]) continue;
@@ -350,7 +392,7 @@ function parseList(html) {
   }
   // 兜底：仅链接
   if (!out.length) {
-    const re = /href=["'](?:https?:\/\/(?:www\.)?jable\.tv)?\/videos\/([a-z0-9\-]+)\//gi;
+    const re = /href=["'](?:https?:\/\/[^"'\/]+)?\/videos\/([a-z0-9\-]+)\//gi;
     let m;
     while ((m = re.exec(s))) {
       const id = m[1].toLowerCase();
@@ -403,7 +445,7 @@ function detailScope(html) {
 function extractRoutePath(href) {
   let u = String(href || "").replace(/&amp;/gi, "&").trim();
   if (!u || u.startsWith("#") || /^javascript:/i.test(u)) return "";
-  u = u.replace(/^https?:\/\/(?:www\.)?jable\.tv/i, "");
+  u = u.replace(/^https?:\/\/[^\/]+/i, "");
   u = u.split(/[?#]/)[0];
   if (!u.startsWith("/")) return "";
   const m = u.match(/^\/(models|tags|categories)\/([^/]+)\/?$/i);
@@ -671,8 +713,8 @@ function detail(sourceId) {
   if (!/^[a-z0-9][a-z0-9\-]{0,79}$/.test(vid)) {
     throw new Error("无效的影片 ID");
   }
-  const pageUrl = SITE + "/videos/" + vid + "/";
   const r = fetchHtml(st, "/videos/" + vid + "/", false);
+  const pageUrl = SITE + "/videos/" + vid + "/";
   const info = detailInfo(r.body);
   const hls = pickStream(r.body);
   const drama = {

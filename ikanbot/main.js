@@ -597,6 +597,23 @@ function detail(sourceId) {
   };
 }
 
+function preferPlayable(options, referer) {
+  var limit = options.length;
+  for (var i = 0; i < limit; i++) {
+    try {
+      var result = host.fetchPlaylist({ url: options[i].url, referer: referer });
+      if (result && String(result.playlist || "").indexOf("#EXTM3U") >= 0) {
+        if (i > 0) {
+          var picked = options.splice(i, 1)[0];
+          options.unshift(picked);
+        }
+        return options;
+      }
+    } catch (error) {}
+  }
+  return options;
+}
+
 function resolveMedia(task) {
   var dramaId = String(task.dramaId || "");
   var split = dramaId.indexOf(":");
@@ -633,6 +650,7 @@ function resolveMedia(task) {
     if (direct) options.push({ url: direct, referer: referer });
   }
   if (options.length === 0) throw new Error("爱看机器人该集没有可用线路，请刷新详情");
+  preferPlayable(options, referer);
 
   // 注意：根对象必须新建，不能直接用 options[0] 再把 options 挂回它的 variants，
   // 否则 media.variants[0] === media 形成循环引用，宿主序列化时报错。

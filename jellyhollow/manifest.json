@@ -1,0 +1,20 @@
+{
+  "id": "jellyhollow",
+  "name": "果洞短剧",
+  "version": "1.0.0",
+  "description": "果洞（JellyHollow）短剧站：接入推荐流、全部剧集、热播榜三个频道，支持搜索、详情选集、相关推荐、分集评论与在线播放（免费集可直连，积分解锁集需在站内购买）。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "api.jellyhollow.com",
+    "*.aliyuncs.com",
+    "img.jellyhollow.com",
+    "video.jellyhollow.com"
+  ],
+  "baseUrl": "https://api.jellyhollow.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

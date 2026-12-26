@@ -1,0 +1,42 @@
+{
+  "id": "dramasq",
+  "name": "DramasQ 韓劇",
+  "version": "1.0.0",
+  "description": "DramasQ 韓劇/台劇/陸劇/日劇/美劇線上看，支援分類、地區子分類、搜索、詳情頁封面抓取，以及最多 12 路片源並行探活優選與播放器內切換視頻流",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "hosts": [
+    "dramasq.io",
+    "*.dramasq.io",
+    "*.ffzy-bofang.com",
+    "vod.ffzy-bofang.com",
+    "*.lfthirtytwo.com",
+    "v.lfthirtytwo.com",
+    "*.ukubf8.com",
+    "ukzy.ukubf8.com",
+    "*.bfvvs.com",
+    "hn.bfvvs.com",
+    "*.xluuss.com",
+    "play.xluuss.com",
+    "*.gsuus.com",
+    "v.gsuus.com",
+    "*.ppqrrs.com",
+    "v11.ppqrrs.com",
+    "*.modujx17.com",
+    "play.modujx17.com",
+    "*.rstu6.com",
+    "v15.rstu6.com",
+    "*.jisuzyv.com",
+    "vv.jisuzyv.com",
+    "*.kuktxu.com",
+    "hd.kuktxu.com",
+    "*.wgslsw.com",
+    "vod12.wgslsw.com"
+  ],
+  "baseUrl": "https://dramasq.io",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

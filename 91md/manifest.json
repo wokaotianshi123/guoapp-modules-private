@@ -1,0 +1,17 @@
+{
+  "id": "91md",
+  "name": "AV-91麻豆",
+  "version": "1.0.0",
+  "description": "MacCMS JSON · 91md.me",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "91md.me"
+  ],
+  "baseUrl": "https://91md.me",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

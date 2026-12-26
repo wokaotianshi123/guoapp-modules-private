@@ -1,0 +1,22 @@
+{
+  "id": "fanhao",
+  "name": "番号资源",
+  "version": "1.0.0",
+  "description": "番号 MacCMS（fhapi9.com）约24万条。已剔除空分类；host.fetchAsync；搜索/m3u8。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "fhapi9.com",
+    "www.fhapi9.com",
+    "1111.fhp261111.top",
+    "2612.fhv2026.com",
+    "2610.fhv2026.com",
+    "2611.fhv2026.com"
+  ],
+  "baseUrl": "https://fhapi9.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

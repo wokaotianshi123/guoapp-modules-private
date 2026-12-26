@@ -1,0 +1,19 @@
+{
+  "id": "yutupianchang",
+  "name": "玉兔片场",
+  "version": "1.0.0",
+  "description": "玉兔片场（apiyutu）：片厂/场景分区——麻豆、片商、主播、探花、网曝、换脸等。无专栏。约23万条。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "apiyutu.com",
+    "sbzytpimg12.com",
+    "lsbbf12.com"
+  ],
+  "baseUrl": "https://apiyutu.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

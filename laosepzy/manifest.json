@@ -1,0 +1,21 @@
+{
+  "id": "laosepzy",
+  "name": "老色P资源",
+  "version": "1.0.0",
+  "description": "老色P资源首页、24 个分类、关键词搜索、详情与 HLS 播放",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "apilsbzy1.com",
+    "sbzytpimg12.com",
+    "*.sbzytpimg12.com",
+    "lsbbf12.com",
+    "*.lsbbf12.com"
+  ],
+  "baseUrl": "https://apilsbzy1.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "acfan",
+  "name": "AcFan 动漫",
+  "version": "1.0.0",
+  "description": "SSR 动漫站：最新上传首页、关键词搜索与分页、11 个动画分类频道、29 个标签筛选、详情 1 起始多集选集与 HLS(AES-128) 播放，并提供相关推荐；支持账号登录/注册（账号+密码，注册需确认密码）；第 2 集起无登录门槛；内置 8 条官方导航线路，支持镜像发现与健康探测自动选线。",
+  "runtime": "js",
+  "api": 2,
+  "adult": true,
+  "hosts": [
+    "sdp2.o7foi1ui.work",
+    "gwapp.kq48n34j.work",
+    "*.ymkizv84.work",
+    "*.ingqicww.work",
+    "*.kq48n34j.work",
+    "*.jw5cqzrc.work",
+    "*.oqzwn9fg.work",
+    "ksu1.nwdfys04.work",
+    "tss3.2dovltzl.work",
+    "dgv04.obdesuh9.work",
+    "dgu5.muoh9z8d.work",
+    "gek6.s6kg2wlj.work",
+    "grr7.h5b84v7p.work",
+    "df8.if1cfoe5.work",
+    "acfansm08.com"
+  ],
+  "baseUrl": "https://sdp2.o7foi1ui.work",
+  "browserFetch": false,
+  "capabilities": [
+    "search",
+    "coverDecrypt"
+  ],
+  "coverDecrypt": [
+    {
+      "type": "xor",
+      "key": "323032302d7a71332d383838",
+      "limit": 100
+    }
+  ]
+}

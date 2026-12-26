@@ -22,7 +22,7 @@ function isCfChallenge(status, body) {
   if (status === 403 || status === 503) {
     if (!b || b.indexOf("just a moment") >= 0 || b.indexOf("cf-chl") >= 0 || b.indexOf("cf-turnstile") >= 0 || b.indexOf("cloudflare") >= 0) return true;
   }
-  return b.indexOf("just a moment") >= 0 || b.indexOf("cf-chl") >= 0 || b.indexOf("cf-turnstile") >= 0 || b.indexOf("challenge-platform") >= 0;
+  return b.indexOf("just a moment") >= 0 || b.indexOf("cf-chl") >= 0 || b.indexOf("cf-turnstile") >= 0;
 }
 function badgesFromText(text) {
   var t = String(text || "");

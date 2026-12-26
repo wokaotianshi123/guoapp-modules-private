@@ -1,20 +1,22 @@
 {
   "adult": true,
+  "aliases": ["huanghuo.ai", "黄火短剧", "黄火"],
   "api": 1,
   "baseUrl": "https://huanghuo.ai",
-  "capabilities": [
-    "search",
-    "cover",
-    "metadata"
-  ],
+  "capabilities": ["search", "suggestions", "recommendations", "cover", "metadata", "catalogState"],
+  "continuousFeed": true,
   "description": "黄火短劇：AI 成人短劇／漫劇／成人視頻，分類、搜尋與 HLS 播放",
   "hosts": [
-    "huanghuo.ai",
-    "www.huanghuo.ai"
+    "huanghuo.ai", "*.huanghuo.ai", "indhenzdv.com", "omhhgll.com", "huangh01.com",
+    "huangh02.com", "huangh03.com", "huanghuo-home.github.io", "*.github.io", "*.jsdets.cn",
+    "*.cc", "*.com", "*.net", "*.cn", "*.top", "*.vip", "*.xyz", "*.icu", "*.online",
+    "*.site", "*.club", "*.tv", "*.io", "*.org", "*.me", "*.ai", "*.lol", "*.live",
+    "*.store", "*.app", "*.pro", "*.fun", "*.best", "*.world", "*.life", "*.ink", "*.run",
+    "*.link", "*.today", "*.dev", "*.mobi"
   ],
   "id": "huanghuo",
   "name": "黄火短劇",
   "runtime": "js",
-  "shortDrama": true,
-  "version": "1.0.323"
+  "version": "2.0.0",
+  "shortDrama": true
 }

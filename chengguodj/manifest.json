@@ -1,0 +1,31 @@
+{
+  "id": "chengguodj",
+  "name": "橙果短剧",
+  "version": "1.0.0",
+  "description": "接入 chengguodj.com 公开数据接口，提供最近上新、热门推荐快捷入口、5 个内容线分类及独立题材标签入口；标签支持按名称加载，补全非连续选集，支持搜索、HLS 播放及 chengguo5.com 动态镜像线路。",
+  "runtime": "js",
+  "api": 2,
+  "adult": true,
+  "hosts": [
+    "chengguodj.com",
+    "pic.mmgbaa.cn",
+    "hls.ohjzmm.cn",
+    "chengguo5.com",
+    "www.chengguodj.com",
+    "www.chengguo5.com"
+  ],
+  "baseUrl": "https://chengguodj.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search",
+    "coverDecrypt"
+  ],
+  "coverDecrypt": [
+    {
+      "type": "aes-cbc",
+      "key": "66356439363564663735333336323730",
+      "iv": "39376236303339346162633266626531",
+      "padding": "pkcs7"
+    }
+  ]
+}

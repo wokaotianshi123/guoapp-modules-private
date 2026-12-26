@@ -1,0 +1,41 @@
+{
+  "id": "openani",
+  "name": "ANi Open",
+  "version": "1.0.0",
+  "description": "ANi Open 動畫目錄資源，依年份大類與月份子分類瀏覽、關鍵字搜尋，整合競速並行 Bangumi / AniList 與動漫站兜底封面匹配（手機／電腦雙端優化），支援 resources.ani.rip 免驗證直鏈播放。",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "hosts": [
+    "openani.an-i.workers.dev",
+    "api.bgm.tv",
+    "api.ani.rip",
+    "graphql.anilist.co",
+    "www.yinhuadm.xyz",
+    "www.agedm.io",
+    "dm84.tv",
+    "bfzyapi.com",
+    "resources.ani.rip",
+    "*.ani.rip",
+    "lain.bgm.tv",
+    "*.bgm.tv",
+    "cdn.jsdelivr.net",
+    "*.workers.dev",
+    "*.googleusercontent.com",
+    "*.googleapis.com",
+    "*.r2.cloudflarestorage.com",
+    "*.r2.dev",
+    "*.anilist.co",
+    "*.j-il.cn",
+    "*.l-il.cn",
+    "*.baidu.com",
+    "*.aqdstatic.com",
+    "*.qpic.cn",
+    "*.bfp261211.com"
+  ],
+  "baseUrl": "https://openani.an-i.workers.dev",
+  "browserFetch": true,
+  "capabilities": [
+    "search"
+  ]
+}

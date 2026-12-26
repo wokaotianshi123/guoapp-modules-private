@@ -23,6 +23,7 @@ var SITE = "https://18comic.vip";
 var USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36";
 var DEFAULT_CDN = "cdn-msp2.18comic.vip";
 var CDN_LIST = [
+  "cdn-msp.18comic.vip",
   "cdn-msp2.18comic.vip",
   "cdn-msp.jmapiproxy1.cc",
   "cdn-msp.jmapiproxy2.cc",

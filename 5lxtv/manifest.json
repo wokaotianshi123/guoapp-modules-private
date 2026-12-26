@@ -1,0 +1,19 @@
+{
+  "id": "5lxtv",
+  "name": "5lxtv",
+  "version": "1.0.0",
+  "description": "5lxtv.com SSR HTML 视频源，支持最新/有码/无码破解/短剧/中文字幕/偷拍/NTR/国产/排行频道、搜索、详情、短剧多集选集、相关推荐及 HLS 播放",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "5lxtv.com",
+    "test.imgxzp.com",
+    "*.imgxzp.com"
+  ],
+  "baseUrl": "https://5lxtv.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

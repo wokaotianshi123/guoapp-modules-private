@@ -1,525 +1,693 @@
+// 黄瓜短剧 2.0.2 封面修复：api2+coverDecrypt（封面 pic.utukdp.cn AES 加密，宿主按规则解密），其余与 2.0.0 一致
+// 黄瓜短剧 2.0.0 全面重构（基于 1.2.0 的站点结构、解析与缓存分层）
+// 1.2.0 已失效三处：主域 hgdju.com 301 搬到 hgaihub.com（白名单没有）、
+// 站点改 playbackShell 后 epPlaySrcs/videoSrc 为空（取流必失败）、封面域轮换。
+// 2.0.0：全自动找线（永久域 + /go-home/ 同族收割 + 学到的域名，候选一律过
+// 列表接口验签，持久缓存，失败换线）、播放走 GET /api/videos/:id/play 并探
+// 清单重试、动态标签分类、缓存改 JSON 字符串、manifest 宽后缀通配。
+// 模块 ID、分类 ID、剧集/章节 ID 格式与 1.2.0 一致，追剧记录不断。
 "use strict";
 
-// 黄瓜短剧 源插件（2026-11-28 按现站重写；2026-12-04 域名迁移修复）
-// 站点：https://hgaihub.com（原 hgdju.com 已 301 跳轉至此）
-// 数据：现站是传统模板页。列表靠解析 .hg-drama-card 卡片；详情页内嵌
-// <script id="videoInitialData"> JSON（集数/时长/标签/简介都在里面）。
-// 播放：旧站分集页 JSON 直接给出签名 m3u8（约 1 小时有效期）；新站
-// SSR 的 videoSrc/epPlaySrcs 为空，改由公开接口
-// GET /api/videos/<id>/play?ep=<n>&page_texts=0 回 data.video_url。
-// resolveMedia 时现攞现用。分段是 AES-128 HLS，key 是绝对 URL。
-
-var siteBase = "https://hgaihub.com";
+var siteName = "黄瓜短剧";
 var hlsScheme = "hgdju-hls://";
 var userAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36";
 var acceptHtml = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8";
-var maxBodyBytes = 3 * 1024 * 1024;
-var idPattern = /^[0-9]{1,12}$/;
+var acceptJson = "application/json, text/plain, */*";
+var maxBodyBytes = 8 << 20;
+var idPattern = /^\d{1,12}$/;
+var pageTimeout = 12000;
+
+// 永久域（2026-12-13 实查：hgdju.com 已 301 到 hgaihub.com）
+var permanentHosts = ["https://hgaihub.com", "https://hgdju.com"];
+var homeRoute = "/go-home/";
+// go-home 上出现过的跳板后缀与具体主机（随机子域无法合成，只能收割/兜底）
+var seedRelayHosts = ["https://aa90.urowaour.cc", "https://j9z70.ejmwgovs.cc"];
+var relaySuffixes = [".urowaour.cc", ".ejmwgovs.cc"];
+
+var baseCacheKey = "hgdju:base";
+var poolCacheKey = "hgdju:lines";
+var learnedCacheKey = "hgdju:learned";
+var catsCacheKey = "hgdju:cats:v200";
+var baseTtlMs = 6 * 60 * 60 * 1000;
+var poolTtlMs = 12 * 60 * 60 * 1000;
+var learnedTtlMs = 30 * 24 * 60 * 60 * 1000;
+var catsTtlMs = 12 * 60 * 60 * 1000;
+var probeBudget = 8;
 
 var cacheListMs = 4 * 60 * 1000;
-var cacheDetailMs = 25 * 60 * 1000;
-var cacheMediaMs = 3 * 60 * 1000;
-var cacheHomeMs = 10 * 60 * 1000;
+var cacheDetailMs = 30 * 60 * 1000;
+var cacheMediaMs = 8 * 60 * 1000;
+var cacheSearchMs = 10 * 60 * 1000;
 
-// kind: home/rank/recommend 单页；channel 有 latest/hot/original/random 面板；
-// plain 一般分頁列表（newest/tag/topic）。
 var channels = [
-  { id: "home", name: "推荐", kind: "home" },
-  { id: "hot", name: "热播榜", kind: "rank", path: "/ranks/hot/" },
-  { id: "new", name: "最新上架", kind: "plain", path: "/newest/" },
-  { id: "recommend", name: "热门推荐", kind: "recommend", path: "/recommend" },
-  { id: "yuanchuang", name: "黄瓜原创", kind: "channel", path: "/ai-yuanchuang/" },
-  { id: "aiduanju", name: "短剧", kind: "channel", path: "/ai-duanju/" },
-  { id: "manju", name: "漫剧", kind: "channel", path: "/ai-manju/" },
-  { id: "mogai", name: "AI魔改", kind: "plain", path: "/tag/mogai/", pagePrefix: "page/" },
-  { id: "topic-hot-aiduanju", name: "高分力作精选AI剧场", kind: "plain", path: "/topics/hot-aiduanju/" },
-  { id: "topic-campus-youth", name: "校园禁忌青春剧场", kind: "plain", path: "/topics/campus-youth/" },
-  { id: "topic-ethics-emotion", name: "禁忌伦理情感剧场", kind: "plain", path: "/topics/ethics-emotion/" },
-  { id: "topic-suspense-thriller", name: "诡夜惊魂AI剧集", kind: "plain", path: "/topics/suspense-thriller/" },
-  { id: "topic-xianxia-fantasy", name: "仙侠奇缘幻境剧场", kind: "plain", path: "/topics/xianxia-fantasy/" },
-  { id: "topic-women-romance", name: "百合禁忌情感剧场", kind: "plain", path: "/topics/women-romance/" },
-  { id: "topic-apocalypse-rebirth", name: "末世觉醒重生剧场", kind: "plain", path: "/topics/apocalypse-rebirth/" },
-  { id: "topic-historical-time-travel", name: "古风穿越情缘剧场", kind: "plain", path: "/topics/historical-time-travel/" },
-  { id: "topic-rural-emotion", name: "乡野禁忌情感剧场", kind: "plain", path: "/topics/rural-emotion/" }
+  { id: "home", name: "推荐" },
+  { id: "hot", name: "热播榜" },
+  { id: "yuanchuang", name: "原创短剧" },
+  { id: "duanju", name: "AI短剧" },
+  { id: "manju", name: "AI漫剧" },
+  { id: "potential", name: "潜力榜" }
 ];
 
-var panelSorts = ["hot", "original", "random"];
+var apiChannelMap = {
+  yuanchuang: "ai-yuanchuang",
+  duanju: "ai-duanju",
+  manju: "ai-manju"
+};
+
+var htmlChannelMap = {
+  home: "/",
+  hot: "/ranks/hot/",
+  potential: "/ranks/potential/"
+};
+
+// 标签兜底表：在线收割失败时分类也齐全；收割到新标签自动追加，ID 保持 tag-<slug>
+var FALLBACK_TAGS = [
+  ["dushi", "都市"], ["gufeng", "古风"], ["qihuan", "奇幻"], ["xiandai", "现代"],
+  ["zhichang", "职场"], ["nixi", "逆袭"], ["xiaoyuan", "校园"], ["lvmao", "绿帽"],
+  ["shunv", "熟女"], ["muzi", "母子"], ["luanlun", "乱伦"], ["xitong", "系统"],
+  ["xianxia", "仙侠"], ["fanzhuan", "反转"], ["chengzhang", "成长"], ["dananzhu", "大男主"],
+  ["xingzhuan", "性转"]
+];
+
+var memoryBase = "";
+var forceRefreshNext = false;
+var lastTimings = [];
+var failedHosts = {};
 
 // —— 基础工具 ——
 
-function cacheGet(key) {
-  try {
-    return host.cacheGet(key);
-  } catch (error) {
-    return null;
-  }
-}
-
-function cacheSet(key, value, ttl) {
-  try {
-    host.cacheSet(key, value, ttl);
-  } catch (error) {}
+function textOf(value) {
+  if (value === null || value === undefined) return "";
+  if (typeof value === "string") return value;
+  if (typeof value === "number" || typeof value === "boolean") return String(value);
+  return "";
 }
 
 function isArray(value) {
   return Object.prototype.toString.call(value) === "[object Array]";
 }
 
-function textOf(value) {
-  if (value === null || value === undefined) {
-    return "";
+function cacheGetJson(key) {
+  try {
+    var raw = host.cacheGet(key);
+    if (!raw) return null;
+    var parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return parsed && typeof parsed === "object" ? parsed : null;
+  } catch (error) {
+    return null;
   }
-  if (typeof value === "string") {
-    return value;
-  }
-  if (typeof value === "number" || typeof value === "boolean") {
-    return String(value);
-  }
-  return "";
 }
 
-function unescapeHtml(text) {
-  return String(text || "")
-    .replace(/&#x([0-9a-fA-F]+);/g, function (_, hex) {
-      return String.fromCharCode(parseInt(hex, 16));
-    })
-    .replace(/&#(\d+);/g, function (_, dec) {
-      return String.fromCharCode(parseInt(dec, 10));
-    })
-    .replace(/&quot;/g, "\"")
-    .replace(/&apos;/g, "'")
+function cacheSetJson(key, value, ttlMs) {
+  try {
+    host.cacheSet(key, JSON.stringify(value), ttlMs);
+  } catch (error) {}
+}
+
+function unescapeHtml(value) {
+  return textOf(value)
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&#x27;/gi, "'")
     .replace(/&nbsp;/g, " ")
     .replace(/&amp;/g, "&");
 }
 
-function stripTags(html) {
-  return unescapeHtml(String(html || "").replace(/<[^>]*>/g, "")).replace(/\s+/g, " ").trim();
-}
-
-function firstLine(value, max) {
-  var text = textOf(value).replace(/\s+/g, " ").trim();
-  if (max > 0 && text.length > max) {
-    text = text.slice(0, max) + "…";
-  }
+function plainOf(value, max) {
+  var text = unescapeHtml(textOf(value).replace(/<[^>]*>/g, " "));
+  text = text.replace(/\s+/g, " ").trim();
+  var limit = typeof max === "number" && max > 0 ? max : 0;
+  if (limit > 0 && text.length > limit) text = text.slice(0, limit).trim();
   return text;
 }
 
 function dateOf(value) {
-  var text = textOf(value).trim();
-  var match = text.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  var match = textOf(value).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
   return match === null ? "" : match[1] + "-" + match[2] + "-" + match[3];
 }
 
-function heatOf(value) {
-  var text = textOf(value).trim().toLowerCase();
-  var match = text.match(/^([\d.]+)\s*([w万])?$/);
-  if (match === null) {
-    return 0;
-  }
-  var num = parseFloat(match[1]);
-  if (isNaN(num)) {
-    return 0;
-  }
-  return Math.round(match[2] ? num * 10000 : num);
+function absolute(base, address) {
+  var url = textOf(address).trim();
+  if (url === "") return "";
+  if (/^https?:\/\//.test(url)) return url;
+  if (url.charAt(0) === "/") return base + url;
+  return base + "/" + url;
 }
 
-// —— 站点请求 ——
-
-function sendPage(path, timeoutMs) {
-  var address = /^https?:\/\//.test(path) ? path : siteBase + path;
-  var response = host.fetch({
-    method: "GET",
-    url: address,
-    headers: {
-      "User-Agent": userAgent,
-      Accept: acceptHtml,
-      "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.6",
-      Referer: siteBase + "/"
-    },
-    followRedirects: true,
-    anyStatus: true,
-    limit: maxBodyBytes,
-    timeoutMs: timeoutMs || 22000
-  });
-  if (response === null || response === undefined) {
-    throw new Error("站点没有响应");
-  }
-  var status = typeof response.status === "number" ? response.status : 0;
-  var body = typeof response.body === "string" ? response.body : String(response.body || "");
-  if (status === 404) {
-    throw new Error("页面不存在");
-  }
-  if (status === 403) {
-    throw new Error("站点拒绝了本次访问，稍后再试");
-  }
-  if (status !== 200) {
-    throw new Error("站点返回 HTTP " + status);
-  }
-  if (body.indexOf("<title>") < 0) {
-    throw new Error("站点返回的内容不是有效页面");
-  }
-  return body;
+function durationSeconds(label) {
+  var text = textOf(label).trim();
+  var match = text.match(/^(\d+):(\d{1,2})$/);
+  if (match !== null) return parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
+  var plain = parseInt(text, 10);
+  return isNaN(plain) ? 0 : plain;
 }
 
-function pageWithRetry(path, tries, timeoutMs) {
-  var lastError = null;
-  var total = typeof tries === "number" && tries > 0 ? tries : 3;
-  for (var attempt = 0; attempt < total; attempt++) {
-    if (attempt > 0) {
-      try {
-        host.sleep(attempt * 400);
-      } catch (error) {}
-    }
-    try {
-      return sendPage(path, attempt === 0 ? timeoutMs : (timeoutMs || 22000) - 4000);
-    } catch (error) {
-      lastError = error;
-    }
-  }
-  throw lastError === null ? new Error("站点没有响应") : lastError;
+function episodeCountOf(label) {
+  var match = textOf(label).match(/(\d+)\s*集/);
+  if (match !== null) return parseInt(match[1], 10) || 0;
+  var plain = parseInt(textOf(label), 10);
+  return isNaN(plain) ? 0 : plain;
 }
 
-// 页首有搜寻建议面板（含卡），列表解析由 <main 开始，避免混入。
-function mainSlice(html) {
-  var text = String(html || "");
-  var at = text.indexOf("<main");
-  return at >= 0 ? text.slice(at) : text;
+// —— 线路发现 ——
+var allowedTlds = ["cc", "com", "net", "cn", "top", "vip", "xyz", "icu", "online", "site", "club", "tv", "io", "org", "me", "ai", "lol", "live", "store", "app", "pro", "fun", "best", "world", "life", "ink", "run", "link", "today", "dev", "mobi"];
+var skipHosts = ["localhost", "google.com", "gstatic.com", "googletagmanager.com", "googleapis.com", "yandex.ru", "schema.org", "t.me", "x.com", "twitter.com", "facebook.com", "gitlab.com", "github.com", "tiktok.com", "youtube.com", "qq.com", "weixin.qq.com", "apple.com", "microsoft.com"];
+
+function candidateHostname(hostname) {
+  var host = textOf(hostname).toLowerCase().replace(/\.$/, "");
+  var labels = host.split(".");
+  if (labels.length < 2 || host.length > 80 || allowedTlds.indexOf(labels[labels.length - 1]) < 0) return "";
+  for (var i = 0; i < labels.length; i++) {
+    if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(labels[i])) return "";
+  }
+  for (var k = 0; k < skipHosts.length; k++) {
+    if (host === skipHosts[k] || host.slice(-skipHosts[k].length - 1) === "." + skipHosts[k]) return "";
+  }
+  return host;
 }
 
-// —— 卡片解析 ——
-
-function episodeBadgeOf(chunk) {
-  var match = chunk.match(/data-ep-base="([^"]+)"/);
-  var badge = match === null ? "" : unescapeHtml(match[1]).trim();
-  var parsed = badge.match(/^(更新至|全)(\d+)集$/);
-  if (parsed !== null) {
-    return { remark: badge, total: parseInt(parsed[2], 10) || 0, finished: parsed[1] === "全" };
-  }
-  if (badge === "全集") {
-    return { remark: badge, total: 0, finished: true };
-  }
-  return { remark: badge, total: 0, finished: false };
+function hostnameOf(raw) {
+  var value = textOf(raw).trim().replace(/\\\//g, "/");
+  if (value === "") return "";
+  if (value.indexOf("//") === 0) value = "https:" + value;
+  if (!/^https?:\/\//i.test(value)) value = "https://" + value.replace(/^\/+/, "");
+  var match = value.match(/^https?:\/\/([a-z0-9.-]+)/i);
+  return match ? candidateHostname(match[1]) : "";
 }
 
-function cardFromChunk(chunk) {
-  var idMatch = chunk.match(/href="\/video\/(\d+)\/"/);
-  if (idMatch === null) {
-    return null;
-  }
-  var id = idMatch[1];
-  var title = "";
-  var titleMatch = chunk.match(/hg-drama-card__title[^>]*>\s*<a[^>]*>([\s\S]*?)<\/a>/);
-  if (titleMatch !== null) {
-    title = stripTags(titleMatch[1].replace(/<span class="sr-only">[\s\S]*?<\/span>/g, ""));
-  }
-  if (title === "") {
-    var altMatch = chunk.match(/<img[^>]*alt="([^"]*)"/);
-    title = altMatch === null ? "" : unescapeHtml(altMatch[1]).trim();
-  }
-  if (title === "") {
-    return null;
-  }
-  var coverMatch = chunk.match(/<img[^>]*data-src="(https?:\/\/[^"]+)"/);
-  var cover = coverMatch === null ? "" : unescapeHtml(coverMatch[1]);
-  var descMatch = chunk.match(/hg-drama-card__desc[^>]*>([\s\S]*?)<\/p>/);
-  var desc = descMatch === null ? "" : firstLine(stripTags(descMatch[1]), 400);
-  var typeMatch = chunk.match(/data-track-type-name="([^"]*)"/);
-  var typeName = typeMatch === null ? "" : unescapeHtml(typeMatch[1]).trim();
-  var badge = episodeBadgeOf(chunk);
-  var tags = [];
-  var tagPattern = /<a class="hg-tag"[^>]*>([\s\S]*?)<\/a>/g;
-  var tagMatch = null;
-  while ((tagMatch = tagPattern.exec(chunk)) !== null && tags.length < 6) {
-    var tagName = stripTags(tagMatch[1].replace(/<span class="sr-only">[\s\S]*?<\/span>/g, ""));
-    if (tagName !== "" && tags.indexOf(tagName) < 0) {
-      tags.push(tagName);
-    }
-  }
-  var drama = {
-    id: host.dramaId(id),
-    source: host.source,
-    sourceId: id,
-    title: firstLine(title, 120),
-    name: firstLine(title, 120),
-    cover: cover,
-    coverUrl: cover,
-    tags: tags,
-    categoryName: typeName === "" ? "短剧" : typeName,
-    channelName: "黄瓜短剧",
-    totalEpisode: badge.total > 0 ? String(badge.total) : "1",
-    episodeCount: badge.total > 0 ? badge.total : 1,
-    releaseStatus: badge.finished ? "finished" : "ongoing"
-  };
-  if (desc !== "") {
-    drama.desc = desc;
-    drama.intro = desc;
-  }
-  if (badge.remark !== "") {
-    drama.remark = badge.remark;
-  }
-  return drama;
-}
-
-function cardsFromHtml(html, exclude) {
-  var out = [];
-  var parts = String(html || "").split("<div class=\"hg-drama-card\"");
-  for (var i = 1; i < parts.length; i++) {
-    var drama = cardFromChunk(parts[i]);
-    if (drama === null) {
-      continue;
-    }
-    if (exclude && exclude[drama.sourceId] === true) {
-      continue;
-    }
-    if (exclude) {
-      exclude[drama.sourceId] = true;
-    }
-    out.push(drama);
-  }
-  return out;
-}
-
-function rankItemsFromHtml(html) {
-  var out = [];
-  var parts = String(html || "").split("<div class=\"hg-rank-item\"");
-  for (var i = 1; i < parts.length; i++) {
-    var chunk = parts[i];
-    var idMatch = chunk.match(/data-track-id="(\d+)"/) || chunk.match(/href="\/video\/(\d+)\/"/);
-    if (idMatch === null) {
-      continue;
-    }
-    var id = idMatch[1];
-    var titleMatch = chunk.match(/data-track-title="([^"]*)"/);
-    var title = titleMatch === null ? "" : unescapeHtml(titleMatch[1]).trim();
-    if (title === "") {
-      var anchor = chunk.match(/hg-rank-item__title[^>]*>\s*<a[^>]*>([\s\S]*?)<\/a>/);
-      title = anchor === null ? "" : stripTags(anchor[1]);
-    }
-    if (title === "") {
-      continue;
-    }
-    var coverMatch = chunk.match(/<img[^>]*data-src="(https?:\/\/[^"]+)"/);
-    var cover = coverMatch === null ? "" : unescapeHtml(coverMatch[1]);
-    var descMatch = chunk.match(/hg-rank-item__desc[^>]*>([\s\S]*?)<\/p>/);
-    var desc = descMatch === null ? "" : firstLine(stripTags(descMatch[1]), 400);
-    var typeMatch = chunk.match(/data-track-type-name="([^"]*)"/);
-    var typeName = typeMatch === null ? "" : unescapeHtml(typeMatch[1]).trim();
-    var tags = [];
-    var tagPattern = /<a href="\/tag\/[^"]*"[^>]*>([^<]*)<\/a>/g;
-    var tagMatch = null;
-    while ((tagMatch = tagPattern.exec(chunk)) !== null && tags.length < 6) {
-      var tagName = stripTags(tagMatch[1]);
-      if (tagName !== "" && tags.indexOf(tagName) < 0) {
-        tags.push(tagName);
-      }
-    }
-    var drama = {
-      id: host.dramaId(id),
-      source: host.source,
-      sourceId: id,
-      title: firstLine(title, 120),
-      name: firstLine(title, 120),
-      cover: cover,
-      coverUrl: cover,
-      tags: tags,
-      categoryName: typeName === "" ? "短剧" : typeName,
-      channelName: "黄瓜短剧",
-      totalEpisode: "1",
-      episodeCount: 1,
-      releaseStatus: "ongoing"
-    };
-    if (desc !== "") {
-      drama.desc = desc;
-      drama.intro = desc;
-    }
-    out.push(drama);
-  }
-  return out;
-}
-
-// —— 面板 / 分頁 ——
-
-function panelSlice(html, panel) {
-  var text = String(html || "");
-  var gridPattern = /<div class="hg-card-grid[^>]*data-channel-panel="([a-z]+)"[^>]*>/g;
-  var starts = [];
-  var match = null;
-  while ((match = gridPattern.exec(text)) !== null) {
-    starts.push({ panel: match[1], at: match.index });
-  }
-  for (var i = 0; i < starts.length; i++) {
-    if (starts[i].panel === panel) {
-      var end = i + 1 < starts.length ? starts[i + 1].at : text.length;
-      return text.slice(starts[i].at, end);
-    }
-  }
-  return "";
-}
-
-function pagerPagesOf(html) {
-  var match = String(html || "").match(/data-pages="(\d+)"/);
-  if (match === null) {
-    return 0;
-  }
-  var pages = parseInt(match[1], 10);
-  return isNaN(pages) ? 0 : pages;
-}
-
-function channelOf(category) {
-  var value = typeof category === "string" ? category.trim() : "";
-  for (var i = 0; i < channels.length; i++) {
-    if (channels[i].id === value) {
-      return channels[i];
-    }
-  }
-  return channels[0];
-}
-
-function listRoute(channel, pageNumber) {
-  if (pageNumber <= 1) {
-    return channel.path;
-  }
-  return channel.path + (channel.pagePrefix || "") + pageNumber + "/";
-}
-
-function homeCards() {
-  var cached = cacheGet("home:cards");
-  if (cached !== null && typeof cached === "object" && isArray(cached.items)) {
-    return cached;
-  }
-  var html = pageWithRetry("/", 3, 24000);
-  var items = cardsFromHtml(mainSlice(html), {});
-  var result = { items: items, hasMore: false };
-  if (items.length > 0) {
-    cacheSet("home:cards", result, cacheHomeMs);
-  }
-  return result;
-}
-
-function catalogPage(number, category, filters) {
-  var channel = channelOf(category);
-  var pageNumber = typeof number === "number" && number > 0 ? Math.floor(number) : 1;
-  var sort = "";
-  if (filters !== null && typeof filters === "object" && typeof filters.sort === "string") {
-    sort = filters.sort;
-  }
-  if (channel.kind === "home") {
-    if (pageNumber > 1) {
-      return { items: [], hasMore: false };
-    }
-    return homeCards();
-  }
-  if (channel.kind === "rank") {
-    if (pageNumber > 1) {
-      return { items: [], hasMore: false };
-    }
-    var rankHtml = pageWithRetry(channel.path, 3, 22000);
-    return { items: rankItemsFromHtml(mainSlice(rankHtml)), hasMore: false };
-  }
-  if (channel.kind === "recommend") {
-    if (pageNumber > 1) {
-      return { items: [], hasMore: false };
-    }
-    var recHtml = pageWithRetry(channel.path, 3, 22000);
-    return { items: cardsFromHtml(mainSlice(recHtml), {}), hasMore: false };
-  }
-  var usePanel = channel.kind === "channel" && panelSorts.indexOf(sort) >= 0 ? sort : "latest";
-  if (usePanel !== "latest" && pageNumber > 1) {
-    // 非 latest 面板唔跟 URL 分頁（靜態展示），只出第一頁。
-    return { items: [], hasMore: false };
-  }
-  var cacheKey = "list:" + channel.id + ":" + usePanel + ":" + pageNumber;
-  var cached = cacheGet(cacheKey);
-  if (cached !== null && typeof cached === "object" && isArray(cached.items)) {
-    return cached;
-  }
-  var html = null;
-  try {
-    html = pageWithRetry(listRoute(channel, pageNumber), 3, 22000);
-  } catch (error) {
-    if (pageNumber > 1) {
-      return { items: [], hasMore: false };
-    }
-    throw error;
-  }
-  var scope = mainSlice(html);
-  var items = [];
-  var hasMore = false;
-  if (channel.kind === "channel") {
-    var slice = panelSlice(scope, usePanel);
-    items = cardsFromHtml(slice === "" ? scope : slice, null);
-    if (usePanel === "latest") {
-      var pages = pagerPagesOf(slice === "" ? scope : slice);
-      hasMore = pages > 0 ? pageNumber < pages : items.length >= 30;
-    }
-  } else {
-    items = cardsFromHtml(scope, null);
-    var totalPages = pagerPagesOf(scope);
-    hasMore = totalPages > 0 ? pageNumber < totalPages : items.length >= 20;
-  }
-  var result = { items: items, hasMore: hasMore };
-  if (items.length > 0) {
-    cacheSet(cacheKey, result, cacheListMs);
-  }
-  return result;
-}
-
-function categories() {
-  var list = [];
-  for (var i = 0; i < channels.length; i++) {
-    list.push({ id: channels[i].id, name: channels[i].name });
-  }
-  return list;
-}
-
-function validCategory(category) {
-  if (typeof category !== "string") {
-    return false;
-  }
-  var value = category.trim();
-  if (value === "") {
-    return true;
-  }
-  for (var i = 0; i < channels.length; i++) {
-    if (channels[i].id === value) {
-      return true;
-    }
+function isFamilyHost(hostname) {
+  if (/hgdj|hgai/.test(hostname)) return true;
+  for (var i = 0; i < relaySuffixes.length; i++) {
+    if (hostname.slice(-relaySuffixes[i].length) === relaySuffixes[i]) return true;
   }
   return false;
 }
 
-function filters(category) {
-  var channel = channelOf(category);
-  if (channel.kind !== "channel") {
-    return [];
+function rawFetch(url, options) {
+  var settings = options || {};
+  var headers = {
+    "User-Agent": userAgent,
+    Accept: settings.wantJson ? acceptJson : acceptHtml,
+    "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.6"
+  };
+  if (settings.referer) headers.Referer = settings.referer;
+  if (settings.headers) {
+    for (var key in settings.headers) {
+      if (Object.prototype.hasOwnProperty.call(settings.headers, key)) headers[key] = settings.headers[key];
+    }
   }
-  return [{
-    id: "sort",
-    name: "排序",
-    options: [
-      { id: "", name: "最新" },
-      { id: "hot", name: "最热" },
-      { id: "original", name: "原创" },
-      { id: "random", name: "随机" }
-    ]
-  }];
+  return host.fetch({
+    method: settings.method || "GET",
+    url: url,
+    headers: headers,
+    followRedirects: true,
+    limit: maxBodyBytes,
+    timeoutMs: settings.timeoutMs || pageTimeout,
+    direct: true
+  });
 }
 
-// —— 搜尋 ——
+function learnedHosts() {
+  var cached = cacheGetJson(learnedCacheKey);
+  if (cached && isArray(cached.hosts)) {
+    return cached.hosts.filter(function (h) { return typeof h === "string"; });
+  }
+  return [];
+}
+
+function learnHostsFrom(text, finalUrl) {
+  try {
+    var found = [];
+    var collect = function (hostname) {
+      if (hostname && isFamilyHost(hostname)) {
+        var url = "https://" + hostname;
+        if (found.indexOf(url) < 0) found.push(url);
+      }
+    };
+    if (finalUrl) collect(hostnameOf(finalUrl));
+    var matches = textOf(text).match(/https?:\/\/[a-z0-9.-]+\.[a-z]{2,24}/gi) || [];
+    for (var i = 0; i < matches.length; i++) collect(hostnameOf(matches[i]));
+    if (found.length === 0) return;
+    var merged = learnedHosts();
+    for (var k = 0; k < found.length; k++) {
+      if (merged.indexOf(found[k]) < 0) merged.push(found[k]);
+    }
+    cacheSetJson(learnedCacheKey, { hosts: merged.slice(0, 24), at: Date.now() }, learnedTtlMs);
+  } catch (error) {}
+}
+
+// /go-home/ 只收同族域名与已知跳板后缀，广告/外链不收；收进来的仍要验签。
+function homeRouteLines() {
+  var lines = [];
+  for (var p = 0; p < permanentHosts.length; p++) {
+    var permanent = permanentHosts[p];
+    var html = "";
+    try {
+      var res = rawFetch(permanent + homeRoute, { referer: permanent + "/", timeoutMs: 8000 });
+      if (res && res.status === 200 && typeof res.body === "string") html = res.body;
+    } catch (error) {
+      continue;
+    }
+    if (html === "") continue;
+    var matches = html.match(/https?:\/\/[a-z0-9.-]+\.[a-z]{2,24}/gi) || [];
+    for (var i = 0; i < matches.length; i++) {
+      var hostname = hostnameOf(matches[i]);
+      if (hostname && isFamilyHost(hostname)) {
+        var url = "https://" + hostname;
+        if (lines.indexOf(url) < 0) lines.push(url);
+      }
+    }
+    if (lines.length > 0) break;
+  }
+  return lines;
+}
+
+function collectLines(force) {
+  var cached = cacheGetJson(poolCacheKey);
+  if (!force && cached && isArray(cached.lines) && cached.lines.length > 0 &&
+      Date.now() - Number(cached.at || 0) < poolTtlMs) {
+    return cached.lines;
+  }
+  var lines = [];
+  var seen = {};
+  var push = function (value) {
+    var hostname = hostnameOf(value);
+    if (hostname === "" || seen[hostname]) return;
+    seen[hostname] = true;
+    lines.push("https://" + hostname);
+  };
+  permanentHosts.forEach(push);
+  learnedHosts().forEach(push);
+  homeRouteLines().forEach(push);
+  seedRelayHosts.forEach(push);
+  if (lines.length > 0) cacheSetJson(poolCacheKey, { lines: lines, at: Date.now() }, poolTtlMs);
+  return lines;
+}
+
+// 列表接口验签：能返回 JSON items 的才是主站，跳转页/仿冒站过不了。
+function probeLine(base, timeoutMs) {
+  var started = Date.now();
+  try {
+    var res = rawFetch(base + "/api/videos/category/ai-duanju?page=1&size=1", {
+      referer: base + "/", timeoutMs: timeoutMs || 8000, wantJson: true
+    });
+    if (!res || res.status !== 200 || typeof res.body !== "string") return -1;
+    var parsed = JSON.parse(res.body);
+    var items = parsed && parsed.data && parsed.data.items;
+    if (!isArray(items) || items.length === 0) return -1;
+    return Date.now() - started;
+  } catch (error) {
+    return -1;
+  }
+}
+
+function pickFastest(candidates, budget) {
+  var tested = [];
+  var seen = {};
+  var checked = 0;
+  for (var i = 0; i < candidates.length; i++) {
+    var base = candidates[i];
+    if (!base || seen[base] || failedHosts[base] || checked >= budget) continue;
+    seen[base] = true;
+    checked++;
+    var ms = probeLine(base, checked === 1 ? 8000 : 6000);
+    if (ms >= 0) tested.push({ url: base, ms: ms });
+    if (ms >= 0 && ms <= 700 && permanentHosts.indexOf(base) >= 0) break;
+    if (ms >= 0 && ms <= 1000 && tested.length >= 3) break;
+  }
+  lastTimings = tested.slice();
+  if (tested.length === 0) return "";
+  tested.sort(function (a, b) { return a.ms - b.ms; });
+  var best = tested[0];
+  for (var k = 0; k < tested.length; k++) {
+    if (permanentHosts.indexOf(tested[k].url) >= 0 && tested[k].ms <= best.ms * 1.25 + 100) {
+      return tested[k].url;
+    }
+  }
+  return best.url;
+}
+
+function rememberBase(base) {
+  memoryBase = base;
+  cacheSetJson(baseCacheKey, { base: base, at: Date.now() }, baseTtlMs);
+  return memoryBase;
+}
+
+function currentBase() {
+  var force = forceRefreshNext;
+  forceRefreshNext = false;
+  if (memoryBase !== "" && !force) return memoryBase;
+  var cached = cacheGetJson(baseCacheKey);
+  var cachedBase = cached && typeof cached.base === "string" ? cached.base : "";
+  if (!force && cachedBase !== "" && !failedHosts[cachedBase]) {
+    if (Date.now() - Number(cached.at || 0) < baseTtlMs) {
+      memoryBase = cachedBase;
+      return memoryBase;
+    }
+    if (probeLine(cachedBase, 8000) >= 0) return rememberBase(cachedBase);
+    failedHosts[cachedBase] = Date.now();
+  }
+  var picked = pickFastest(collectLines(force), probeBudget);
+  if (picked !== "") return rememberBase(picked);
+  if (cachedBase !== "") return cachedBase;
+  return permanentHosts[0];
+}
+
+function dropBase() {
+  if (memoryBase !== "") failedHosts[memoryBase] = Date.now();
+  memoryBase = "";
+  forceRefreshNext = true;
+  cacheSetJson(baseCacheKey, { base: "", at: 0 }, 1000);
+}
+
+// —— 站点请求（保留 1.2.0 的退避重试，外层加换线）——
+var retryDelays = [600, 1500, 3000];
+
+function requestOnce(base, path, timeoutMs, wantJson) {
+  var address = /^https?:\/\//.test(path) ? path : base + path;
+  var response = rawFetch(address, { referer: base + "/", timeoutMs: timeoutMs, wantJson: wantJson });
+  if (response === null || response === undefined) {
+    var e1 = new Error("站点没有响应");
+    e1.network = true;
+    throw e1;
+  }
+  var status = typeof response.status === "number" ? response.status : 0;
+  var body = typeof response.body === "string" ? response.body : String(response.body || "");
+  if (status === 404) {
+    var e2 = new Error("页面不存在");
+    e2.notFound = true;
+    throw e2;
+  }
+  if (status === 403) {
+    var e3 = new Error("站点拒绝了本次访问，稍后再试");
+    e3.network = true;
+    e3.status = 403;
+    throw e3;
+  }
+  if (status !== 200) {
+    var e4 = new Error("站点返回 HTTP " + status);
+    e4.network = status >= 500 || status === 0;
+    e4.status = status;
+    throw e4;
+  }
+  if (body.length === 0) {
+    var e5 = new Error("站点没有返回内容");
+    e5.network = true;
+    throw e5;
+  }
+  learnHostsFrom(body, response.url);
+  return body;
+}
+
+function fetchPage(path, timeoutMs, wantJson) {
+  var first = timeoutMs || pageTimeout;
+  var lastError = null;
+  for (var lineAttempt = 0; lineAttempt < 2; lineAttempt++) {
+    var base = currentBase();
+    var httpFails = 0;
+    var netFails = 0;
+    for (var attempt = 0; attempt < 4; attempt++) {
+      if (attempt > 0) {
+        try { host.sleep(retryDelays[Math.min(attempt - 1, retryDelays.length - 1)]); } catch (error) {}
+      }
+      try {
+        return requestOnce(base, path, attempt === 0 ? first : Math.min(first, 7000), wantJson);
+      } catch (error) {
+        lastError = error;
+        if (error.notFound) throw error;
+        if (error.status >= 500) {
+          httpFails++;
+          if (httpFails >= 3) break;
+        } else {
+          netFails++;
+          if (netFails >= 2) break;
+        }
+      }
+    }
+    // 这条线不行，换一条再试
+    dropBase();
+  }
+  throw lastError === null ? new Error("站点没有响应") : lastError;
+}
+
+function fetchJson(path, timeoutMs) {
+  var body = fetchPage(path, timeoutMs || pageTimeout, true);
+  var data = null;
+  try {
+    data = JSON.parse(body);
+  } catch (error) {
+    throw new Error("站点返回的数据解析不了");
+  }
+  return data;
+}
+
+function scriptJson(html, id) {
+  var pattern = new RegExp("<script[^>]*id=\"" + id + "\"[^>]*>([\\s\\S]*?)<\\/script>", "i");
+  var match = String(html || "").match(pattern);
+  if (match === null) return null;
+  try {
+    return JSON.parse(match[1]);
+  } catch (error) {
+    return null;
+  }
+}
+
+// —— 卡片 ——
+
+function cardOfApi(item) {
+  var id = textOf(item.id).trim();
+  if (!idPattern.test(id)) return null;
+  var card = {
+    id: id,
+    title: plainOf(item.title, 120),
+    cover: textOf(item.cover),
+    desc: plainOf(item.description, 300),
+    tags: isArray(item.tags) ? item.tags.slice(0, 8) : [],
+    total: parseInt(item.episode_count, 10) || parseInt(item.total_episodes, 10) || 0,
+    heat: parseInt(item.hot, 10) || 0,
+    onlineDate: dateOf(item.created_at)
+  };
+  if (card.title === "") card.title = siteName + " " + id;
+  return card;
+}
+
+function cardOfHtml(base, chunk, id) {
+  var titleMatch = chunk.match(/data-track-title="([^"]*)"/);
+  var coverMatch = chunk.match(/data-src="([^"]+)"/) || chunk.match(/<img[^>]+src="([^"]+)"/);
+  var descMatch = chunk.match(/hg-drama-card__desc"[^>]*>([\s\S]*?)<\/p>/);
+  var epMatch = chunk.match(/data-ep-base="([^"]*)"/) || chunk.match(/hg-drama-card__episode"[^>]*>([\s\S]*?)<\/span>/);
+  var card = {
+    id: id,
+    title: plainOf(titleMatch === null ? "" : titleMatch[1], 120),
+    cover: coverMatch === null ? "" : absolute(base, coverMatch[1]),
+    desc: descMatch === null ? "" : plainOf(descMatch[1], 300),
+    tags: [],
+    total: epMatch === null ? 0 : episodeCountOf(epMatch[1]),
+    heat: 0,
+    onlineDate: ""
+  };
+  if (card.title === "") {
+    var fallback = chunk.match(/hg-drama-card__title"[^>]*>[\s\S]*?>([^<]{1,120})</);
+    card.title = fallback === null ? siteName + " " + id : plainOf(fallback[1], 120);
+  }
+  return card;
+}
+
+function cardsFromHtml(base, html) {
+  var out = [];
+  var seen = {};
+  var text = String(html || "");
+  var pattern = /<div class="hg-drama-card"[^>]*data-track-id="(\d{1,12})"[^>]*>/g;
+  var marks = [];
+  var match = null;
+  while ((match = pattern.exec(text)) !== null) {
+    marks.push({ id: match[1], start: match.index });
+  }
+  if (marks.length === 0) return rankCardsFromHtml(base, text);
+  for (var i = 0; i < marks.length; i++) {
+    var end = i + 1 < marks.length ? marks[i + 1].start : text.length;
+    var chunk = text.slice(marks[i].start, end);
+    if (!/hg-drama-card__title|data-track-title/.test(chunk)) continue;
+    if (seen[marks[i].id] === true) continue;
+    var card = cardOfHtml(base, chunk, marks[i].id);
+    if (card.title === "") continue;
+    seen[marks[i].id] = true;
+    out.push(card);
+  }
+  return out;
+}
+
+// 榜单页是另一套标记（hg-rank-item），1.2.0 的卡片正则在榜单页解析出 0 条
+function rankCardsFromHtml(base, text) {
+  var out = [];
+  var seen = {};
+  var pattern = /<div class="hg-rank-item"[^>]*data-track-id="(\d{1,12})"[^>]*>/g;
+  var marks = [];
+  var match = null;
+  while ((match = pattern.exec(text)) !== null) {
+    marks.push({ id: match[1], start: match.index });
+  }
+  for (var i = 0; i < marks.length; i++) {
+    var end = i + 1 < marks.length ? marks[i + 1].start : text.length;
+    var chunk = text.slice(marks[i].start, end);
+    if (seen[marks[i].id] === true) continue;
+    var titleMatch = chunk.match(/data-track-title="([^"]*)"/);
+    var coverMatch = chunk.match(/data-src="([^"]+)"/);
+    var descMatch = chunk.match(/hg-rank-item__desc"[^>]*>([\s\S]*?)<\/p>/);
+    var heatMatch = chunk.match(/hg-rank-item__heat-value"[^>]*>([\d,]+)</);
+    var title = plainOf(titleMatch === null ? "" : titleMatch[1], 120);
+    if (title === "") continue;
+    seen[marks[i].id] = true;
+    out.push({
+      id: marks[i].id,
+      title: title,
+      cover: coverMatch === null ? "" : absolute(base, coverMatch[1]),
+      desc: descMatch === null ? "" : plainOf(descMatch[1], 300),
+      tags: [],
+      total: 0,
+      heat: heatMatch === null ? 0 : parseInt(heatMatch[1].replace(/,/g, ""), 10) || 0,
+      onlineDate: ""
+    });
+  }
+  return out;
+}
+
+function dramaOf(card) {
+  var total = card.total > 0 ? card.total : 1;
+  var drama = {
+    id: host.dramaId(card.id),
+    source: host.source,
+    sourceId: card.id,
+    title: card.title,
+    name: card.title,
+    cover: card.cover,
+    coverUrl: card.cover,
+    tags: isArray(card.tags) ? card.tags.slice(0) : [],
+    categoryName: "短剧",
+    channelName: siteName,
+    totalEpisode: String(total),
+    episodeCount: total,
+    releaseStatus: "ongoing"
+  };
+  if (card.desc !== "") {
+    drama.desc = card.desc;
+    drama.intro = card.desc;
+  }
+  if (card.total > 0) drama.remark = "更新至 " + card.total + " 集";
+  if (card.heat > 0) drama.hot = card.heat;
+  if (card.onlineDate !== "") drama.onlineDate = card.onlineDate;
+  return drama;
+}
+
+// —— 列表 ——
+
+function apiList(channelId, pageNumber) {
+  var apiChannel = apiChannelMap[channelId];
+  var data = fetchJson("/api/videos/category/" + apiChannel + "?page=" + pageNumber + "&size=24", pageTimeout);
+  var payload = data && data.data ? data.data : null;
+  if (payload === null || !isArray(payload.items)) return { items: [], hasMore: false };
+  var items = [];
+  for (var i = 0; i < payload.items.length; i++) {
+    var card = cardOfApi(payload.items[i]);
+    if (card !== null) items.push(dramaOf(card));
+  }
+  var pages = payload.pagination && typeof payload.pagination === "object" ? parseInt(payload.pagination.pages, 10) : 0;
+  return { items: items, hasMore: pages > 0 ? pageNumber < pages : items.length >= 20 };
+}
+
+function htmlList(path) {
+  var base = currentBase();
+  var html = fetchPage(path, pageTimeout, false);
+  var cards = cardsFromHtml(base, html);
+  var items = [];
+  for (var i = 0; i < cards.length; i++) items.push(dramaOf(cards[i]));
+  return { items: items, hasMore: false };
+}
+
+function dynamicCats() {
+  var cached = cacheGetJson(catsCacheKey);
+  if (cached && isArray(cached.cats) && cached.cats.length > 0 &&
+      Date.now() - Number(cached.at || 0) < catsTtlMs) {
+    return cached.cats;
+  }
+  var tags = [];
+  var seen = {};
+  var addTag = function (slug, name) {
+    if (!/^[a-z0-9][a-z0-9-]{0,40}$/.test(slug) || seen[slug]) return;
+    seen[slug] = true;
+    tags.push({ id: "tag-" + slug, name: name || slug });
+  };
+  try {
+    var html = fetchPage("/", pageTimeout, false);
+    var re = /href="\/tag\/([a-z0-9][a-z0-9-]*)\/"[^>]*>([^<]{1,20})</g;
+    var m;
+    while ((m = re.exec(html)) !== null) addTag(m[1], plainOf(m[2], 20));
+  } catch (error) {}
+  for (var i = 0; i < FALLBACK_TAGS.length; i++) addTag(FALLBACK_TAGS[i][0], FALLBACK_TAGS[i][1]);
+  var cats = channels.concat(tags);
+  cacheSetJson(catsCacheKey, { cats: cats, at: Date.now() }, catsTtlMs);
+  return cats;
+}
+
+function normalizeChannel(category) {
+  var value = typeof category === "string" ? category.trim() : "";
+  if (value === "") return "home";
+  for (var i = 0; i < channels.length; i++) {
+    if (channels[i].id === value) return value;
+  }
+  if (/^tag-[a-z0-9][a-z0-9-]{0,40}$/.test(value)) return value;
+  return "home";
+}
+
+function catalogPage(number, category) {
+  var channelId = normalizeChannel(category);
+  var pageNumber = typeof number === "number" && number > 0 ? Math.floor(number) : 1;
+  var cacheKey = "hgdju:list:" + channelId + ":" + pageNumber;
+  var cached = cacheGetJson(cacheKey);
+  if (cached && isArray(cached.items) && cached.items.length > 0) return cached;
+  var result = null;
+  try {
+    if (apiChannelMap[channelId] !== undefined) {
+      result = apiList(channelId, pageNumber);
+    } else if (channelId.indexOf("tag-") === 0) {
+      result = pageNumber > 1 ? { items: [], hasMore: false } : htmlList("/tag/" + channelId.slice(4) + "/");
+    } else {
+      result = pageNumber > 1 ? { items: [], hasMore: false } : htmlList(htmlChannelMap[channelId]);
+    }
+  } catch (error) {
+    if (pageNumber > 1) return { items: [], hasMore: false };
+    throw error;
+  }
+  if (result.items.length > 0) cacheSetJson(cacheKey, result, cacheListMs);
+  return result;
+}
+
+function categories() {
+  return dynamicCats().map(function (c) { return { id: c.id, name: c.name }; });
+}
+
+function validCategory(category) {
+  if (typeof category !== "string") return false;
+  var value = category.trim();
+  if (value === "") return true;
+  if (/^tag-[a-z0-9][a-z0-9-]{0,40}$/.test(value)) return true;
+  for (var i = 0; i < channels.length; i++) {
+    if (channels[i].id === value) return true;
+  }
+  return false;
+}
+
+// —— 搜索 ——
 
 function keywordOf(query) {
-  if (typeof query === "string") {
-    return query.trim();
-  }
+  if (typeof query === "string") return query.trim();
   if (query !== null && query !== undefined && typeof query === "object") {
     var fields = ["keyword", "text", "query", "q", "name"];
     for (var i = 0; i < fields.length; i++) {
       var value = query[fields[i]];
-      if (typeof value === "string" && value.trim() !== "") {
-        return value.trim();
-      }
+      if (typeof value === "string" && value.trim() !== "") return value.trim();
     }
   }
   return "";
@@ -527,200 +695,157 @@ function keywordOf(query) {
 
 function search(number, query) {
   var keyword = keywordOf(query);
-  if (keyword === "") {
-    return { items: [], hasMore: false };
-  }
+  if (keyword === "") return { items: [], hasMore: false };
   var pageNumber = typeof number === "number" && number > 0 ? Math.floor(number) : 1;
-  var path = "/search/video/" + encodeURIComponent(keyword) + "/" + (pageNumber > 1 ? pageNumber + "/" : "");
-  var html = null;
-  try {
-    html = pageWithRetry(path, 3, 20000);
-  } catch (error) {
-    if (pageNumber > 1) {
-      return { items: [], hasMore: false };
+  if (pageNumber > 1) return { items: [], hasMore: false };
+  var cacheKey = "hgdju:search:" + keyword;
+  var cached = cacheGetJson(cacheKey);
+  if (cached && isArray(cached.items)) return cached;
+  var base = currentBase();
+  var html = fetchPage("/search/video/" + encodeURIComponent(keyword) + "/", pageTimeout, false);
+  var cards = cardsFromHtml(base, html);
+  var items = [];
+  for (var i = 0; i < cards.length; i++) items.push(dramaOf(cards[i]));
+  var result = { items: items, hasMore: false };
+  if (items.length > 0) cacheSetJson(cacheKey, result, cacheSearchMs);
+  return result;
+}
+
+function titlePool() {
+  var pool = [];
+  var seen = {};
+  var keys = ["hgdju:list:home:1", "hgdju:list:hot:1", "hgdju:list:yuanchuang:1", "hgdju:list:duanju:1", "hgdju:list:manju:1"];
+  for (var i = 0; i < keys.length; i++) {
+    var cached = cacheGetJson(keys[i]);
+    if (!cached || !isArray(cached.items)) continue;
+    for (var k = 0; k < cached.items.length; k++) {
+      var title = textOf(cached.items[k].title);
+      if (title !== "" && seen[title] !== true) {
+        seen[title] = true;
+        pool.push(title);
+      }
     }
-    throw error;
   }
-  var scope = mainSlice(html);
-  var items = cardsFromHtml(scope, {});
-  var pages = pagerPagesOf(scope);
-  var hasMore = pages > 0 ? pageNumber < pages : false;
-  return { items: items, hasMore: hasMore };
+  return pool;
 }
 
 function suggestions(query) {
   var keyword = keywordOf(query);
-  if (keyword === "") {
-    return [];
+  if (keyword === "") return [];
+  var out = [];
+  var pool = titlePool();
+  for (var i = 0; i < pool.length && out.length < 10; i++) {
+    if (pool[i].toLowerCase().indexOf(keyword.toLowerCase()) >= 0) out.push({ text: pool[i] });
   }
-  var list = [];
-  try {
-    var html = cacheGet("home:html");
-    if (typeof html !== "string" || html === "") {
-      html = pageWithRetry("/", 2, 20000);
-      cacheSet("home:html", html, cacheHomeMs);
-    }
-    var hotPattern = /data-search-hot="([^"]+)"/g;
-    var match = null;
-    while ((match = hotPattern.exec(html)) !== null && list.length < 10) {
-      var hot = unescapeHtml(match[1]).trim();
-      if (hot !== "" && hot.indexOf(keyword) >= 0 && hot !== keyword && list.indexOf(hot) < 0) {
-        list.push(hot);
-      }
-    }
-  } catch (error) {}
-  if (list.length < 5) {
+  if (out.length === 0 && keyword.length >= 2) {
     try {
       var result = search(1, keyword);
-      for (var i = 0; i < result.items.length && list.length < 10; i++) {
-        var title = result.items[i].title;
-        if (title !== "" && title !== keyword && list.indexOf(title) < 0) {
-          list.push(title);
-        }
+      for (var k = 0; k < result.items.length && out.length < 10; k++) {
+        out.push({ text: result.items[k].title });
       }
     } catch (error) {}
   }
-  return list;
-}
-
-// —— 詳情 ——
-
-function initialDataOf(html) {
-  var match = String(html || "").match(/<script id="videoInitialData" type="application\/json">([\s\S]*?)<\/script>/);
-  if (match === null) {
-    return null;
-  }
-  try {
-    var data = JSON.parse(match[1]);
-    return data !== null && typeof data === "object" ? data : null;
-  } catch (error) {
-    return null;
-  }
-}
-
-function statusOf(html) {
-  var text = String(html || "");
-  var match = text.match(/episode&#34;:&#34;(更新至|全)(\d+)集&#34;/) || text.match(/"episode":"(更新至|全)(\d+)集"/);
-  if (match === null) {
-    return { remark: "", total: 0, finished: false };
-  }
-  return {
-    remark: match[1] + match[2] + "集",
-    total: parseInt(match[2], 10) || 0,
-    finished: match[1] === "全"
-  };
-}
-
-function episodesOf(data, html, id) {
-  var byNumber = {};
-  var tracking = data.trackingEpisodes;
-  if (tracking !== null && typeof tracking === "object") {
-    for (var key in tracking) {
-      if (!Object.prototype.hasOwnProperty.call(tracking, key)) {
-        continue;
-      }
-      var num = parseInt(key, 10);
-      if (isNaN(num) || num <= 0) {
-        continue;
-      }
-      var row = tracking[key];
-      var duration = row !== null && typeof row === "object" ? parseInt(row.drama_duration, 10) || 0 : 0;
-      byNumber[num] = duration;
-    }
-  }
-  if (Object.keys(byNumber).length === 0 && data.episodeDurationLabels !== null && typeof data.episodeDurationLabels === "object") {
-    for (var labelKey in data.episodeDurationLabels) {
-      if (!Object.prototype.hasOwnProperty.call(data.episodeDurationLabels, labelKey)) {
-        continue;
-      }
-      var n = parseInt(labelKey, 10);
-      if (isNaN(n) || n <= 0) {
-        continue;
-      }
-      var parts = textOf(data.episodeDurationLabels[labelKey]).split(":");
-      var seconds = 0;
-      for (var p = 0; p < parts.length; p++) {
-        seconds = seconds * 60 + (parseInt(parts[p], 10) || 0);
-      }
-      byNumber[n] = seconds;
-    }
-  }
-  if (Object.keys(byNumber).length === 0) {
-    var linkPattern = new RegExp("/video/" + id + "/ep-(\\d+)/", "g");
-    var linkMatch = null;
-    byNumber[1] = 0;
-    while ((linkMatch = linkPattern.exec(String(html || ""))) !== null) {
-      byNumber[parseInt(linkMatch[1], 10)] = 0;
-    }
-  }
-  var out = [];
-  for (var epKey in byNumber) {
-    if (Object.prototype.hasOwnProperty.call(byNumber, epKey)) {
-      out.push({ number: parseInt(epKey, 10), duration: byNumber[epKey] || 0 });
-    }
-  }
-  out.sort(function (a, b) {
-    return a.number - b.number;
-  });
   return out;
 }
 
-function detailEntry(id) {
-  var cached = cacheGet("detail:" + id);
-  if (cached !== null && typeof cached === "object" && textOf(cached.title) !== "") {
-    return cached;
+// —— 详情 / 播放 ——
+
+function videoPath(idNumber, episode) {
+  if (episode > 1) return "/video/" + idNumber + "/ep-" + episode + "/";
+  return "/video/" + idNumber + "/";
+}
+
+function loadVideoData(idNumber, episode) {
+  var base = currentBase();
+  var html = fetchPage(videoPath(idNumber, episode), pageTimeout, false);
+  var data = scriptJson(html, "videoInitialData");
+  if (data === null || typeof data !== "object") {
+    throw new Error("这一集的数据解析不出来，稍后再试");
   }
-  var html = null;
-  try {
-    html = pageWithRetry("/video/" + id + "/", 3, 22000);
-  } catch (error) {
-    throw new Error("没找到这部剧，可能已经下架");
+  // 老标题可能仍内嵌地址，顺手缓存（新标题走播放接口）
+  var sources = data.epPlaySrcs !== null && typeof data.epPlaySrcs === "object" ? data.epPlaySrcs : {};
+  var now = Date.now();
+  for (var key in sources) {
+    if (!Object.prototype.hasOwnProperty.call(sources, key)) continue;
+    var number = parseInt(key, 10);
+    var url = textOf(sources[key]);
+    if (!(number > 0) || !/^https?:\/\//.test(url)) continue;
+    cacheSetJson("hgdju:media:" + idNumber + ":" + number, { url: url, at: now }, cacheMediaMs);
   }
-  var data = initialDataOf(html);
-  if (data === null) {
-    throw new Error("这部剧的详情解析不出来，稍后再试");
+  var single = textOf(data.videoSrc);
+  if (/^https?:\/\//.test(single) && !sources[String(episode)]) {
+    cacheSetJson("hgdju:media:" + idNumber + ":" + episode, { url: single, at: now }, cacheMediaMs);
   }
-  var status = statusOf(html);
-  var episodes = episodesOf(data, html, id);
-  var total = status.total > 0 ? status.total : episodes.length;
-  var tags = [];
-  if (isArray(data.tags)) {
-    for (var i = 0; i < data.tags.length && tags.length < 24; i++) {
-      var tagName = textOf(data.tags[i]).trim();
-      if (tagName !== "" && tags.indexOf(tagName) < 0) {
-        tags.push(tagName);
-      }
+  data.__base = base;
+  return data;
+}
+
+function entryOf(idNumber, data) {
+  var durations = data.episodeDurationLabels !== null && typeof data.episodeDurationLabels === "object" ? data.episodeDurationLabels : {};
+  var sources = data.epPlaySrcs !== null && typeof data.epPlaySrcs === "object" ? data.epPlaySrcs : {};
+  var maxNumber = parseInt(data.ep, 10) || 0;
+  var key;
+  for (key in durations) {
+    if (Object.prototype.hasOwnProperty.call(durations, key)) {
+      var d = parseInt(key, 10);
+      if (d > maxNumber) maxNumber = d;
     }
   }
-  var categoryName = "";
-  if (isArray(data.breadcrumb) && data.breadcrumb.length > 0) {
-    categoryName = textOf(data.breadcrumb[data.breadcrumb.length - 1].name).trim();
+  for (key in sources) {
+    if (Object.prototype.hasOwnProperty.call(sources, key)) {
+      var s = parseInt(key, 10);
+      if (s > maxNumber) maxNumber = s;
+    }
   }
-  var ogMatch = html.match(/<meta property="og:image" content="([^"]+)"/);
-  var cover = ogMatch === null ? "" : unescapeHtml(ogMatch[1]);
+  if (maxNumber <= 0) maxNumber = 1;
+  if (maxNumber > 500) maxNumber = 500;
+  var episodes = [];
+  for (var n = 1; n <= maxNumber; n++) {
+    episodes.push({
+      number: n,
+      title: "第 " + n + " 集",
+      duration: durationSeconds(durations[String(n)]),
+      trailer: false,
+      playable: true
+    });
+  }
+  var tags = isArray(data.tags) ? data.tags.slice(0, 10) : [];
+  var breadcrumb = isArray(data.breadcrumb) ? data.breadcrumb : [];
+  var channel = breadcrumb.length > 0 ? plainOf(breadcrumb[0].name, 30) : "";
   var entry = {
-    id: id,
-    title: firstLine(data.title, 120),
-    intro: firstLine(data.description, 900),
-    cover: cover,
-    channel: categoryName,
-    total: total,
-    finished: status.finished,
-    remark: status.remark,
-    heat: heatOf(data.views),
-    publishedAt: dateOf(data.time),
+    id: idNumber,
+    title: plainOf(data.title, 120),
+    intro: plainOf(data.description, 900),
+    cover: absolute(data.__base || permanentHosts[0], data.coverSrc),
+    channel: channel,
     tags: tags,
+    views: parseInt(data.views, 10) || 0,
+    publishedAt: dateOf(data.time),
+    total: maxNumber,
     episodes: episodes
   };
-  if (entry.title === "") {
-    entry.title = id;
+  if (entry.title === "") entry.title = siteName + " " + idNumber;
+  return entry;
+}
+
+function detailEntry(idNumber) {
+  var cacheKey = "hgdju:detail:" + idNumber;
+  var cached = cacheGetJson(cacheKey);
+  if (cached && textOf(cached.title) !== "" && isArray(cached.episodes)) return cached;
+  var data = null;
+  try {
+    data = loadVideoData(idNumber, 1);
+  } catch (error) {
+    if (error.notFound) throw new Error("没找到这部剧，可能已经下架");
+    throw new Error("站点这会儿有点堵，稍后重试一下");
   }
-  cacheSet("detail:" + id, entry, cacheDetailMs);
+  var entry = entryOf(idNumber, data);
+  cacheSetJson(cacheKey, entry, cacheDetailMs);
   return entry;
 }
 
 function buildDrama(entry) {
-  var total = entry.episodes.length > 0 ? entry.episodes.length : entry.total;
+  var total = entry.total > 0 ? entry.total : 1;
   var drama = {
     id: host.dramaId(entry.id),
     source: host.source,
@@ -731,200 +856,163 @@ function buildDrama(entry) {
     coverUrl: entry.cover,
     tags: entry.tags.slice(0),
     categoryName: entry.channel === "" ? "短剧" : entry.channel,
-    channelName: "黄瓜短剧",
-    totalEpisode: String(total > 0 ? total : 1),
-    episodeCount: total > 0 ? total : 1,
-    releaseStatus: entry.finished ? "finished" : "ongoing"
+    channelName: siteName,
+    totalEpisode: String(total),
+    episodeCount: total,
+    releaseStatus: "ongoing",
+    remark: "更新至 " + total + " 集"
   };
   if (entry.intro !== "") {
     drama.desc = entry.intro;
     drama.intro = entry.intro;
   }
-  if (entry.remark !== "") {
-    drama.remark = entry.remark;
-  } else if (total > 0) {
-    drama.remark = entry.finished ? "全 " + total + " 集" : "更新至 " + total + " 集";
-  }
-  if (entry.heat > 0) {
-    drama.hot = entry.heat;
-  }
-  if (entry.publishedAt !== "") {
-    drama.onlineDate = entry.publishedAt;
-  }
+  if (entry.views > 0) drama.hot = entry.views;
+  if (entry.publishedAt !== "") drama.onlineDate = entry.publishedAt;
   return drama;
 }
 
 function buildChapter(entry, episode) {
   var dramaId = host.dramaId(entry.id);
+  var title = episode.title === "" ? "第 " + episode.number + " 集" : episode.title;
   var chapter = {
     id: host.chapterId(dramaId, String(episode.number)),
     source: host.source,
-    title: String(episode.number),
+    title: title,
     videoUrl: hlsScheme + entry.id + "/" + episode.number,
     currentEpisode: episode.number,
     mediaType: "video"
   };
-  if (episode.duration > 0) {
-    chapter.durationMs = episode.duration * 1000;
-  }
+  if (episode.duration > 0) chapter.durationMs = episode.duration * 1000;
   return chapter;
 }
 
 function detail(sourceId) {
-  var id = textOf(sourceId).trim();
-  if (!idPattern.test(id)) {
-    throw new Error("片源标识无效");
+  var idNumber = textOf(sourceId).trim();
+  if (!idPattern.test(idNumber)) {
+    var segments = idNumber.split(":");
+    idNumber = textOf(segments[segments.length - 1]).trim();
   }
-  var entry = detailEntry(id);
+  if (!idPattern.test(idNumber)) throw new Error("片源标识无效，请刷新后重试");
+  var entry = detailEntry(idNumber);
   var chapters = [];
   for (var i = 0; i < entry.episodes.length; i++) {
     chapters.push(buildChapter(entry, entry.episodes[i]));
   }
   if (chapters.length === 0) {
-    chapters.push(buildChapter(entry, { number: 1, duration: 0 }));
+    chapters.push(buildChapter(entry, { number: 1, title: "", duration: 0, trailer: false, playable: true }));
   }
   return { drama: buildDrama(entry), chapters: chapters };
 }
 
-// —— 取流 ——
-
-// 新站 SSR 不再预置播放地址：公开接口回当集签名 m3u8（免登录，
-// 站点自家前端未登录时亦行呢条路）。
-function playApiUrl(id, number) {
-  var response = host.fetch({
-    method: "GET",
-    url: siteBase + "/api/videos/" + id + "/play?ep=" + number + "&page_texts=0",
-    headers: {
-      "User-Agent": userAgent,
-      Accept: "application/json, text/plain, */*",
-      "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.6",
-      Referer: siteBase + "/video/" + id + "/"
-    },
-    followRedirects: true,
-    anyStatus: true,
-    limit: 1024 * 1024,
-    timeoutMs: 20000
-  });
-  if (response === null || response === undefined) {
-    return "";
-  }
-  var status = typeof response.status === "number" ? response.status : 0;
-  if (status !== 200) {
-    return "";
-  }
-  var body = typeof response.body === "string" ? response.body : String(response.body || "");
-  try {
-    var parsed = JSON.parse(body);
-    if (parsed !== null && typeof parsed === "object" && parsed.data !== null && typeof parsed.data === "object" &&
-        typeof parsed.data.video_url === "string" && /^https?:\/\//.test(parsed.data.video_url)) {
-      return parsed.data.video_url;
-    }
-  } catch (error) {}
-  return "";
-}
-
-function playUrlOf(id, number) {
-  var cacheKey = "play:" + id + ":" + number;
-  var cached = cacheGet(cacheKey);
-  if (typeof cached === "string" && /^https?:\/\//.test(cached)) {
-    return cached;
-  }
-  var path = number > 1 ? "/video/" + id + "/ep-" + number + "/" : "/video/" + id + "/";
-  var lastError = null;
-  for (var attempt = 0; attempt < 3; attempt++) {
-    if (attempt > 0) {
-      try {
-        host.sleep(attempt * 400);
-      } catch (error) {}
-    }
-    try {
-      var html = null;
-      try {
-        html = pageWithRetry(path, 1, 20000);
-      } catch (error) {
-        throw new Error(number > 1 ? "这一集不存在，换个集数试试" : "播放页打不开，稍后再试");
-      }
-      var data = initialDataOf(html);
-      if (data === null) {
-        throw new Error("这一集没有返回播放信息");
-      }
-      var url = textOf(data.videoSrc);
-      if (!/^https?:\/\//.test(url) && data.epPlaySrcs !== null && typeof data.epPlaySrcs === "object") {
-        url = textOf(data.epPlaySrcs[String(number)]);
-      }
-      if (!/^https?:\/\//.test(url)) {
-        url = playApiUrl(id, number);
-      }
-      if (!/^https?:\/\//.test(url)) {
-        throw new Error("这一集没有可用的播放地址");
-      }
-      cacheSet(cacheKey, url, cacheMediaMs);
-      return url;
-    } catch (error) {
-      lastError = error;
-    }
-  }
-  throw lastError === null ? new Error("取播放地址失败") : lastError;
-}
-
 function parseTarget(task) {
   var chapter = task.chapter || {};
-  var id = "";
+  var idNumber = "";
   var number = 0;
   var videoUrl = textOf(chapter.videoUrl);
   if (videoUrl.indexOf(hlsScheme) === 0) {
     var parts = videoUrl.slice(hlsScheme.length).split("/");
-    id = textOf(parts[0]).trim();
+    idNumber = textOf(parts[0]).trim();
     number = parseInt(parts[1], 10);
   }
-  if (!idPattern.test(id)) {
+  if (!idPattern.test(idNumber)) {
     var dramaId = textOf(task.dramaId).trim();
     var segments = dramaId.split(":");
-    id = segments[segments.length - 1].trim();
+    idNumber = textOf(segments[segments.length - 1]).trim();
   }
-  if (!(number > 0)) {
-    number = parseInt(chapter.currentEpisode, 10);
+  if (!(number > 0)) number = parseInt(chapter.currentEpisode, 10);
+  if (!(number > 0)) number = 1;
+  return { id: idNumber, number: number };
+}
+
+// 播放接口：GET /api/videos/:id/play?ep=N（playbackShell 时代的正式取流口）
+function requestPlayUrl(idNumber, number) {
+  var data = fetchJson("/api/videos/" + idNumber + "/play?ep=" + number + "&page_texts=0", pageTimeout);
+  var payload = data && data.data ? data.data : null;
+  var url = payload ? textOf(payload.video_url || payload.videoUrl || payload.src || "") : "";
+  if (!/^https?:\/\//.test(url)) {
+    throw new Error("这一集没有可用的播放地址");
   }
-  if (!(number > 0)) {
-    number = 1;
+  return url;
+}
+
+function probeManifest(url, base) {
+  var isHls = /\.m3u8(\?|$)/i.test(url);
+  try {
+    var headers = { "User-Agent": userAgent, Referer: base + "/" };
+    if (!isHls) headers.Range = "bytes=0-0";
+    var res = host.fetch({ method: "GET", url: url, headers: headers, timeoutMs: 14000, direct: true, followRedirects: true });
+    if (!res) return { ok: false, code: 0 };
+    if (!isHls) return { ok: res.status === 200 || res.status === 206, code: res.status };
+    if (res.status !== 200) return { ok: false, code: res.status };
+    var body = textOf(res.body);
+    return { ok: body.indexOf("#EXTM3U") >= 0 || body.indexOf("#EXTINF") >= 0, code: res.status };
+  } catch (error) {
+    return { ok: false, code: 0 };
   }
-  return { id: id, number: number };
+}
+
+function mediaUrlOf(idNumber, number) {
+  var cacheKey = "hgdju:media:" + idNumber + ":" + number;
+  var cached = cacheGetJson(cacheKey);
+  if (cached && /^https?:\/\//.test(textOf(cached.url))) return textOf(cached.url);
+  var url = "";
+  try {
+    url = requestPlayUrl(idNumber, number);
+  } catch (error) {
+    // 接口抽风时退回页面内嵌地址（老标题）
+    var data = loadVideoData(idNumber, number);
+    var again = cacheGetJson(cacheKey);
+    if (again && /^https?:\/\//.test(textOf(again.url))) return textOf(again.url);
+    var single = textOf(data.videoSrc);
+    if (/^https?:\/\//.test(single)) url = single;
+    else throw error;
+  }
+  cacheSetJson(cacheKey, { url: url, at: Date.now() }, cacheMediaMs);
+  return url;
 }
 
 function resolveMedia(task) {
   var payload = task === null || task === undefined ? {} : task;
   var target = parseTarget(payload);
-  if (!idPattern.test(target.id)) {
-    throw new Error("片源标识无效，请刷新后重试");
-  }
-  var url = playUrlOf(target.id, target.number);
-  var media = {
-    url: url,
-    referer: siteBase + "/video/" + target.id + (target.number > 1 ? "/ep-" + target.number : "") + "/",
-    headers: {
-      "User-Agent": userAgent,
-      Referer: siteBase + "/"
-    }
-  };
-  var chapter = payload.chapter || {};
-  if (chapter.durationMs > 0) {
-    media.durationMs = chapter.durationMs;
-  } else {
-    var entry = cacheGet("detail:" + target.id);
-    if (entry !== null && typeof entry === "object" && isArray(entry.episodes)) {
-      for (var i = 0; i < entry.episodes.length; i++) {
-        if (entry.episodes[i].number === target.number && entry.episodes[i].duration > 0) {
-          media.durationMs = entry.episodes[i].duration * 1000;
-          break;
+  if (!idPattern.test(target.id)) throw new Error("片源标识无效，请刷新后重试");
+  var base = currentBase();
+  var url = mediaUrlOf(target.id, target.number);
+  if (/\.(m3u8|mp4)(\?|$)/i.test(url)) {
+    var pr = probeManifest(url, base);
+    if (!pr.ok && (pr.code === 403 || pr.code === 429 || pr.code === 0 || pr.code === 404)) {
+      // 签名过期或 CDN 限流：清缓存重新取一次
+      cacheSetJson("hgdju:media:" + target.id + ":" + target.number, { url: "", at: 0 }, 1000);
+      try {
+        var fresh = requestPlayUrl(target.id, target.number);
+        if (fresh !== url) {
+          var pr2 = probeManifest(fresh, base);
+          if (pr2.ok) {
+            url = fresh;
+            pr = pr2;
+            cacheSetJson("hgdju:media:" + target.id + ":" + target.number, { url: url, at: Date.now() }, cacheMediaMs);
+          }
         }
-      }
+      } catch (error) {}
+    }
+    if (!pr.ok) {
+      if (pr.code === 403 || pr.code === 429) throw new Error("黄瓜短剧 取流被 CDN 限流，请稍后再试");
+      if (pr.code === 404) throw new Error("黄瓜短剧 该集源文件缺失（原站文件已失效）");
+      throw new Error("黄瓜短剧 取流失败（清单无响应）");
     }
   }
-  try {
-    return host.finishMedia(media);
-  } catch (error) {
-    return media;
-  }
+  var chapter = payload.chapter || {};
+  var kind = /\.m3u8(\?|$)/i.test(url) ? "hls" : "mp4";
+  var media = {
+    id: host.chapterId(host.dramaId(target.id), String(target.number)),
+    episode: target.number,
+    url: url,
+    referer: base + videoPath(target.id, target.number),
+    kind: kind,
+    headers: { "User-Agent": userAgent, Referer: base + "/" },
+    variants: [{ id: host.chapterId(host.dramaId(target.id), String(target.number)), url: url, referer: base + "/", kind: kind, quality: 0 }]
+  };
+  if (chapter.durationMs > 0) media.durationMs = chapter.durationMs;
+  return host.prepareWebMedia(media, siteName);
 }
 
 // —— 推荐 ——
@@ -937,31 +1025,15 @@ function recommendations(genre, cursor, seen) {
   var exclude = {};
   if (seen !== null && typeof seen === "object") {
     for (var key in seen) {
-      if (Object.prototype.hasOwnProperty.call(seen, key)) {
-        exclude[key] = true;
-      }
+      if (Object.prototype.hasOwnProperty.call(seen, key)) exclude[key] = true;
     }
   }
+  var page = catalogPage(1, "home");
   var items = [];
-  var picked = {};
-  function take(list) {
-    for (var i = 0; i < list.length; i++) {
-      var drama = list[i];
-      if (exclude[drama.id] === true || exclude[drama.sourceId] === true || picked[drama.sourceId] === true) {
-        continue;
-      }
-      picked[drama.sourceId] = true;
-      items.push(drama);
-    }
-  }
-  try {
-    var html = pageWithRetry("/recommend", 2, 20000);
-    take(cardsFromHtml(mainSlice(html), null));
-  } catch (error) {}
-  if (items.length < 10) {
-    try {
-      take(homeCards().items);
-    } catch (error) {}
+  for (var i = 0; i < page.items.length; i++) {
+    var drama = page.items[i];
+    if (exclude[drama.id] === true || exclude[drama.sourceId] === true) continue;
+    items.push(drama);
   }
   return { items: items, hasMore: false };
 }
@@ -969,49 +1041,37 @@ function recommendations(genre, cursor, seen) {
 // —— 封面 / 补充信息 ——
 
 function coverAddress(drama, id) {
-  if (drama !== null && typeof drama === "object" && textOf(drama.cover) !== "") {
-    return drama.cover;
-  }
-  var videoId = textOf(id || (drama && drama.sourceId)).trim();
-  if (!idPattern.test(videoId)) {
-    throw new Error("片源标识无效");
-  }
-  var entry = detailEntry(videoId);
-  return entry.cover;
+  if (drama !== null && typeof drama === "object" && textOf(drama.cover) !== "") return drama.cover;
+  var idNumber = textOf(id || (drama && drama.sourceId)).trim();
+  if (!idPattern.test(idNumber)) throw new Error("片源标识无效");
+  return detailEntry(idNumber).cover;
 }
 
 function needsExtraMetadata(drama) {
-  if (drama === null || typeof drama !== "object") {
-    return false;
-  }
-  return !drama.description || !drama.onlineDate;
+  if (drama === null || typeof drama !== "object") return false;
+  return !drama.intro || !drama.onlineDate;
 }
 
 function extraMetadata(drama, id) {
-  var videoId = textOf(id || (drama && drama.sourceId)).trim();
-  if (!idPattern.test(videoId)) {
-    return null;
-  }
+  var idNumber = textOf(id || (drama && drama.sourceId)).trim();
+  if (!idPattern.test(idNumber)) return null;
   try {
-    var entry = detailEntry(videoId);
-    var patch = { id: host.dramaId(videoId), sourceId: videoId, source: host.source };
+    var entry = detailEntry(idNumber);
+    var patch = { id: host.dramaId(entry.id), sourceId: entry.id, source: host.source };
     if (entry.intro !== "") {
       patch.desc = entry.intro;
       patch.intro = entry.intro;
     }
-    if (entry.publishedAt !== "") {
-      patch.onlineDate = entry.publishedAt;
-    }
+    if (entry.publishedAt !== "") patch.onlineDate = entry.publishedAt;
     if (entry.cover !== "") {
       patch.cover = entry.cover;
       patch.coverUrl = entry.cover;
     }
-    if (entry.tags.length > 0) {
-      patch.tags = entry.tags.slice(0);
-    }
+    if (entry.tags.length > 0) patch.tags = entry.tags.slice(0);
     if (entry.total > 0) {
       patch.totalEpisode = String(entry.total);
       patch.episodeCount = entry.total;
+      patch.remark = "更新至 " + entry.total + " 集";
     }
     return patch;
   } catch (error) {
@@ -1027,11 +1087,35 @@ function restoreCatalogState(raw) {
   return;
 }
 
+function lines() {
+  return {
+    current: currentBase(),
+    all: collectLines(false).slice(0, 40),
+    fastest: lastTimings.slice(0, 8).map(function (t) { return { url: t.url, ms: t.ms }; })
+  };
+}
+
+
+// 2.0.2 封面修复：封面 pic.utukdp.cn 已变 AES 加密字节，按小果2.0.7契约 api2 + capabilities 声明
+// coverDecrypt，宿主调用 JS 导出的 coverDecrypt(address) 取 AES-CBC 规则后自行解密；明文/未知地址返回 null。
+function coverDecrypt(address) {
+  const text = typeof address === "string" ? address.trim() : "";
+  if (text === "") return null;
+  const normalized = text.startsWith("//") ? "https:" + text : text;
+  if (!/^https?:\/\//i.test(normalized)) return null;
+  if (normalized.toLowerCase().indexOf("utukdp.cn") === -1) return null;
+  return {
+    type: "aes-cbc",
+    key: "66356439363564663735333336323730",
+    iv: "39376236303339346162633266626531",
+    padding: "pkcs7"
+  };
+}
+
 module.exports = {
   categories: categories,
   validCategory: validCategory,
   catalogPage: catalogPage,
-  filters: filters,
   search: search,
   detail: detail,
   resolveMedia: resolveMedia,
@@ -1039,8 +1123,10 @@ module.exports = {
   validRecommendation: validRecommendation,
   recommendations: recommendations,
   coverAddress: coverAddress,
+  coverDecrypt: coverDecrypt,
   needsExtraMetadata: needsExtraMetadata,
   extraMetadata: extraMetadata,
   catalogState: catalogState,
-  restoreCatalogState: restoreCatalogState
+  restoreCatalogState: restoreCatalogState,
+  lines: lines
 };

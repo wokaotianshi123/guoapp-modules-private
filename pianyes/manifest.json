@@ -1,0 +1,38 @@
+{
+  "id": "pianyes",
+  "name": "好片大全",
+  "version": "1.0.0",
+  "description": "pianyes.com：首页精选、今日更新、榜单、电影/电视剧/动漫/综艺/短剧分类及子类、最新/热门排序、详情选集、相关推荐与 HLS 播放；站内搜索有验证码，需完成站点验证后使用。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "www.pianyes.com",
+    "*.bfvvs.com",
+    "*.ymuuy.com",
+    "*.dytt-kan.com",
+    "hongniuzyimage.com",
+    "img.dytt-tupian.com",
+    "img.ukuapi88.com",
+    "img.ukuapi.com",
+    "img.lzipic.com",
+    "img.picbf.com",
+    "p.bfp261211.com",
+    "p.bfp261112.com",
+    "p.lzp261118.com",
+    "p.lzp261211.com",
+    "p.lztutu.com",
+    "p.bfvp26.com",
+    "pic.wujintupian.com",
+    "pic.youkupic.com",
+    "pub2.bfzy.tv",
+    "snzypic.vip",
+    "vod.dyttimage.com",
+    "*.lzcdn27.com"
+  ],
+  "baseUrl": "https://www.pianyes.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

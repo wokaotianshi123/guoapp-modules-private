@@ -1,0 +1,19 @@
+{
+  "id": "douyin",
+  "name": "抖阴",
+  "version": "1.0.0",
+  "description": "抖阴 douyin.net 全站：推荐流、最新上架、题材分类、关键词搜索、热词榜、相关推荐；三条 HLS 线路直连（AES-128，key 公开签名），封面/分片全链路可用；接口的 AES 口令与版本号从站方 bundle 自动发现并缓存，站方轮换不必改源",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "douyin.net",
+    "odwpx1vt.32duzx8p.com",
+    "slpc.mingjt.com"
+  ],
+  "baseUrl": "https://douyin.net",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

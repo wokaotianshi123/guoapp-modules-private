@@ -1,0 +1,18 @@
+{
+  "id": "dbku",
+  "name": "独播库",
+  "version": "1.0.0",
+  "description": "独播库（dbku.tv）影视站适配，含分类、搜索与播放解析",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "hosts": [
+    "www.dbku.tv",
+    "*.dbokutv.com",
+    "image.tmdb.org"
+  ],
+  "capabilities": [
+    "search"
+  ],
+  "baseUrl": "https://www.dbku.tv"
+}

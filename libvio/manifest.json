@@ -13,6 +13,8 @@
   "hosts": [
     "www.libvio.lat",
     "libvio.lat",
+    "www.libvio.cam",
+    "libvio.cam",
     "hd.ticktockwow.com",
     "img.meituan.net",
     "gimg0.baidu.com"
@@ -20,5 +22,5 @@
   "id": "libvio",
   "name": "LIBVIO",
   "runtime": "js",
-  "version": "1.0.297"
+  "version": "1.0.298"
 }

@@ -165,7 +165,7 @@ function assertSitePage(page, what) {
     page.blocked ||
     page.status === 403 ||
     page.status === 503 ||
-    /Just a moment|challenge-platform|cf-challenge|Attention Required/i.test(body.slice(0, 6000));
+    /Just a moment|Attention Required|Enable JavaScript and cookies|__cf_chl|cf-browser-verification|challenge-error-text/i.test(body.slice(0, 6000));
   if (challenged) {
     const session = loadSession();
     if (!session.cookie) {

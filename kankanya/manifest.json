@@ -1,0 +1,35 @@
+{
+  "id": "kankanya",
+  "name": "看看鸭",
+  "version": "1.0.0",
+  "description": "看看鸭影视，支持多站点线路切换、全频道细分分类与地区/题材/年份标签筛选、多维排行榜与热搜、相关推荐，并将各播放线路映射为播放器画质档位（探活选优+播放期自动切线）",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "hosts": [
+    "www.kankanya.pro",
+    "www.kankanya.fun",
+    "www.kankanya.me",
+    "www.kankanya.tv",
+    "www.kankanya.la",
+    "www.kankanya.art",
+    "*.kankanya.pro",
+    "*.kankanya.fun",
+    "*.kankanya.me",
+    "*.kankanya.tv",
+    "*.kankanya.la",
+    "*.kankanya.art",
+    "*.doubanic.com",
+    "*.qpic.cn",
+    "*.iqiyipic.com",
+    "*.alicdn.com",
+    "*.cmecloud.cn",
+    "*.byteimg.com",
+    "*.bytetos.com"
+  ],
+  "baseUrl": "https://www.kankanya.pro",
+  "browserFetch": true,
+  "capabilities": [
+    "search"
+  ]
+}

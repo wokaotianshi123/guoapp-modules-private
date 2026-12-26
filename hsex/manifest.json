@@ -1,0 +1,18 @@
+{
+  "id": "hsex",
+  "name": "好色TV",
+  "version": "1.0.0",
+  "description": "接入好色TV首页最新/最热、最新列表、周榜月榜、5分钟与10分钟以上频道、关键词搜索与多线路排序、作者主页、详情元数据、相关推荐与 HLS 单集播放（内置四条播放线路自动切换）。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "hsex.icu",
+    "*.hdcdn.store"
+  ],
+  "baseUrl": "https://hsex.icu",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

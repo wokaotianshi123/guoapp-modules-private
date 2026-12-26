@@ -1,0 +1,19 @@
+{
+  "id": "aigodj",
+  "name": "爱果短剧",
+  "version": "1.0.0",
+  "description": "接入 aigo.me 接口，支持邮箱登录与验证码注册、Cookie 会话鉴权播放全集、最近上新与热门推荐、三大内容分类、标签专题榜单、评论互动、云端收藏点赞与观看历史同步。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "aigo.me",
+    "bucket.usemarkt.xyz",
+    "worker.aigo.me"
+  ],
+  "baseUrl": "https://aigo.me",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

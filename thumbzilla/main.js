@@ -231,7 +231,7 @@ function sortPick(filters, allowed) {
 function cardsFromHtml(html, category) {
   var items = [];
   var seen = {};
-  var chunks = String(html || "").split("<article class=\"video-box");
+  var chunks = String(html || "").split(/<article\b/);
   for (var i = 1; i < chunks.length; i++) {
     var chunk = chunks[i].slice(0, 8000);
     var idMatch = /data-video-id="(\d{1,15})"/.exec(chunk) || /href="\/watch\/(\d{1,15})\/"/.exec(chunk);

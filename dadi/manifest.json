@@ -1,0 +1,20 @@
+{
+  "id": "dadi",
+  "name": "大地资源",
+  "version": "1.0.0",
+  "description": "大地资源 v1.0.2 极简：无专栏、无专题标题，仅短词分类。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "dadiapi.com",
+    "www.dadiapi.com",
+    "ki.dadi260522.top",
+    "2612.dadi2026.com"
+  ],
+  "baseUrl": "https://dadiapi.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

@@ -153,7 +153,7 @@ function challengePage(body) {
   const head = String(body || "").slice(0, 8192).toLowerCase();
   return head.includes("just a moment") || head.includes("cf-chl") ||
     head.includes("cf-turnstile") || head.includes("cf-browser-verification") ||
-    head.includes("challenge-platform") || head.includes("attention required") ||
+    head.includes("attention required") ||
     head.includes("enable javascript and cookies");
 }
 

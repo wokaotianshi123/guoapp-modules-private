@@ -86,7 +86,7 @@ function absUrl(u) {
 }
 
 function isChallenge(body) {
-  return /just a moment|cf-challenge|attention required|your request was blocked/i.test(String(body || ""));
+  return /just a moment|attention required|your request was blocked/i.test(String(body || ""));
 }
 
 function fetchHtml(path) {
@@ -284,7 +284,7 @@ function detail(sourceId) {
   var listHtml = listM ? listM[1] : html;
   var seen = {};
   var raw = [];
-  var chRe = /<a\s[^>]*href="(?:https:\/\/komikindo\.click)?\/([^"\/?#]+)\/?"[^>]*>([\s\S]*?)<\/a>/g;
+  var chRe = /<a\s[^>]*href="(?:https?:\/\/[^"\/]+)?\/([^"\/?#]+)\/?"[^>]*>([\s\S]*?)<\/a>/g;
   var cm;
   while ((cm = chRe.exec(listHtml)) !== null) {
     var chSlug = cm[1];

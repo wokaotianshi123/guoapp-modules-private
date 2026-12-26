@@ -50,7 +50,7 @@
     "*.jmapiproxy1.cc",
     "*.jmapiproxy2.cc",
     "*.jmapinodeudzn.net",
-    "cdn-msp2.18comic.vip"
+    "*.18comic.vip"
   ],
   "id": "jmcomic",
   "libraryKinds": [
@@ -63,5 +63,5 @@
   "name": "禁漫天堂",
   "runtime": "js",
   "verifyUrl": "https://18comic.vip/",
-  "version": "1.0.376"
+  "version": "1.0.377"
 }

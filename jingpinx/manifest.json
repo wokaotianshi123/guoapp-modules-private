@@ -1,0 +1,17 @@
+{
+  "id": "jingpinx",
+  "name": "AV-精品资源",
+  "version": "1.0.0",
+  "description": "MacCMS JSON · www.jingpinx.com",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "www.jingpinx.com"
+  ],
+  "baseUrl": "https://www.jingpinx.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

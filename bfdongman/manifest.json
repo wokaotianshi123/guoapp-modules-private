@@ -1,0 +1,20 @@
+{
+  "id": "bfdongman",
+  "name": "暴风动漫",
+  "version": "1.0.0",
+  "description": "暴风资源动漫向：日韩/国产/欧美/港台动漫、动画片、AI漫剧。列表有封面，多集m3u8。",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "hosts": [
+    "bfzyapi.com",
+    "p.bfp261112.com",
+    "v.fengbao14.com",
+    "p.bvvvvvvvvv1f.com"
+  ],
+  "baseUrl": "https://bfzyapi.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

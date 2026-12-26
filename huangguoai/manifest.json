@@ -1,56 +1,57 @@
 {
   "id": "huangguoai",
   "name": "黄果 AI",
-  "version": "1.0.309",
-  "description": "AI 短剧",
+  "version": "2.0.0",
+  "description": "AI短剧 · 目录/榜单/专辑/标签/搜索/详情/播放 · 单线复用失败自动切换 · 封面解密 · 推荐排除已见",
   "runtime": "js",
-  "api": 1,
+  "api": 2,
   "adult": true,
   "hosts": [
+    "huangguoai.io",
     "huangguoai.com",
-    "*.lbvrhyir.cc",
-    "*.xxbgwypx.cc",
+    "huangguoai.me",
+    "huangguoai.ai",
+    "hgai12.com",
+    "*.adihsppe.cc",
+    "*.agdkczeyx.cc",
     "*.ediayikma.cc",
-    "*.agdkczeyx.cc"
+    "*.hfdqcn.cn",
+    "*.tjyyjk.cn",
+    "*.drleao.cn",
+    "*.qnlycc.cn",
+    "*.gwvoos.com",
+    "pic.hfdqcn.cn",
+    "hfdqcn.cn",
+    "adihsppe.cc",
+    "agdkczeyx.cc",
+    "ediayikma.cc",
+    "tjyyjk.cn",
+    "drleao.cn",
+    "qnlycc.cn",
+    "gwvoos.com",
+    "bustvg.cn",
+    "*.bustvg.cn"
   ],
   "capabilities": [
     "search",
-    "rankings",
     "suggestions",
     "recommendations",
     "cover",
-    "metadata"
+    "metadata",
+    "catalogState",
+    "coverDecrypt"
   ],
   "group": "huangguo",
   "groupName": "黄果",
   "entryName": "AI",
   "aliases": [
-    "huangguo",
-    "huangguoai.com"
+    "huangguoai.io",
+    "huangguoai.com",
+    "huangguoai",
+    "黄果AI"
   ],
-  "hostSuffixes": [
-    ".lbvrhyir.cc",
-    ".xxbgwypx.cc",
-    ".ediayikma.cc",
-    ".agdkczeyx.cc"
-  ],
-  "baseUrl": "https://huangguoai.com",
-  "rankings": [
-    {
-      "id": "huangguo-hot",
-      "name": "热播榜",
-      "description": "黄果站点热播 TOP 20；每日更新。"
-    },
-    {
-      "id": "huangguo-recommend",
-      "name": "推荐榜",
-      "description": "黄果站点推荐 TOP 20。"
-    },
-    {
-      "id": "huangguo-potential",
-      "name": "潜力榜",
-      "description": "黄果站点潜力 TOP 20。"
-    }
-  ],
-  "shortDrama": true
+  "baseUrl": "https://huangguoai.io",
+  "allowEmptyCatalog": true,
+  "continuousFeed": true,
+  "noHostRotation": true
 }

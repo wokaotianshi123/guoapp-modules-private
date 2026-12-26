@@ -1,0 +1,25 @@
+{
+  "id": "yokar",
+  "name": "優可線上看 (YOKAR)",
+  "version": "1.0.0",
+  "description": "優可線上看：adaptive 高畫質有聲；時間表按星期；多季 101/201；電影從 others 取 YouTube videoId。",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "hosts": [
+    "yokar.net",
+    "www.youtube.com",
+    "*.yokar.net",
+    "img.yokar.net",
+    "*.googlevideo.com",
+    "i.ytimg.com",
+    "*.ytimg.com",
+    "*.ggpht.com",
+    "*.googleusercontent.com"
+  ],
+  "baseUrl": "https://yokar.net",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "languodrama",
+  "name": "蓝果短剧",
+  "version": "1.0.0",
+  "description": "蓝果短剧（languodrama.com）· 男同短剧 / 蓝果原创 / 男同GV / 综合榜与飙升榜 / 22 类题材标签 / 评论互动 / 账号收藏与云端历史 / H.265 双流高清播放与多线路发现",
+  "runtime": "js",
+  "api": 2,
+  "adult": true,
+  "hosts": [
+    "languodrama.com",
+    "*.vnfhqpuyx.cc",
+    "*.languotv.com",
+    "*.gwvoos.com",
+    "*.tjyyjk.cn",
+    "languoai.pages.dev",
+    "languoai.github.io"
+  ],
+  "baseUrl": "https://languodrama.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search",
+    "coverDecrypt"
+  ],
+  "coverDecrypt": [
+    {
+      "type": "aes-cbc",
+      "key": "66356439363564663735333336323730",
+      "iv": "39376236303339346162633266626531",
+      "padding": "pkcs7"
+    }
+  ]
+}

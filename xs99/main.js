@@ -174,6 +174,9 @@ function decodeEntities(text) {
       return code > 0 && code <= 1114111 ? String.fromCharCode(code) : whole;
     })
     .replace(/&nbsp;/g, " ")
+    .replace(/&ensp;/gi, "\u2002")
+    .replace(/&emsp;/gi, "\u2003")
+    .replace(/&thinsp;/gi, "\u2009")
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")

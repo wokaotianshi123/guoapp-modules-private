@@ -2,6 +2,7 @@
   "adult": true,
   "api": 1,
   "baseUrl": "https://xojav.tv",
+  "browserFetch": true,
   "capabilities": [
     "search",
     "cover",
@@ -20,5 +21,6 @@
   "id": "xojav",
   "name": "XOJAV",
   "runtime": "js",
-  "version": "1.0.349"
+  "verifyUrl": "https://xojav.tv/",
+  "version": "1.0.351"
 }

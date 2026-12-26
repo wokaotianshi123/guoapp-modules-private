@@ -1,0 +1,23 @@
+{
+  "id": "youzidj",
+  "name": "柚子短剧",
+  "version": "1.0.0",
+  "description": "柚子短剧 AI 成人影视站：首页、全站搜索、4 大频道（AI短剧含7大题材、柚子热播、AI换脸、AI成人视频含真人/动漫/魔改）、43 个标签筛选与最新/最热排序、多季选集与单集正片、相关推荐、HLS 直连播放与 5 条内置线路切线",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "youzidj.com",
+    "yzdju.cc",
+    "yzdju1.lol",
+    "yzdju2.lol",
+    "yzdju3.lol",
+    "*.youzidj.com",
+    "hls-pilot.youzidj.com"
+  ],
+  "baseUrl": "https://youzidj.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

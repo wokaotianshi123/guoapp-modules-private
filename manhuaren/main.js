@@ -70,6 +70,38 @@ function stripTags(text) {
   return decodeHtml(str(text).replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 }
 
+function latestEpisode(text) {
+  var nums = str(text).match(/\d+/g);
+  return nums && nums.length ? parseInt(nums[nums.length - 1], 10) : 0;
+}
+
+function coverMid(cover) {
+  var m = /cdndm5\.com\/\d+\/(\d+)\//i.exec(str(cover));
+  return m ? m[1] : "";
+}
+
+var COUNT_CACHE = {};
+
+function chapterCount(mid, referer) {
+  if (!mid) return -1;
+  if (COUNT_CACHE[mid] !== undefined) return COUNT_CACHE[mid];
+  var html;
+  try { html = fetchPath("/chapterlist" + mid + "/", referer, 6000); }
+  catch (e) { return -1; }
+  var sections = html.match(/<ul[^>]*detail-list-select[^>]*>[\s\S]*?<\/ul>/gi);
+  if (!sections) {
+    COUNT_CACHE[mid] = 0;
+    return 0;
+  }
+  var count = 0;
+  for (var i = 0; i < sections.length; i++) {
+    var links = sections[i].match(/href="\/m\d+\/"/g);
+    if (links) count += links.length;
+  }
+  COUNT_CACHE[mid] = count;
+  return count;
+}
+
 function absUrl(url, base) {
   var u = decodeHtml(url);
   if (!u || u.indexOf("data:image") === 0) return "";
@@ -85,6 +117,10 @@ function pageOf(page) {
   return Number.isFinite(n) && n > 0 ? Math.floor(n) : 1;
 }
 
+function nowMs() {
+  return new Date().getTime();
+}
+
 function fetchPathOrNull(path, referer) {
   // 搜尋無結果時站方回 404（唔係 200 空頁），嗰個情況當無結果，唔係錯誤。
   try { return fetchPath(path, referer); }
@@ -94,7 +130,7 @@ function fetchPathOrNull(path, referer) {
   }
 }
 
-function fetchPath(path, referer) {
+function fetchPath(path, referer, timeoutMs) {
   var res = host.fetch({
     url: BASE + path,
     headers: {
@@ -104,7 +140,7 @@ function fetchPath(path, referer) {
       "Referer": referer || (BASE + "/"),
       "Cookie": "isAdult=1"
     },
-    timeoutMs: 20000,
+    timeoutMs: timeoutMs || 20000,
     limit: 8 * 1024 * 1024,
     acceptStatus: [400, 403, 404, 500]
   });
@@ -118,6 +154,7 @@ function fetchPath(path, referer) {
 function parseListCards(html, categoryName) {
   var items = [];
   var seen = {};
+  var deadline = nowMs() + 12000;
   var secM = /<ul class="manga-list-2">([\s\S]*?)<\/ul>/i.exec(str(html));
   var sec = secM ? secM[1] : str(html);
   var parts = sec.split(/<li>/i);
@@ -135,6 +172,12 @@ function parseListCards(html, categoryName) {
     var cover = imgM ? absUrl(imgM[1]) : "";
     var tipM = /manga-list-2-tip">[\s\S]*?>([^<]+)</i.exec(chunk);
     var remark = tipM ? stripTags(tipM[1]) : "";
+    var total = latestEpisode(remark);
+    var mid = coverMid(cover);
+    if (mid && nowMs() < deadline) {
+      var exact = chapterCount(mid, BASE + "/" + slug + "/");
+      if (exact >= 0) total = exact;
+    }
     items.push({
       id: host.dramaId(slug),
       source: host.source,
@@ -147,17 +190,18 @@ function parseListCards(html, categoryName) {
       cover: cover,
       coverUrl: cover,
       categoryName: categoryName || "",
-      totalEpisode: 1,
-      episodeCount: 1
+      totalEpisode: total,
+      episodeCount: total
     });
   }
   return items;
 }
 
 // 搜尋頁 <ul class="book-list">：標題／簡介／底欄（題材＋連載中／已完結）。
-function parseSearchCards(html) {
+function parseSearchCards(html, withCounts) {
   var items = [];
   var seen = {};
+  var deadline = nowMs() + 8000;
   var secM = /<ul class="book-list">([\s\S]*?)<\/ul>/i.exec(str(html));
   var sec = secM ? secM[1] : str(html);
   var parts = sec.split(/<li>/i);
@@ -177,6 +221,12 @@ function parseSearchCards(html) {
     var desc = descM ? stripTags(descM[1]) : "";
     var stM = /book-list-info-bottom-right-font[^>]*>([^<]+)</i.exec(chunk);
     var remark = stM ? stripTags(stM[1]) : "";
+    var total = 0;
+    var mid = coverMid(cover);
+    if (withCounts && mid && nowMs() < deadline) {
+      var exact = chapterCount(mid, BASE + "/" + slug + "/");
+      if (exact >= 0) total = exact;
+    }
     items.push({
       id: host.dramaId(slug),
       source: host.source,
@@ -189,8 +239,8 @@ function parseSearchCards(html) {
       cover: cover,
       coverUrl: cover,
       categoryName: "",
-      totalEpisode: 1,
-      episodeCount: 1
+      totalEpisode: total,
+      episodeCount: total
     });
   }
   return items;
@@ -241,7 +291,7 @@ function catalogPage(page, category, selected) {
   return { items: items, hasMore: items.length >= PAGE_SIZE };
 }
 
-function search(page, query) {
+function search(page, query, withCounts) {
   var kw = stripTags(query);
   if (!kw) return { items: [], hasMore: false };
   var current = pageOf(page);
@@ -249,7 +299,7 @@ function search(page, query) {
     (current > 1 ? ("&page=" + current) : "");
   var html = fetchPathOrNull(path);
   if (!html) return { items: [], hasMore: false };
-  var items = parseSearchCards(html);
+  var items = parseSearchCards(html, withCounts !== false);
   return { items: items, hasMore: items.length >= PAGE_SIZE };
 }
 
@@ -416,7 +466,7 @@ function resolveMedia(task) {
 
 function suggestions(query) {
   try {
-    var res = search(1, query);
+    var res = search(1, query, false);
     var out = [];
     for (var i = 0; i < res.items.length && out.length < 8; i++) {
       var t = res.items[i].title;

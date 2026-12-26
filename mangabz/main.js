@@ -127,7 +127,6 @@ function isCfChallenge(status, body) {
   if (status === 403 || status === 503) return true;
   return b.indexOf("Just a moment") >= 0 ||
     b.indexOf("Attention Required") >= 0 ||
-    b.indexOf("cf-challenge") >= 0 ||
     b.indexOf("cf-turnstile") >= 0 ||
     b.indexOf("cf-browser-verification") >= 0 ||
     b.indexOf("Enable JavaScript and cookies") >= 0;

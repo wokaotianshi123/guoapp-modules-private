@@ -1,0 +1,28 @@
+{
+  "id": "aijiaox",
+  "name": "爱教网",
+  "version": "1.0.0",
+  "description": "爱教网（aijiaox.com）视频站：最新更新/最热等 6 个频道列表、关键词搜索、单视频详情与 HLS 在线播放；封面为 AES-128-CBC 加密图，已声明原生解密。",
+  "runtime": "js",
+  "api": 2,
+  "adult": true,
+  "hosts": [
+    "aijiaox.com",
+    "*.jshdwz.cn",
+    "*.tjyyjk.cn"
+  ],
+  "baseUrl": "https://aijiaox.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search",
+    "coverDecrypt"
+  ],
+  "coverDecrypt": [
+    {
+      "type": "aes-cbc",
+      "key": "66356439363564663735333336323730",
+      "iv": "39376236303339346162633266626531",
+      "padding": "pkcs7"
+    }
+  ]
+}

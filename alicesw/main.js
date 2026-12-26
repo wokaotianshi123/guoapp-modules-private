@@ -113,6 +113,9 @@ function pageOf(page) {
 
 function decodeHtml(text) {
   return str(text)
+    .replace(/&ensp;/gi, "\u2002")
+    .replace(/&emsp;/gi, "\u2003")
+    .replace(/&thinsp;/gi, "\u2009")
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
@@ -144,8 +147,7 @@ function isCfChallenge(status, body) {
   return b.indexOf("just a moment") >= 0 ||
     b.indexOf("attention required") >= 0 ||
     b.indexOf("cf-chl") >= 0 ||
-    b.indexOf("cf-turnstile") >= 0 ||
-    b.indexOf("challenge-platform") >= 0;
+    b.indexOf("cf-turnstile") >= 0;
 }
 
 var memAuth = null;
@@ -180,25 +182,27 @@ function getSavedAuth() {
         if (parsed && typeof parsed === "object") {
           memAuth = {
             cookie: str(parsed.cookie).trim(),
-            userAgent: str(parsed.userAgent).trim()
+            userAgent: str(parsed.userAgent).trim(),
+            token: str(parsed.token).trim()
           };
           return memAuth;
         }
       }
     }
   } catch (e) {}
-  return { cookie: "", userAgent: "" };
+  return { cookie: "", userAgent: "", token: "" };
 }
 
-function saveAuth(cookie, userAgent) {
+function saveAuth(cookie, userAgent, token) {
   var next = {
     cookie: str(cookie).trim(),
-    userAgent: str(userAgent).trim()
+    userAgent: str(userAgent).trim(),
+    token: str(token).trim()
   };
   memAuth = next;
   try {
     if (typeof host !== "undefined" && typeof host.saveState === "function") {
-      host.saveState("auth", next.cookie ? JSON.stringify(next) : "");
+      host.saveState("auth", (next.cookie || next.token) ? JSON.stringify(next) : "");
     }
   } catch (e) {}
   return next;
@@ -231,7 +235,7 @@ function fetchRaw(path, referer, extraHeaders, skipCookie) {
         headers: headers,
         followRedirects: true,
         anyStatus: true,
-        timeoutMs: 20000,
+        timeoutMs: 12000,
         limit: 8 * 1024 * 1024
       });
       var body = resp && resp.body;
@@ -264,6 +268,7 @@ function fetchJsonOptional(path, referer) {
       "Accept": "application/json,text/plain,*/*"
     };
     if (auth.cookie) headers["Cookie"] = auth.cookie;
+    if (auth.token) headers["Authorization"] = "Bearer " + auth.token;
     var resp = host.fetch({
       url: /^https?:\/\//i.test(path) ? path : (BASE + path),
       headers: headers,
@@ -423,9 +428,55 @@ function mapStatus(s) {
   return "";
 }
 
+var bookIdCache = {};
+
+function cacheBookId(bookNo, bookId) {
+  var bn = str(bookNo).trim();
+  var bid = str(bookId).trim();
+  if (!/^\d+$/.test(bn) || !/^\d+$/.test(bid)) return;
+  bookIdCache[bn] = bid;
+  try {
+    if (typeof host !== "undefined" && typeof host.cacheSet === "function") {
+      host.cacheSet("asw_bid:" + bn, bid, 24 * 60 * 60 * 1000);
+    }
+  } catch (e) {}
+}
+
+function getCachedBookId(bookNo) {
+  var bn = str(bookNo).trim();
+  if (bookIdCache[bn]) return bookIdCache[bn];
+  try {
+    if (typeof host !== "undefined" && typeof host.cacheGet === "function") {
+      var v = str(host.cacheGet("asw_bid:" + bn)).trim();
+      if (/^\d+$/.test(v)) {
+        bookIdCache[bn] = v;
+        return v;
+      }
+    }
+  } catch (e) {}
+  return "";
+}
+
+function resolveBookId(bookNo) {
+  var cached = getCachedBookId(bookNo);
+  if (cached) return cached;
+  var res = fetchRaw("/books/" + bookNo, BASE + "/");
+  var nf = extractNextF(res.body);
+  var bookPayload = extractNextFObject(nf, '"initialBook":{') || extractNextFObject(nf, '{"bookId":');
+  if (bookPayload && isRecord(bookPayload.initialBook) && bookPayload.initialBook.id) {
+    var bid = str(bookPayload.initialBook.id).trim();
+    if (/^\d+$/.test(bid)) {
+      cacheBookId(bookNo, bid);
+      return bid;
+    }
+  }
+  throw new Error("未能获取小说内部 ID（book_id）");
+}
+
 function mapBook(b) {
   if (!isRecord(b)) return null;
   var bookNo = str(b.book_no || b.id).trim();
+  if (b.book_no && b.id) cacheBookId(b.book_no, b.id);
   if (!bookNo) return null;
   var title = str(b.title).trim();
   if (!title) return null;
@@ -530,12 +581,41 @@ function parseSearchPayload(html, page) {
       var mapped = mapBook(resObj.data[i]);
       if (mapped) items.push(mapped);
     }
-    var curPage = Number(resObj.page) || page;
-    var totalPages = Number(resObj.total_pages) || Number(resObj.max_page) || curPage;
-    return { items: items, hasMore: curPage < totalPages };
+    return { items: items, hasMore: computeHasMore(resObj, html, page, items.length, 20) };
   }
   var fallback = parseBookArticlesHtml(html);
-  return { items: fallback, hasMore: fallback.length >= 20 };
+  return { items: fallback, hasMore: computeHasMore(null, html, page, fallback.length, 20) };
+}
+
+function computeHasMore(obj, html, page, itemCount, defaultPageSize) {
+  if (!itemCount || itemCount <= 0) return false;
+  var o = isRecord(obj) ? obj : {};
+  var pag = isRecord(o.pagination) ? o.pagination : {};
+  if (typeof pag.has_next === "boolean") return pag.has_next;
+  if (typeof o.has_next === "boolean") return o.has_next;
+  if (typeof o.hasMore === "boolean") return o.hasMore;
+
+  var explicitPage = Number(pag.current_page || o.current_page || o.page) || 0;
+  if (explicitPage > 0 && explicitPage < page) return false;
+  var curPage = explicitPage || page;
+
+  var totalPages = Number(pag.total_pages || o.total_pages || o.max_page || o.totalPages) || 0;
+  if (totalPages <= 0) {
+    var total = Number(pag.total_count || pag.total || o.total_count || o.total || o.totalCount) || 0;
+    var perPage = Number(pag.per_page || pag.page_size || o.per_page || o.page_size || o.pageSize) || defaultPageSize;
+    if (total > 0 && perPage > 0) totalPages = Math.ceil(total / perPage);
+  }
+  if (totalPages > 0) {
+    return curPage >= page && curPage < totalPages;
+  }
+  var h = str(html).replace(/<!--[^>]*-->/g, "");
+  var countM = /共\s*(\d+)\s*部作品/.exec(h);
+  if (countM) {
+    var totalHtml = Number(countM[1]) || 0;
+    var step = Math.max(itemCount, defaultPageSize);
+    if (totalHtml > 0) return page * step < totalHtml;
+  }
+  return page < 200;
 }
 
 function parseRankPayload(html, page) {
@@ -556,12 +636,10 @@ function parseRankPayload(html, page) {
       var mapped = mapBook(rankObj.data[i]);
       if (mapped) items.push(mapped);
     }
-    var curPage = Number(rankObj.page) || page;
-    var totalPages = Number(rankObj.total_pages) || curPage;
-    return { items: items, hasMore: curPage < totalPages };
+    return { items: items, hasMore: computeHasMore(rankObj, html, page, items.length, 12) };
   }
   var fallback = parseBookArticlesHtml(html);
-  return { items: fallback, hasMore: fallback.length >= 12 };
+  return { items: fallback, hasMore: computeHasMore(null, html, page, fallback.length, 12) };
 }
 
 function validCategory(id) {
@@ -572,24 +650,41 @@ function categories() {
   return CATEGORIES;
 }
 
+function genreFilterOptions() {
+  var opts = [{ id: "", name: "全部" }];
+  for (var i = 0; i < CATEGORIES.length; i++) {
+    var c = CATEGORIES[i];
+    if (/^\d+$/.test(c.id)) {
+      opts.push({ id: c.id, name: c.name });
+    }
+  }
+  return opts;
+}
+
 function filters(category) {
   var cat = str(category).trim();
   if (RANK_TABS[cat]) {
-    if (cat === "rank_words") return [];
-    return [
-      {
+    var groups = [];
+    if (cat !== "rank_words") {
+      groups.push({
         id: "period",
-        name: "榜单周期",
+        name: "周期",
         options: [
           { id: "day", name: "日榜" },
           { id: "week", name: "周榜" },
           { id: "month", name: "月榜" },
           { id: "total", name: "总榜" }
         ]
-      }
-    ];
+      });
+    }
+    groups.push({
+      id: "genre",
+      name: "分类",
+      options: genreFilterOptions()
+    });
+    return groups;
   }
-  return [
+  var groups = [
     {
       id: "sort",
       name: "排序",
@@ -600,8 +695,18 @@ function filters(category) {
         { id: "favorites", name: "收藏最多" },
         { id: "words", name: "字数最多" }
       ]
+    },
+    {
+      id: "status",
+      name: "状态",
+      options: [
+        { id: "", name: "全部" },
+        { id: "serializing", name: "连载中" },
+        { id: "completed", name: "已完结" }
+      ]
     }
   ];
+  return groups;
 }
 
 function catalogPage(page, category, filterPicks) {
@@ -612,8 +717,10 @@ function catalogPage(page, category, filterPicks) {
   if (RANK_TABS[cat]) {
     var cfg = RANK_TABS[cat];
     var period = str(picks.period || cfg.defaultPeriod).trim();
+    var genre = str(picks.genre || picks.category || "").trim();
     var qs = "tab=" + encodeURIComponent(cfg.tab);
     if (period) qs += "&period=" + encodeURIComponent(period);
+    if (/^\d+$/.test(genre)) qs += "&category=" + encodeURIComponent(genre);
     if (p > 1) qs += "&page=" + p;
     var rankUrl = "/rankings?" + qs;
     var rankRes = fetchRaw(rankUrl, BASE + "/rankings");
@@ -621,9 +728,13 @@ function catalogPage(page, category, filterPicks) {
   }
 
   var sort = str(picks.sort || "latest").trim();
+  var statusFilter = str(picks.status || "").trim();
   var params = ["sort=" + encodeURIComponent(sort)];
   if (cat !== "latest" && /^\d+$/.test(cat)) {
     params.push("category=" + encodeURIComponent(cat));
+  }
+  if (statusFilter) {
+    params.push("status=" + encodeURIComponent(statusFilter));
   }
   if (p > 1) params.push("page=" + p);
   var searchPath = "/search?" + params.join("&");
@@ -983,28 +1094,321 @@ function extraMetadata(drama, sourceID) {
   try { return detail(id).drama; } catch (e) { return null; }
 }
 
+
+function extractJwtFromCookie(cookieStr) {
+  var c = str(cookieStr).trim();
+  if (!c) return "";
+  var pairs = c.split(";");
+  for (var i = 0; i < pairs.length; i++) {
+    var seg = pairs[i].trim();
+    var eq = seg.indexOf("=");
+    if (eq <= 0) continue;
+    var val = seg.slice(eq + 1).trim();
+    if (val.indexOf("eyJ") === 0 && val.split(".").length === 3) {
+      return val;
+    }
+  }
+  return "";
+}
+
+function mapBookshelfItem(it) {
+  if (!isRecord(it)) return null;
+  var bookNo = str(it.book_no || it.bookNo || it.book_id || it.id).trim();
+  if (!/^\d+$/.test(bookNo)) return null;
+  if (it.book_no && it.book_id) cacheBookId(it.book_no, it.book_id);
+  var title = str(it.book_title || it.title || it.name).trim();
+  if (!title) return null;
+  var author = str(it.book_author || it.author_name || it.author || "").trim();
+  var cover = formatCover(it.book_cover_url || it.cover_url || it.cover);
+  var chapters = Number(it.chapter_count || it.total_chapters) || 0;
+  var wordsText = formatWords(it.word_count || it.total_words);
+  var statusText = mapStatus(it.book_status || it.status);
+
+  var badges = [];
+  if (statusText) badges.push(statusText);
+  if (chapters > 0) badges.push(chapters + "章");
+
+  var metaParts = [];
+  if (author) metaParts.push(author);
+  if (wordsText) metaParts.push(wordsText);
+  if (statusText) metaParts.push(statusText);
+
+  return {
+    id: makeDramaId(bookNo),
+    source: "alicesw",
+    sourceId: bookNo,
+    title: title,
+    name: title,
+    author: author,
+    cover: cover,
+    coverUrl: cover,
+    badges: badges,
+    episodes: chapters,
+    totalEpisode: chapters,
+    chapterCount: chapters,
+    status: statusText,
+    releaseStatus: statusText,
+    meta: metaParts.join(" · "),
+    pageUrl: BASE + "/books/" + bookNo
+  };
+}
+
+function parseBookshelfJson(payload, page) {
+  if (!isRecord(payload)) return null;
+  var data = isRecord(payload.data) ? payload.data : payload;
+  var rawItems = Array.isArray(data.items) ? data.items : (Array.isArray(data.books) ? data.books : null);
+  if (!rawItems) return null;
+  var items = [];
+  for (var i = 0; i < rawItems.length; i++) {
+    var mapped = mapBookshelfItem(rawItems[i]);
+    if (mapped) items.push(mapped);
+  }
+  var pag = isRecord(data.pagination) ? data.pagination : {};
+  var curPage = Number(pag.current_page) || page;
+  var totalPages = Number(pag.total_pages) || curPage;
+  var hasMore = Boolean(pag.has_next) || (curPage >= page && curPage < totalPages);
+  return { items: items, hasMore: hasMore };
+}
+
+function parseBookshelfHtml(html, page) {
+  var src = str(html);
+  var trimmed = src.trim();
+  if (trimmed.charAt(0) === "{") {
+    try {
+      var direct = parseBookshelfJson(JSON.parse(trimmed), page);
+      if (direct) return direct;
+    } catch (e) {}
+  }
+  var preStart = src.indexOf("<pre");
+  if (preStart >= 0) {
+    var preGt = src.indexOf(">", preStart);
+    var preEnd = src.indexOf("</pre>", preGt + 1);
+    if (preGt >= 0 && preEnd > preGt) {
+      var preText = decodeHtml(src.slice(preGt + 1, preEnd)).trim();
+      if (preText.charAt(0) === "{") {
+        try {
+          var preParsed = parseBookshelfJson(JSON.parse(preText), page);
+          if (preParsed) return preParsed;
+        } catch (e) {}
+      }
+    }
+  }
+
+  var area = src;
+  var listIdx = src.indexOf('bookshelf-list');
+  if (listIdx >= 0) {
+    var listStart = src.lastIndexOf("<div", listIdx);
+    if (listStart >= 0) area = src.slice(listStart);
+  } else {
+    var mainIdx = src.indexOf("<main");
+    if (mainIdx >= 0) area = src.slice(mainIdx);
+  }
+
+  var items = [];
+  var seen = {};
+  var pos = 0;
+  while (pos < area.length) {
+    var hrefIdx = area.indexOf("/books/", pos);
+    if (hrefIdx < 0) break;
+    var rest = area.slice(hrefIdx + 7, hrefIdx + 24);
+    var numM = /^(\d+)/.exec(rest);
+    if (!numM) {
+      pos = hrefIdx + 7;
+      continue;
+    }
+    var bookNo = numM[1];
+    pos = hrefIdx + 7 + bookNo.length;
+    if (seen[bookNo]) continue;
+
+    var blockStart = Math.max(0, hrefIdx - 400);
+    var rowIdx = area.lastIndexOf("shelf-row", hrefIdx);
+    var artIdx = area.lastIndexOf("<article", hrefIdx);
+    if (rowIdx > blockStart) blockStart = Math.max(0, area.lastIndexOf("<", rowIdx));
+    else if (artIdx > blockStart) blockStart = artIdx;
+
+    var blockEnd = Math.min(area.length, hrefIdx + 900);
+    var nextArt = area.indexOf("</article>", hrefIdx);
+    if (nextArt > hrefIdx && nextArt < blockEnd) blockEnd = nextArt + 10;
+    var block = area.slice(blockStart, blockEnd);
+
+    var title = "";
+    var hM = /<h[1-4][^>]*>([^<]+)<\/h[1-4]>/i.exec(block);
+    if (hM) title = stripTags(hM[1]);
+    if (!title) {
+      var aOpen = area.lastIndexOf("<a", hrefIdx);
+      var aClose = area.indexOf("</a>", hrefIdx);
+      if (aOpen >= 0 && aClose > hrefIdx && aClose - aOpen < 500) {
+        var aHtml = area.slice(aOpen, aClose + 4);
+        var tAttr = /title=["']([^"']+)["']/i.exec(aHtml);
+        title = tAttr ? decodeHtml(tAttr[1]) : stripTags(aHtml);
+      }
+    }
+    if (!title || title === "继续阅读" || title === "开始阅读" || title === "详情") {
+      var tClass = /class=["'][^"']*(?:book-title|shelf-title|title)[^"']*["'][^>]*>([^<]+)</i.exec(block);
+      if (tClass) title = stripTags(tClass[1]);
+    }
+    if (!title) title = "书号 " + bookNo;
+
+    var cover = "";
+    var imgM = /<img[^>]+src=["']([^"']+)["']/i.exec(block);
+    if (imgM) cover = formatCover(decodeHtml(imgM[1]));
+
+    var author = "";
+    var authM = /class=["'][^"']*author[^"']*["'][^>]*>([^<]+)</i.exec(block);
+    if (authM) author = stripTags(authM[1]);
+
+    seen[bookNo] = true;
+    items.push({
+      id: makeDramaId(bookNo),
+      source: "alicesw",
+      sourceId: bookNo,
+      title: title,
+      name: title,
+      author: author,
+      cover: cover,
+      coverUrl: cover,
+      meta: author,
+      pageUrl: BASE + "/books/" + bookNo
+    });
+  }
+
+  if (items.length === 0) {
+    var artItems = parseBookArticlesHtml(src);
+    if (artItems.length > 0) items = artItems;
+  }
+
+  var hasNext = src.indexOf("page=" + (page + 1)) >= 0 || items.length >= 20;
+  return { items: items, hasMore: hasNext };
+}
+
+function libraryItems(kind, page) {
+  var k = str(kind || "favorites").trim();
+  if (k && k !== "favorites") {
+    throw new Error("爱丽丝书屋未支持此收藏种类：" + k);
+  }
+  var p = pageOf(page);
+  var auth = getSavedAuth();
+  var jwt = str(auth.token || extractJwtFromCookie(auth.cookie)).trim();
+
+  if (jwt) {
+    try {
+      var apiRes = fetchRaw(
+        "/api/v1/bookshelf?page=" + p + "&page_size=20",
+        BASE + "/bookshelf",
+        {
+          "Authorization": "Bearer " + jwt,
+          "Accept": "application/json,text/plain,*/*"
+        },
+        false
+      );
+      var parsedApi = parseBookshelfJson(JSON.parse(apiRes.body), p);
+      if (parsedApi) return parsedApi;
+    } catch (e) {}
+  }
+
+  var res = fetchRaw("/bookshelf?page=" + p, BASE + "/", null, true);
+  var parsed = parseBookshelfHtml(res.body, p);
+  if (parsed.items.length === 0) {
+    var lower = str(res.body).toLowerCase();
+    var needAuth = lower.indexOf("/login") >= 0 ||
+      str(res.body).indexOf("请先登录") >= 0 ||
+      str(res.body).indexOf("請先登入") >= 0 ||
+      str(res.body).indexOf("登录后查看") >= 0 ||
+      str(res.body).indexOf("登入後查看") >= 0;
+    if (needAuth || !hasAuthCookie(auth.cookie)) {
+      var loginErr = new Error("请先在「我的 › 模块 › 爱丽丝书屋」内完成登录并保存验证结果");
+      loginErr.loginRequired = true;
+      throw loginErr;
+    }
+  }
+  return parsed;
+}
+
+
+function libraryWrite(kind, drama, add) {
+  var k = str(kind || "favorites").trim();
+  if (k && k !== "favorites") {
+    var errKind = new Error("爱丽丝书屋未支持此收藏种类：" + k);
+    errKind.notImplemented = true;
+    throw errKind;
+  }
+  var auth = getSavedAuth();
+  var token = str(auth.token || extractJwtFromCookie(auth.cookie)).trim();
+  if (!token) {
+    var loginErr = new Error("请先在「我的 › 模块 › 爱丽丝书屋」内登录并保存验证结果");
+    loginErr.loginRequired = true;
+    throw loginErr;
+  }
+  var bookNo = normalizeBookId(isRecord(drama) ? (drama.sourceId || drama.id) : drama);
+  if (!/^\d+$/.test(bookNo)) {
+    throw new Error("无效的小说编号");
+  }
+  var bookId = resolveBookId(bookNo);
+  var method = add ? "POST" : "DELETE";
+  var headers = {
+    "User-Agent": auth.userAgent || UA,
+    "Referer": BASE + "/books/" + bookNo,
+    "Origin": BASE,
+    "Accept": "application/json, text/plain, */*",
+    "Authorization": "Bearer " + token
+  };
+  if (auth.cookie) headers["Cookie"] = auth.cookie;
+
+  var lastStatus = 0;
+  for (var i = 0; i < BASES.length; i++) {
+    var resp = host.fetch({
+      url: BASES[i] + "/api/v1/bookshelf/books/" + bookId,
+      method: method,
+      headers: headers,
+      followRedirects: true,
+      anyStatus: true,
+      timeoutMs: 12000,
+      limit: 1024 * 1024
+    });
+    var status = (resp && resp.status) || 0;
+    lastStatus = status;
+    if (status === 401) {
+      var expiredErr = new Error("登录令牌已过期，请重新在「我的 › 模块 › 爱丽丝书屋」内登录并保存");
+      expiredErr.loginRequired = true;
+      throw expiredErr;
+    }
+    if (status >= 200 && status < 300) {
+      return { ok: true };
+    }
+    if (status >= 400 && status < 500 && status !== 404 && status !== 429) {
+      break;
+    }
+  }
+  throw new Error("爱丽丝书屋" + (add ? "加入书架" : "取消收藏") + "失败（HTTP " + lastStatus + "）");
+}
+
 function account(command, payload) {
   var cmd = str(command).trim();
   var body = isRecord(payload) ? payload : {};
   if (cmd === "setCookies") {
-    var saved = saveAuth(body.cookie, body.ua || body.userAgent);
+    var ls = isRecord(body.localStorage) ? body.localStorage : {};
+    var token = str(ls.access_token || body.access_token || body.token || extractJwtFromCookie(body.cookie)).trim();
+    var saved = saveAuth(body.cookie, body.ua || body.userAgent, token);
     return {
-      loggedIn: hasAuthCookie(saved.cookie),
-      saved: Boolean(saved.cookie)
+      loggedIn: Boolean(saved.token || hasAuthCookie(saved.cookie)),
+      saved: Boolean(saved.cookie || saved.token),
+      hasToken: Boolean(saved.token)
     };
   }
   if (cmd === "clearCookies" || cmd === "logout") {
-    saveAuth("", "");
+    saveAuth("", "", "");
     return { loggedIn: false };
   }
   var cur = getSavedAuth();
   return {
-    loggedIn: hasAuthCookie(cur.cookie)
+    loggedIn: Boolean(cur.token || hasAuthCookie(cur.cookie))
   };
 }
 
 module.exports = {
   account: account,
+  libraryItems: libraryItems,
+  libraryWrite: libraryWrite,
   validCategory: validCategory,
   categories: categories,
   filters: filters,

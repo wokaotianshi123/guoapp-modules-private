@@ -1,0 +1,38 @@
+{
+  "id": "mrds66",
+  "name": "每日大赛吃瓜",
+  "version": "1.0.3",
+  "description": "吃瓜爆料视频源：首页/20 个分类频道/搜索/详情/单集 HLS 播放；封面为 AES-128-CBC 加密图，需客户端解密显示。",
+  "runtime": "js",
+  "api": 2,
+  "adult": true,
+  "hosts": [
+    "www.mrds66.com",
+    "d3gbed2ley04jq.tcsenrhc.cc",
+    "d3gbed2ley04jq.zrfllhun.cc",
+    "d3gbed2ley04jq.qzpzfpesf.cc",
+    "d3gbed2ley04jq.dcuftkxf.cc",
+    "*.dcuftkxf.cc",
+    "*.achwsqdn.cc",
+    "*.aenvrkjjo.cc",
+    "pic.tukqxb.cn",
+    "hls.ohjzmm.cn",
+    "*.zhixunkeji.xyz",
+    "*.doudou520.online",
+    "*.hhjd.mobi"
+  ],
+  "baseUrl": "https://www.mrds66.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search",
+    "coverDecrypt"
+  ],
+  "coverDecrypt": [
+    {
+      "type": "aes-cbc",
+      "key": "66356439363564663735333336323730",
+      "iv": "39376236303339346162633266626531",
+      "padding": "pkcs7"
+    }
+  ]
+}

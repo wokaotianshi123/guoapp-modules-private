@@ -1,0 +1,19 @@
+{
+  "id": "xindongcm",
+  "name": "心动传媒",
+  "version": "1.0.0",
+  "description": "电影、电视剧、综艺、动漫分类与标题搜索、标签筛选、评论；仅上游免费集可播，后续集为付费内容需在原站解锁",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "api.xindongcm.com",
+    "*.amiyue.com",
+    "*.xindongcm.com"
+  ],
+  "baseUrl": "https://api.xindongcm.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "paofu",
+  "name": "泡芙影院",
+  "version": "1.0.0",
+  "description": "泡芙影院（REST JSON），支持推荐/最新/热门/VIP/榜单/AI短剧快捷分区、35个分类频道、关键词搜索、榜单热搜、多集短剧详情、相关推荐与HLS播放。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "c4m8p.bigtimeeducation.com",
+    "k7v3q.cdnwisp.net",
+    "q7x2m.quartznode.net",
+    "*.imgpond.net",
+    "*.pixloom.net",
+    "*.xbv2608.com"
+  ],
+  "baseUrl": "https://c4m8p.bigtimeeducation.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

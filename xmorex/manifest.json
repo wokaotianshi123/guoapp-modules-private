@@ -1,0 +1,21 @@
+{
+  "id": "xmorex",
+  "name": "XMOREX",
+  "version": "1.0.0",
+  "description": "tw.xmorex.com SSR HTML 视频源，支持日本AV/无码流出/FC2/SIRO/一本道等频道、多维排序、搜索、详情、相关推荐及 HLS 播放",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "tw.xmorex.com",
+    "img.xmorex.com",
+    "video.xmorex.com",
+    "*.xmorex.com",
+    "*.xszcdn.net"
+  ],
+  "baseUrl": "https://tw.xmorex.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

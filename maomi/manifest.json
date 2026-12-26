@@ -1,0 +1,22 @@
+{
+  "id": "maomi",
+  "name": "喵咪",
+  "version": "1.0.0",
+  "description": "喵咪（maomi/instv32x 系）：14 个分类、分页、详情、随机推荐，数据全是加密静态文件（base64 路径 + AES-256-CBC），源内自带解密；配置主机双入口自动切换，站点换域名不用改源",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "kfsoahubdsjson.qxdlawyer.com",
+    "kfsoahubdsjson-staging.qxdlawyer.com",
+    "m3m.1vkx.cn",
+    "m3m.qfbyjin6y1e3.com",
+    "www.mmxzxl1.com",
+    "www.pbpp89.top"
+  ],
+  "baseUrl": "https://kfsoahubdsjson.qxdlawyer.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

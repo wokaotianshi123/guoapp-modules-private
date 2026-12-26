@@ -1,0 +1,18 @@
+{
+  "id": "cbduanju",
+  "name": "擦边搬运网",
+  "version": "1.0.0",
+  "description": "擦边搬运网（cbduanju.com），提供擦边短剧、Ai短剧与AV解说分类浏览、排行榜、搜索及 HLS 在线播放。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "www.cbduanju.com",
+    "*.cbduanju.app"
+  ],
+  "baseUrl": "https://www.cbduanju.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

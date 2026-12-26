@@ -1,0 +1,22 @@
+{
+  "id": "5x5x",
+  "name": "5x5x影院",
+  "version": "1.0.1",
+  "description": "5x5x影院(y08wem.vip)：大陆/日韩/欧美/动画/三级 5 个视频频道、44 个标签筛选、相关推荐、视频搜索分页与 39 个分类的图文小说（帖子）；视频为单集 HLS 主清单 + MP4 备用流，无需登录与 Cookie。上游无 novel 搜索与全局小说列表分页，故 search(kind=post) 返回空、posts 仅首页最新列表。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "www.y08wem.vip",
+    "jhfduadgiyhas.com",
+    "ttikkhdgtgsjuy.com",
+    "xiahduashujkh966.com",
+    "www.1sn5gg.vip",
+    "1sn5gg.vip"
+  ],
+  "baseUrl": "https://www.y08wem.vip",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

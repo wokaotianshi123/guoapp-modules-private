@@ -1,0 +1,24 @@
+{
+  "id": "krx18",
+  "name": "KRX18",
+  "version": "1.0.0",
+  "description": "成人影片站：最新片库首页、关键词搜索、46 个国家/题材分类频道、影片详情与 HLS 直链播放（解析站点加密播放接口）。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "krx18.com",
+    "play.playkrx18.site",
+    "api-play-9str.playkrx18.site",
+    "cdnupload.com",
+    "m3u8-play-9str.playkrx18.site",
+    "*.playallu.com",
+    "*.playkrx18.site",
+    "*.strkrx18-04.cfd"
+  ],
+  "baseUrl": "https://krx18.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

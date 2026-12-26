@@ -1,0 +1,22 @@
+{
+  "id": "youtube",
+  "name": "YouTube",
+  "version": "1.0.0",
+  "description": "YouTube 视频源：首页推荐与翻页、关键词搜索与排序、6 个主题频道、自动维护访客会话，支持多清晰度动态切换（官方多码率 HLS 与 fMP4 分段自适应流，含 MP4 兜底）",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "hosts": [
+    "www.youtube.com",
+    "*.googlevideo.com",
+    "i.ytimg.com",
+    "*.ytimg.com",
+    "*.ggpht.com",
+    "*.googleusercontent.com"
+  ],
+  "baseUrl": "https://www.youtube.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

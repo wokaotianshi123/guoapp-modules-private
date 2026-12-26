@@ -143,9 +143,7 @@ function resolveUrl(location, currentUrl) {
 
 function isChallenge(body) {
   return body.indexOf("Just a moment") >= 0 ||
-    body.indexOf("cf-challenge") >= 0 ||
-    body.indexOf("Attention Required") >= 0 ||
-    body.indexOf("challenge-platform") >= 0;
+    body.indexOf("Attention Required") >= 0;
 }
 
 // One request with manual redirect following (unknown manga

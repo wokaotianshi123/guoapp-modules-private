@@ -3,23 +3,34 @@
   "aliases": [
     "小唐短剧",
     "xiaotang",
-    "bikamanhuaapp.com"
+    "xiaobingduanju.com"
   ],
-  "api": 1,
-  "baseUrl": "https://bikamanhuaapp.com",
+  "api": 2,
+  "baseUrl": "https://xiaobingduanju.com",
   "capabilities": [
-    "search"
+    "search",
+    "coverDecrypt"
   ],
-  "description": "短剧 · 最新/排行榜/26 个题材分类",
+  "category": "drama",
+  "coverDecrypt": {
+    "type": "aes-ecb",
+    "key": "35323532303266393134396530363164",
+    "padding": "pkcs7"
+  },
+  "description": "短剧 · 最新/排行榜/19 个题材分类，.bnc 海报解密",
   "hosts": [
+    "xiaobingduanju.com",
+    "www.xiaobingduanju.com",
     "bikamanhuaapp.com",
     "www.bikamanhuaapp.com",
     "cdn.kubokjcdn.com",
-    "dbsegppl939ic.cloudfront.net"
+    "dbsegppl939ic.cloudfront.net",
+    "btkk5m.com",
+    "*.btkk5m.com"
   ],
   "id": "xiaotang",
   "name": "小唐短剧",
   "runtime": "js",
   "shortDrama": true,
-  "version": "1.0.318"
+  "version": "1.0.320"
 }

@@ -101,22 +101,34 @@ function utf8Decode(bin) {
   return out;
 }
 
-// 站点把整页塞进 var a="<base64>"，再 document.write 还原
+// 站点把整页塞进 var a="<base64>"，再 document.write 还原；
+// 现在改为 atob("<base64 gzip>") + pako.inflate 写入
 function unwrap(html) {
   var s = str(html);
   var m = /var\s+a\s*=\s*"([A-Za-z0-9+\/=]{200,})"/.exec(s);
-  if (!m) return s;
-  var dec = utf8Decode(base64Decode(m[1]));
-  if (!dec || dec.length < 100 || dec.indexOf('<') < 0) return s;
-  dec = dec
-    .replace(/\\\//g, '/')
-    .replace(/\\"/g, '"')
-    .replace(/\\\\/g, '\\')
-    .replace(/^"|"$/g, '');
-  dec = dec.replace(/\\u([0-9a-fA-F]{4})/g, function (all, h) {
-    return String.fromCharCode(parseInt(h, 16));
-  });
-  return dec;
+  if (m) {
+    var dec = utf8Decode(base64Decode(m[1]));
+    if (dec && dec.length >= 100 && dec.indexOf('<') >= 0) {
+      dec = dec
+        .replace(/\\\//g, '/')
+        .replace(/\\"/g, '"')
+        .replace(/\\\\/g, '\\')
+        .replace(/^"|"$/g, '');
+      dec = dec.replace(/\\u([0-9a-fA-F]{4})/g, function (all, h) {
+        return String.fromCharCode(parseInt(h, 16));
+      });
+      return dec;
+    }
+  }
+  var gz = /atob\("([A-Za-z0-9+\/=]{200,})"\)/.exec(s);
+  if (gz && typeof host.gunzip === 'function' && typeof host.base64Decode === 'function') {
+    try {
+      var packed = host.base64Decode(gz[1]);
+      var plain = host.utf8Decode(host.gunzip(packed));
+      if (plain && plain.length >= 100 && plain.indexOf('<') >= 0) return plain;
+    } catch (e) { /* 解压失败则返回原文 */ }
+  }
+  return s;
 }
 
 function fetchRaw(url, retry) {

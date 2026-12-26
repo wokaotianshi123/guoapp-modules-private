@@ -1,0 +1,18 @@
+{
+  "id": "134x",
+  "name": "134X",
+  "version": "1.0.0",
+  "description": "134X 热门与精选长视频分类、搜索、详情与 MP4 播放",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "134x.com",
+    "*.twimg.com"
+  ],
+  "baseUrl": "https://134x.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

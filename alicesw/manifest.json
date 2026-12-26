@@ -1,8 +1,8 @@
 {
   "id": "alicesw",
   "name": "爱丽丝书屋",
-  "version": "1.0.472",
-  "description": "爱丽丝书屋（alicesw.com）：全本/连载小说阅读、分类筛选、排行榜与搜索",
+  "version": "1.0.481",
+  "description": "爱丽丝书屋（alicesw.com）：全本/连载小说阅读、分类筛选、排行榜、搜索与书架同步",
   "runtime": "js",
   "api": 1,
   "adult": true,
@@ -15,7 +15,15 @@
     "recommendations",
     "cover",
     "metadata",
-    "account"
+    "account",
+    "library"
+  ],
+  "libraryKinds": [
+    {
+      "id": "favorites",
+      "name": "收藏",
+      "style": "cover"
+    }
   ],
   "baseUrl": "https://www.alicesw.com",
   "aliases": [
@@ -72,7 +80,10 @@
     "url": "https://www.alicesw.com/",
     "saveMode": "manual",
     "bridge": true,
-    "label": "爱丽丝书屋登入"
+    "label": "爱丽丝书屋登入",
+    "localStorage": [
+      "access_token"
+    ]
   },
   "novel": true,
   "browserFetch": true

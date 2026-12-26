@@ -1,0 +1,19 @@
+{
+  "id": "18av",
+  "name": "18AV 适配源",
+  "version": "1.0.0",
+  "description": "依照 HGhubX v1 规范编写的 18av.mm-cg.com 视频源插件，使用原生正整数影片 ID 与宿主 AES-128-CBC 解密播放链，支持首页、中文字幕/有码/无码/动画分类、标签、榜单、搜索、详情、相关推荐与 1080P/720P HLS 播放。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "18av.mm-cg.com",
+    "*.streamfastpro.com",
+    "*.imgstream2.com"
+  ],
+  "baseUrl": "https://18av.mm-cg.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

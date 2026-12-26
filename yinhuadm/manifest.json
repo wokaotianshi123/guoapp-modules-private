@@ -1,0 +1,30 @@
+{
+  "id": "yinhuadm",
+  "name": "樱花动漫",
+  "version": "1.0.0",
+  "description": "樱花动漫源：全部/国产/日本/欧美动漫分类，进入后含 新片上线/排行榜/今日更新 三个子分类（新片上线、排行榜取自官网分类库的时间/人气排序）；另有追番周表、今日更新、热榜，支持搜索与多线路 HLS",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "hosts": [
+    "www.yinhuadm.xyz",
+    "*.l-il.cn",
+    "*.j-il.cn",
+    "img-dm.l-il.cn",
+    "img-dm.j-il.cn",
+    "*.fengbao14.com",
+    "*.lzcdn31.com",
+    "*.ffzy-plays.com",
+    "vip.ffzy-plays.com",
+    "v.fengbao14.com",
+    "v.lzcdn31.com",
+    "www.yinhuadm.one",
+    "www.yinhuadm.cc",
+    "www.yinhuadm.net"
+  ],
+  "baseUrl": "https://www.yinhuadm.xyz",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

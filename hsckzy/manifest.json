@@ -1,0 +1,17 @@
+{
+  "id": "hsckzy",
+  "name": "🔞黄色仓库",
+  "version": "1.0.0",
+  "description": "MacCMS JSON · hsckzy.xyz",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "hsckzy.xyz"
+  ],
+  "baseUrl": "https://hsckzy.xyz",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

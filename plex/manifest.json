@@ -5,6 +5,13 @@
   "auth": {
     "fields": [
       {
+        "hint": "留空自动选择线路；填内网地址或反向代理地址可固定线路",
+        "id": "server",
+        "label": "服务器地址（可选）",
+        "required": false,
+        "type": "url"
+      },
+      {
         "id": "username",
         "label": "用户名或邮箱",
         "required": true,
@@ -20,6 +27,7 @@
         "hint": "帐号开了两步验证才需要填",
         "id": "code",
         "label": "两步验证码（如有）",
+        "required": false,
         "type": "text"
       }
     ],
@@ -32,7 +40,7 @@
     "suggestions",
     "metadata"
   ],
-  "description": "连接你的 Plex 帐号（在本应用的模块页登录后使用，含好友分享的服务器）",
+  "description": "连接你的 Plex 帐号（在模块页登录后使用，含好友分享的服务器；可填服务器地址固定线路）",
   "download": false,
   "hosts": [
     "*"
@@ -40,5 +48,5 @@
   "id": "plex",
   "name": "Plex",
   "runtime": "js",
-  "version": "1.0.286"
+  "version": "1.0.287"
 }

@@ -1,0 +1,28 @@
+{
+  "id": "18mh",
+  "name": "禁漫天堂 (视频)",
+  "version": "1.0.0",
+  "description": "18mh.net 视频/短剧/动漫 SSR HTML 源，支持全部分类频道、短剧及AI短剧子分类、排序、搜索、详情(_detail_)、相关推荐、.bnc 封面解密(AES-128-ECB)及 HLS/HEVC 播放",
+  "runtime": "js",
+  "api": 2,
+  "adult": true,
+  "hosts": [
+    "18mh.net",
+    "xi.imkrq.com",
+    "xv.imkrq.com",
+    "*.imkrq.com"
+  ],
+  "baseUrl": "https://18mh.net",
+  "browserFetch": false,
+  "capabilities": [
+    "search",
+    "coverDecrypt"
+  ],
+  "coverDecrypt": [
+    {
+      "type": "aes-ecb",
+      "key": "35323532303266393134396530363164",
+      "padding": "pkcs7"
+    }
+  ]
+}

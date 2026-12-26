@@ -63,6 +63,7 @@ function absUrl(url) {
 function fetchHtml(url, referer) {
   var res = host.fetch({
     url: url,
+    followRedirects: true,
     headers: {
       "User-Agent": USER_AGENT,
       "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",

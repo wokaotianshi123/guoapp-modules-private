@@ -1,0 +1,20 @@
+{
+  "id": "lebo",
+  "name": "乐播资源",
+  "version": "1.0.0",
+  "description": "乐播资源苹果CMS：列表自带封面，详情m3u8。国产/福利姬/字幕/无码等。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "lbapi9.com",
+    "1111.lbp261111.top",
+    "lbpl26.com",
+    "lbp261111.top"
+  ],
+  "baseUrl": "https://lbapi9.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

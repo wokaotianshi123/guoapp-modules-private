@@ -1,4 +1,219 @@
-const siteBaseUrl = "https://missav01.com";
+// 線路池：熱門域名最先被牆，冷門鏡像排前面；成功的線路記入
+// missav-origin 與 missav-origin-rank，下次優先。候選域名須寫進 manifest hosts。
+const mirrorOrigins = [
+  "https://missav.mrst.cc",
+  "https://missav.mrst.one",
+  "https://missav.click",
+  "https://missav.study",
+  "https://missav.bar",
+  "https://missav.surf",
+  "https://thisav66.com",
+  "https://www.njavtv01.com",
+  "https://missav.courses",
+  "https://missav.homes",
+  "https://missav.rest",
+  "https://missav.media",
+  "https://missav.living",
+  "https://missav.forum",
+  "https://missav.world",
+  "https://missav.team",
+  "https://missav.fans",
+  "https://www-missav.com",
+  "https://www.missav.art",
+  "https://www.thisav.pw",
+  "https://www.thisav33.com",
+  "https://missav01.com",
+];
+let siteBaseUrl = mirrorOrigins[0];
+const mirrorOriginKey = "missav-origin";
+const mirrorRankKey = "missav-origin-rank";
+const mirrorRankTtlMs = 30 * 24 * 60 * 60 * 1000;
+const streamCacheTtlMs = 15 * 60 * 1000;
+const playCacheTtlMs = 15 * 60 * 1000;
+const pageFetchBudgetMs = 25000;
+// 正常頁面本身會掛 /cdn-cgi/challenge-platform 腳本，不能當驗證頁；只認攔截頁標記。
+const challengePattern = /Just a moment|Attention Required!|Enable JavaScript and cookies|__cf_chl|cf-browser-verification|challenge-error-text/i;
+
+function originOfUrl(raw) {
+  const parsed = parseAddress(String(raw || ""));
+  if (!parsed || !parsed.hostname) {
+    return "";
+  }
+  return "https://" + parsed.hostname;
+}
+
+function cachedRank() {
+  let raw = "";
+  try {
+    raw = host.cacheGet(mirrorRankKey);
+  } catch (error) {
+    raw = "";
+  }
+  let list = [];
+  if (typeof raw === "string" && raw !== "") {
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        list = parsed;
+      }
+    } catch (error) {
+      list = [];
+    }
+  } else if (Array.isArray(raw)) {
+    list = raw;
+  }
+  return list.filter((origin) => typeof origin === "string" && mirrorOrigins.includes(origin));
+}
+
+function rankOrigin(origin) {
+  if (typeof origin !== "string" || !mirrorOrigins.includes(origin)) {
+    return;
+  }
+  const order = [origin].concat(cachedRank().filter((item) => item !== origin));
+  try {
+    host.cacheSet(mirrorRankKey, JSON.stringify(order), mirrorRankTtlMs);
+  } catch (error) {}
+}
+
+function currentOrigin() {
+  let saved = "";
+  try {
+    saved = host.cacheGet(mirrorOriginKey);
+  } catch (error) {
+    saved = "";
+  }
+  if (typeof saved === "string" && mirrorOrigins.includes(saved)) {
+    return saved;
+  }
+  return siteBaseUrl;
+}
+
+function rememberOrigin(origin) {
+  if (typeof origin !== "string" || origin === "" || !origin.startsWith("https://")) {
+    return;
+  }
+  if (!mirrorOrigins.includes(origin)) {
+    return;
+  }
+  siteBaseUrl = origin;
+  try {
+    host.cacheSet(mirrorOriginKey, origin, 0);
+  } catch (error) {}
+}
+
+// App 只經 fetchText/fetchPlaylist 記錄 preferredSite，host.fetch 不記；
+// 讀一次即可把「app 內已確認可用」的線路排到前面。
+function preferredOrigin() {
+  try {
+    const site = originOfUrl(host.preferredSite());
+    if (site !== "" && mirrorOrigins.includes(site)) {
+      return site;
+    }
+  } catch (error) {}
+  return "";
+}
+
+function originOfFinal(url, fallback) {
+  const origin = originOfUrl(url);
+  if (origin !== "" && mirrorOrigins.includes(origin)) {
+    return origin;
+  }
+  return fallback;
+}
+
+function orderedOrigins() {
+  const list = [];
+  const add = (origin) => {
+    if (typeof origin === "string" && origin !== "" && mirrorOrigins.includes(origin) && !list.includes(origin)) {
+      list.push(origin);
+    }
+  };
+  add(currentOrigin());
+  add(preferredOrigin());
+  for (const origin of cachedRank()) {
+    add(origin);
+  }
+  for (const origin of mirrorOrigins) {
+    add(origin);
+  }
+  return list;
+}
+
+function forgetOrigin() {
+  siteBaseUrl = preferredOrigin() || mirrorOrigins[0];
+  try {
+    host.cacheSet(mirrorOriginKey, "", 0);
+  } catch (error) {}
+}
+
+// 鏡像返回 200 但內容不是站點頁面（維護頁、廣告跳轉）時換線；
+// 詳情頁有 og:title，列表頁有 thumbnail 卡，登入頁有空 h1。
+function looksLikePage(body) {
+  return body.includes("og:title") || body.includes("thumbnail") || /<h1[\s>]/i.test(body);
+}
+
+function fetchPageBundle(address) {
+  const parsed = parseAddress(address);
+  if (!parsed) {
+    throw new Error("MissAV 页面地址无效");
+  }
+  const path = parsed.path + (parsed.query ? "?" + parsed.query : "");
+  const failures = [];
+  const started = Date.now();
+  const origins = orderedOrigins();
+  for (let index = 0; index < origins.length; index++) {
+    const origin = origins[index];
+    if (index > 0 && Date.now() - started > pageFetchBudgetMs) {
+      failures.push("线路探测超时");
+      break;
+    }
+    try {
+      const response = host.fetch({
+        url: origin + path,
+        headers: {
+          Referer: origin + "/",
+          "User-Agent": userAgent,
+          "Accept-Language": "zh-CN,zh;q=0.9",
+        },
+        timeoutMs: index < 4 ? 5500 : 4000,
+        limit: 3 * 1024 * 1024,
+        followRedirects: true,
+        anyStatus: true,
+      });
+      const body = typeof response.body === "string" ? response.body : "";
+      const status = response.status || 0;
+      // 單一鏡像 404 只代表這條線沒有此頁，繼續試；全部 404 才算下架。
+      if (status < 200 || status > 299 || body.length < 500) {
+        failures.push(origin + " HTTP " + status);
+        continue;
+      }
+      if (challengePattern.test(body.slice(0, 8000))) {
+        failures.push(origin + " 触发 Cloudflare 验证");
+        continue;
+      }
+      if (!looksLikePage(body)) {
+        failures.push(origin + " 返回非页面内容");
+        continue;
+      }
+      const finalOrigin = originOfFinal(response.url, origin);
+      rememberOrigin(finalOrigin);
+      rankOrigin(finalOrigin);
+      const finalUrl = typeof response.url === "string" && /^https?:\/\//.test(response.url) ? response.url : origin + path;
+      return { body, url: finalUrl };
+    } catch (error) {
+      failures.push(origin + " " + (error && error.message ? error.message : "请求失败"));
+    }
+  }
+  forgetOrigin();
+  if (failures.length > 0 && failures.every((item) => / HTTP (?:404|410)$/.test(item))) {
+    throw new Error("MissAV 影片不存在或已下架：" + failures[0]);
+  }
+  throw new Error("MissAV 所有线路均不可用（已试 " + failures.length + " 条）：" + failures.slice(0, 3).join("；"));
+}
+
+function fetchPage(address) {
+  return fetchPageBundle(address).body;
+}
 const userAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36";
 const channel = "MissAV";
 
@@ -689,25 +904,157 @@ function unpack(match) {
   return payload.replace(/\\\//g, "/");
 }
 
-function mediaAddress(body) {
+const streamSourcePattern = /([a-z_$][a-z0-9_$]*)\s*[:=]\s*['"](https?:\/\/[^'"\s\\]+\.m3u8[^'"\s\\]*)['"]/gi;
+
+// 播放頁把各畫質地址写成 source842='...720p...'、source='...playlist.m3u8'。
+// 逐一記名收集，720p 子列表當首選、playlist 當續傳後備；只有畫質地址時
+// 反推 playlist，兩者皆無才用整頁第一個 m3u8（舊行為）。
+function streamSources(text) {
+  const found = {};
+  const pattern = new RegExp(streamSourcePattern.source, "gi");
+  let match = pattern.exec(text);
+  while (match) {
+    const name = match[1].toLowerCase();
+    const address = match[2].replace(/\\\//g, "/");
+    if (name.indexOf("source") === 0 && !found[name]) {
+      found[name] = address;
+    }
+    match = pattern.exec(text);
+  }
+  return found;
+}
+
+function streamOf(body) {
+  const sources = {};
+  const payloads = [];
   for (const match of body.matchAll(packedPattern)) {
-    const unpacked = unpack(match);
-    const found = unpacked.match(mediaPattern);
-    if (found) {
-      return found[0];
+    payloads.push(unpack(match));
+  }
+  payloads.push(body.replace(/\\\//g, "/"));
+  for (const payload of payloads) {
+    const found = streamSources(payload);
+    for (const name of Object.keys(found)) {
+      if (!sources[name]) {
+        sources[name] = found[name];
+      }
+    }
+    if (sources.source842 || sources.source1280 || sources.source720) {
+      break;
     }
   }
-  const normalized = body.replace(/\\\//g, "/");
-  const direct = normalized.match(mediaPattern);
-  if (direct) {
-    return direct[0];
+  let sub = sources.source842 || sources.source1280 || sources.source1440 || "";
+  let master = sources.source || sources.source720 || sources.source1080 || "";
+  if (sub === "" && master === "") {
+    const anywhere = body.replace(/\\\//g, "/").match(mediaPattern);
+    if (anywhere) {
+      sub = anywhere[0];
+    }
   }
-  host.log("MissAV 未找到 m3u8，頁面長度: " + body.length + "，含 eval: " + body.includes("eval(function(p,a,c,k,e,"));
-  return "";
+  if (master === "" && sub !== "") {
+    const derived = sub.replace(/\/[0-9]+p\/video\.m3u8.*$/, "/playlist.m3u8");
+    if (derived !== sub) {
+      master = derived;
+    }
+  }
+  if (sub === "" && master !== "") {
+    sub = master;
+  }
+  if (sub !== "" && sub === master) {
+    master = "";
+  }
+  return { sub, master };
+}
+
+function cachedStream(slug) {
+  let raw = "";
+  try {
+    raw = host.cacheGet("missav-stream:" + slug);
+  } catch (error) {
+    raw = "";
+  }
+  if (typeof raw !== "string" || raw === "") {
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || (!parsed.sub && !parsed.master)) {
+      return null;
+    }
+    return parsed;
+  } catch (error) {
+    return null;
+  }
+}
+
+function rememberStream(slug, stream, pageUrl) {
+  if (!stream || (stream.sub === "" && stream.master === "")) {
+    return;
+  }
+  try {
+    host.cacheSet("missav-stream:" + slug, JSON.stringify({ sub: stream.sub, master: stream.master, pageUrl }), streamCacheTtlMs);
+  } catch (error) {}
+}
+
+function pageStream(slug) {
+  const bundle = fetchPageBundle(siteBaseUrl + "/cn/" + slug);
+  const stream = streamOf(bundle.body);
+  rememberStream(slug, stream, bundle.url);
+  return { stream, pageUrl: bundle.url, body: bundle.body };
+}
+
+function playableStream(address, referer) {
+  if (typeof address !== "string" || address === "") {
+    return false;
+  }
+  try {
+    const response = host.fetch({
+      url: address,
+      headers: { Referer: referer, "User-Agent": userAgent },
+      timeoutMs: 5000,
+      limit: 512 * 1024,
+      followRedirects: true,
+      anyStatus: true,
+    });
+    const body = typeof response.body === "string" ? response.body : "";
+    const status = response.status || 0;
+    return status >= 200 && status <= 299 && body.includes("#EXTM3U");
+  } catch (error) {
+    return false;
+  }
+}
+
+// 播放前確認首選地址真的能出貨（分片列表很小，一發即知）；結果記 15 分鐘，
+// 重播不再探測。首選掛掉才退 playlist。app 之後才取列表，故不會白取兩次。
+function chooseStream(slug, stream, referer) {
+  let cached = "";
+  try {
+    cached = host.cacheGet("missav-play:" + slug);
+  } catch (error) {
+    cached = "";
+  }
+  if (typeof cached === "string" && cached !== "" && (cached === stream.sub || cached === stream.master)) {
+    return cached;
+  }
+  const candidates = [];
+  if (stream.sub !== "") {
+    candidates.push(stream.sub);
+  }
+  if (stream.master !== "" && stream.master !== stream.sub) {
+    candidates.push(stream.master);
+  }
+  for (const address of candidates) {
+    if (playableStream(address, referer)) {
+      try {
+        host.cacheSet("missav-play:" + slug, address, playCacheTtlMs);
+      } catch (error) {}
+      return address;
+    }
+  }
+  return candidates.length > 0 ? candidates[0] : "";
 }
 
 function fetchDocument(address) {
-  return htmlTree(host.fetchText({ url: address, referer: siteBaseUrl + "/", userAgent }).body);
+  return htmlTree(fetchPage(address));
 }
 
 // ---- 帳號登入與 library（1.0.101；capabilities: account, library）----
@@ -804,7 +1151,7 @@ function fetchAuthed(address) {
     userAgent: session.ua || userAgent,
     cookie: session.cookie,
   }).body;
-  if (/Just a moment|challenge-platform|cf-challenge|Attention Required/i.test(body.slice(0, 6000))) {
+  if (/Just a moment|Attention Required|Enable JavaScript and cookies|__cf_chl|cf-browser-verification|challenge-error-text/i.test(body.slice(0, 6000))) {
     throw new Error("MissAV 被 Cloudflare 攔截（Cloudflare 人机验证），請到「我的 › 模組 › MissAV」重新登入驗證");
   }
   // 登入判定唔喺度做：呼叫點解析完內容後用 assertLoggedIn 判斷
@@ -1012,7 +1359,7 @@ function extractItemCode(slug, session) {
     body = "";
   }
   if (body === "") {
-    body = host.fetchText({ url: address, referer: siteBaseUrl + "/", userAgent }).body;
+    body = fetchPage(address);
   }
   const patterns = [
     /\/api\/items\/([a-z0-9]{8})\/save/,
@@ -1555,8 +1902,10 @@ function detailResult(sourceId) {
   if (!slugPattern.test(sourceId)) {
     throw new Error("MissAV 视频 ID 无效");
   }
-  const pageUrl = siteBaseUrl + "/cn/" + sourceId;
-  const document = fetchDocument(pageUrl);
+  const bundle = fetchPageBundle(siteBaseUrl + "/cn/" + sourceId);
+  const document = htmlTree(bundle.body);
+  const pageUrl = bundle.url || siteBaseUrl + "/cn/" + sourceId;
+  rememberStream(sourceId, streamOf(bundle.body), pageUrl);
   const metadata = metadataOf(document);
   const title = firstNonEmpty(heading(document), metadata["og:title"], metadata["twitter:title"]);
   if (title === "") {
@@ -2066,17 +2415,38 @@ module.exports = {
     if (!slugPattern.test(slug) || !task.chapter.id.startsWith(host.chapterId(sourceId, ""))) {
       throw new Error("MissAV 播放分集信息无效，请刷新详情");
     }
-    const pageUrl = siteBaseUrl + "/cn/" + slug;
-    const body = host.fetchText({ url: pageUrl, referer: siteBaseUrl + "/", userAgent }).body;
-    const address = mediaAddress(body);
+    let stream = cachedStream(slug);
+    if (!stream) {
+      stream = pageStream(slug).stream;
+    }
+    const referer = stream.pageUrl || siteBaseUrl + "/cn/" + slug;
+    const address = chooseStream(slug, stream, referer);
     if (address === "") {
       throw new Error("MissAV 页面里未解析到播放地址");
     }
-    return host.prepareWebMedia({
-      url: address,
-      referer: pageUrl,
-      userAgent,
-    }, channel);
+    try {
+      return host.prepareWebMedia({
+        url: address,
+        referer,
+        userAgent,
+      }, channel);
+    } catch (error) {
+      try {
+        host.cacheSet("missav-stream:" + slug, "", 0);
+        host.cacheSet("missav-play:" + slug, "", 0);
+      } catch (cacheError) {}
+      const fresh = pageStream(slug);
+      const freshReferer = fresh.pageUrl || referer;
+      const freshAddress = chooseStream(slug, fresh.stream, freshReferer);
+      if (freshAddress === "") {
+        throw error;
+      }
+      return host.prepareWebMedia({
+        url: freshAddress,
+        referer: freshReferer,
+        userAgent,
+      }, channel);
+    }
   },
 
   // Extended module API (1.0.86).

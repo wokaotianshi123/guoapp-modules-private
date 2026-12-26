@@ -1,0 +1,18 @@
+{
+  "id": "chaoduan",
+  "name": "超短剧",
+  "version": "1.0.0",
+  "description": "超短剧 AI 成人短剧：探索分类（全部/主流剧情/成人向/动漫风格/其他，4 种排序）、30 个标签、搜索、热播榜、详情选集、相关推荐与评论；游客每位访客免费看 2 集，第 3 集起需登录（本站登录仅手机扫码，无账号密码接口，HGhubX 暂无扫码登录）且每集 10 金币，登录新用户送 300 金币。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "chaoduan.net",
+    "*.megafile.media"
+  ],
+  "baseUrl": "https://chaoduan.net",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

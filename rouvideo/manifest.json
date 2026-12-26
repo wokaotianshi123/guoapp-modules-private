@@ -19,7 +19,8 @@
     ".rou.video",
     ".rn252.xyz",
     ".mekz27.xyz",
-    ".qimg55.xyz"
+    ".qimg55.xyz",
+    ".lacz71.xyz"
   ],
   "hosts": [
     "rou.video",
@@ -30,11 +31,13 @@
     "mekz27.xyz",
     "*.mekz27.xyz",
     "qimg55.xyz",
-    "*.qimg55.xyz"
+    "*.qimg55.xyz",
+    "lacz71.xyz",
+    "*.lacz71.xyz"
   ],
   "id": "rouvideo",
   "name": "肉视频",
   "runtime": "js",
   "verifyUrl": "https://rou.video/",
-  "version": "1.0.208"
+  "version": "1.0.209"
 }

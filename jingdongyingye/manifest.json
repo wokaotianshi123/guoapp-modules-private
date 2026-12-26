@@ -1,0 +1,29 @@
+{
+  "id": "jingdongyingye",
+  "name": "精东影业",
+  "version": "1.0.0",
+  "description": "默认展示精东影业最新视频，接入站点 24 个主频道、77 个运行时分类、搜索分页、标签筛选、相关推荐与 HLS 播放；纯 IP 封面经域名图片代理转接。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "kankux.com",
+    "wsrv.nl",
+    "images.weserv.nl",
+    "*.cdn2020.com",
+    "*.xbp261111.top",
+    "*.xbpi2608.top",
+    "jp98jpg3.bar",
+    "*.9989641.xyz",
+    "*.cctv05.com",
+    "*.thzpic.com",
+    "sex8sex811.com",
+    "sex8sex8sex8.com",
+    "*.cdn-xj.cc"
+  ],
+  "baseUrl": "https://kankux.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

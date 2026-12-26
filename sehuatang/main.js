@@ -54,8 +54,7 @@ function isCfChallenge(status, body) {
   return b.indexOf("just a moment") >= 0 ||
     b.indexOf("attention required") >= 0 ||
     b.indexOf("cf-chl") >= 0 ||
-    b.indexOf("cf-turnstile") >= 0 ||
-    b.indexOf("challenge-platform") >= 0;
+    b.indexOf("cf-turnstile") >= 0;
 }
 
 function extractSafeId(body) {

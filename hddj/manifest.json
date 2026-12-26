@@ -1,0 +1,19 @@
+{
+  "id": "hddj",
+  "name": "黄豆短剧",
+  "version": "1.0.0",
+  "description": "黄豆短剧站点源：分类、标签、热度排行榜、搜索、详情分集与播放；已屏蔽会员专区及需要会员解锁的短剧。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "hddj.tv",
+    "*.hddj.tv",
+    "*.cloudfront.net"
+  ],
+  "baseUrl": "https://hddj.tv",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

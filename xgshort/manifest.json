@@ -1,0 +1,18 @@
+{
+  "id": "xgshort",
+  "name": "西瓜短剧",
+  "version": "1.0.0",
+  "description": "西瓜短剧移动站：AI短剧、短剧、电影、电视剧四频道与排序，支持搜索、分集详情、HLS/MP4 播放及评论。",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "hosts": [
+    "m.xgshort.com",
+    "*.656932.com"
+  ],
+  "baseUrl": "https://m.xgshort.com",
+  "browserFetch": true,
+  "capabilities": [
+    "search"
+  ]
+}

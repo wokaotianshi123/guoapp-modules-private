@@ -1,0 +1,43 @@
+{
+  "id": "anime1",
+  "name": "Anime1.cc 動畫線上看",
+  "version": "1.0.0",
+  "description": "Anime1.cc 動畫列表、近期熱門、連載中與依來源分類、全站搜尋、多頁選集與 HLS 播放；整合相同片名為單一影片並支援在播放器內切換多來源視頻流；支援 Bangumi / AniList 並行與暴風資源 / 櫻花動漫 / AGE動漫 / 動漫巴士 / 騰訊動漫 / RokuHentai 多站點兜底封面配對。",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "hosts": [
+    "anime1.cc",
+    "api.bgm.tv",
+    "graphql.anilist.co",
+    "www.yinhuadm.xyz",
+    "www.agedm.io",
+    "dm84.tv",
+    "ac.qq.com",
+    "rokuhentai.com",
+    "bfzyapi.com",
+    "lain.bgm.tv",
+    "*.bgm.tv",
+    "*.anilist.co",
+    "*.j-il.cn",
+    "*.l-il.cn",
+    "*.baidu.com",
+    "*.aqdstatic.com",
+    "*.qpic.cn",
+    "*.acimg.cn",
+    "*.lzv40.com",
+    "*.feifei-play.com",
+    "*.jisuzyv.com",
+    "*.bfvvs.com",
+    "*.xluuss.com",
+    "*.modujx17.com",
+    "bfikuncdn.com",
+    "*.bfikuncdn.com",
+    "*.bfp261211.com"
+  ],
+  "baseUrl": "https://anime1.cc",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

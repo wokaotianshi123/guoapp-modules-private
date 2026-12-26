@@ -308,6 +308,9 @@ function decodeHtml(text) {
       var c = parseInt(h, 16);
       return c > 0 && c <= 0x10ffff ? String.fromCharCode(c) : w;
     })
+    .replace(/&ensp;/gi, "\u2002")
+    .replace(/&emsp;/gi, "\u2003")
+    .replace(/&thinsp;/gi, "\u2009")
     .replace(/&nbsp;/gi, " ")
     .replace(/&amp;/gi, "&")
     .replace(/&lt;/gi, "<")
@@ -486,12 +489,10 @@ for (var _ci = 0; _ci < CATEGORIES.length; _ci++) {
 }
 
 var RANKING_URLS = {
-  "69shuba-newhot": "/novels/newhot_0_0_{page}.htm",
-  "69shuba-allvisit": "/novels/allvisit_0_0_{page}.htm",
+  "69shuba-newhot": "/novels/hot?page={page}",
   "69shuba-monthvisit": "/novels/monthvisit_0_0_{page}.htm",
   "69shuba-weekvisit": "/novels/weekvisit_0_0_{page}.htm",
   "69shuba-allvote": "/novels/allvote_0_0_{page}.htm",
-  "69shuba-lastupdate": "/novels/lastupdate_0_0_{page}.htm",
   "69shuba-full": "/novels/full/0/{page}.htm"
 };
 
@@ -804,9 +805,7 @@ function filters(category) {
       id: "order",
       name: "排序",
       options: [
-        { id: "newhot", name: "人氣熱度" },
-        { id: "allvisit", name: "總點擊" },
-        { id: "lastupdate", name: "最近更新" }
+        { id: "newhot", name: "人氣熱度" }
       ]
     }
   ];
@@ -829,12 +828,10 @@ function catalogPage(page, category, filterPicks) {
     var isFull = f.status === "1";
     if (isFull) {
       path = p === 1 ? "/novels/full/" + catId + ".htm" : "/novels/full/" + catId + "/" + p + ".htm";
-    } else if (order === "allvisit" || order === "lastupdate") {
-      path = "/novels/" + order + "_" + catId + "_0_" + p + ".htm";
     } else if (p === 1) {
       path = "/novels/class/" + catId + ".htm";
     } else {
-      path = "/novels/newhot_" + catId + "_0_" + p + ".htm";
+      path = "/novels/class/" + catId + "/" + p + ".htm";
     }
   }
   var res = fetchHtml(path);

@@ -18,11 +18,13 @@
     "*.1024cdn.sx",
     "*.1025cdn.sx",
     "*.1026cdn.sx",
-    "*.streamsuperpro.com"
+    "*.streamsuperpro.com",
+    "emturbovid.com",
+    "*.emturbovid.com"
   ],
   "id": "7mmtv",
   "name": "7MMTV",
   "runtime": "js",
   "verifyUrl": "https://7mmtv.sx/zh/",
-  "version": "1.0.260"
+  "version": "1.0.261"
 }

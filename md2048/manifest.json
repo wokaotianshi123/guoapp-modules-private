@@ -1,0 +1,31 @@
+{
+  "id": "md2048",
+  "name": "2048核基地",
+  "version": "1.0.0",
+  "description": "2048核基地：最新视频、23 个分类、短剧多集与黑料吃瓜图文帖；播放清单与密钥由插件内联下发，封面走缩略图代理，接口域名可自动发现。",
+  "runtime": "js",
+  "api": 2,
+  "adult": true,
+  "hosts": [
+    "mdaiapi.2346dv1m.work",
+    "*.ymkizv84.work",
+    "*.kaq1q3ms.work",
+    "*.ul9r41sz.work",
+    "gwbe.jw5cqzrc.work",
+    "gwbe.nxebpnlcia.work",
+    "2048ai1.com"
+  ],
+  "baseUrl": "https://mdaiapi.2346dv1m.work",
+  "browserFetch": false,
+  "capabilities": [
+    "search",
+    "coverDecrypt"
+  ],
+  "coverDecrypt": [
+    {
+      "type": "xor",
+      "key": "323032302d7a71332d383838",
+      "limit": 100
+    }
+  ]
+}

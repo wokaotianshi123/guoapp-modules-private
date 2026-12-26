@@ -1,0 +1,20 @@
+{
+  "id": "xiyoulieqi",
+  "name": "稀有猎奇资源",
+  "version": "1.0.0",
+  "description": "稀有猎奇资源 v1.0.4：双域名容错，拦截失效跳转页，补齐媒体域名，尝试剥离 m3u8 开头广告段。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "doudouzy.com",
+    "www.doudouzy.com",
+    "pic.dipiccdn.cc",
+    "v.didibo2.com"
+  ],
+  "baseUrl": "https://doudouzy.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

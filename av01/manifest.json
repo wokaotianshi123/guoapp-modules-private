@@ -1,0 +1,27 @@
+{
+  "id": "av01",
+  "name": "AV01",
+  "version": "1.0.0",
+  "description": "AV01 視頻源（www.av01.tv 跳轉至 www.av01.media）：最新更新、熱門與中文字幕頻道，搜尋、標籤、榜單、女優作者、相關推薦、圖文專欄與 HLS 播放；字幕檔案需站方 Turnstile 驗證，未接入字幕軌；會員為 Passkey 登入，未啟用帳號密碼登入，訪客可直接播放。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "www.av01.media",
+    "files.iw01.xyz",
+    "rental168.streamcdn.net",
+    "*.av01.media",
+    "static.av01.tv",
+    "static2.av01.tv",
+    "*.av01.tv",
+    "static.iw01.xyz",
+    "img1.iw01.xyz",
+    "*.iw01.xyz",
+    "*.streamcdn.net"
+  ],
+  "baseUrl": "https://www.av01.media",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

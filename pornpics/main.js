@@ -129,7 +129,7 @@ function fetchRaw(url, extraHeaders) {
     acceptStatus: [400, 403, 404, 429, 500, 503]
   });
   var body = String((res && res.body) || "");
-  if (body.indexOf("Just a moment") >= 0 || body.indexOf("cf-challenge") >= 0) {
+  if (body.indexOf("Just a moment") >= 0) {
     throw new Error("PornPics CF_CHALLENGE：站點要求 Cloudflare 人机验证，請完成人机验证後重試");
   }
   if (!body) {

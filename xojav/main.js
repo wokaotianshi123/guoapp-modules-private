@@ -93,8 +93,8 @@ function fetchText(url, referer) {
   const body = typeof res.body === "string" ? res.body : "";
   const status = res.status || 0;
   if (res.blocked || status === 403 || status === 503 ||
-      /Just a moment|challenge-platform|cf-challenge|Attention Required/i.test(body.slice(0, 6000))) {
-    throw new Error("XOJAV 被 Cloudflare 攔截（Cloudflare 人机验证），請稍後再試");
+      /Just a moment|Attention Required|Enable JavaScript and cookies|__cf_chl|cf-browser-verification|challenge-error-text/i.test(body.slice(0, 6000))) {
+    throw new Error("XOJAV（xojav.tv）被 Cloudflare 攔截（Cloudflare 人机验证），請稍後再試");
   }
   if (status < 200 || status >= 300) {
     throw new Error("XOJAV 讀取失敗：HTTP " + status);

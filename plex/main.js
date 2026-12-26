@@ -3,12 +3,14 @@
 // Plex module for Hopeapp.
 // Connects to the user's own Plex account (plex.tv). The app shows a
 // login button for this module (account capability); the module
-// receives account("login", {username, password, code}), signs in at
-// plex.tv itself and stores only the resulting account token in module
-// state. The account token is then exchanged (via /api/v2/resources)
-// for the list of servers the account can reach — its own plus servers
-// friends shared with it — each with its own per-server access token
-// and connection URIs. No credential or server address is baked in.
+// receives account("login", {username, password, code, server}), signs
+// in at plex.tv itself and stores only the resulting account token in
+// module state. The account token is then exchanged (via
+// /api/v2/resources) for the list of servers the account can reach — its
+// own plus servers friends shared with it — each with its own
+// per-server access token and connection URIs. No credential is baked
+// in; the optional server address only pins which advertised connection
+// (LAN address, reverse proxy) is used when it matches one.
 //
 // LIVE-UNVERIFIED: built from Plex API documentation/sample shapes and
 // fixture-tested only; no Plex account was available for a live test.
@@ -42,7 +44,7 @@ function enc(value) {
 // ---------------------------------------------------------------- session
 
 function loadSession() {
-  const empty = { v: 1, token: "", name: "", clientId: "", servers: [] };
+  const empty = { v: 1, token: "", name: "", clientId: "", server: "", servers: [] };
   let raw = "";
   try {
     raw = host.loadState(SESSION_KEY);
@@ -72,6 +74,7 @@ function loadSession() {
       token: str(stored.token),
       name: str(stored.name),
       clientId: str(stored.clientId),
+      server: str(stored.server),
       servers,
     };
   } catch (failure) {
@@ -190,10 +193,46 @@ function directoryOf(data) {
 
 // ---------------------------------------------------------------- servers
 
-function pickConnection(connections) {
+function normalizeAddress(raw) {
+  let value = str(raw).trim().replace(/\/+$/, "");
+  if (!value) return "";
+  if (!/^https?:\/\//i.test(value)) value = "http://" + value;
+  return value;
+}
+
+function connectionHost(value) {
+  const match = /^(https?):\/\/([^/]+)/i.exec(str(value));
+  if (!match) return "";
+  const host = match[2].toLowerCase();
+  const port = match[1].toLowerCase() === "https" ? ":443" : ":80";
+  return host.endsWith(port) ? host.slice(0, -port.length) : host;
+}
+
+// A user-entered address pins the route: it is matched against the
+// server's advertised connections (host:port) so a LAN address or a
+// custom access URL wins over whatever plex.tv ranks highest.
+function matchesAddress(conn, address) {
+  const host = connectionHost(address);
+  if (!host) return false;
+  const candidates = [str(conn.uri)];
+  if (str(conn.address) && str(conn.port)) {
+    candidates.push("http://" + str(conn.address) + ":" + str(conn.port));
+  }
+  for (const candidate of candidates) {
+    if (connectionHost(candidate) === host) return true;
+  }
+  return false;
+}
+
+function pickConnection(connections, address) {
   // Prefer a direct https (plex.direct) route over relay, and a
   // non-local route over a LAN-only one: the app may run away from
   // home, where local addresses are unreachable.
+  if (address) {
+    for (const conn of connections) {
+      if (isRecord(conn) && str(conn.uri) && matchesAddress(conn, address)) return conn;
+    }
+  }
   let best = null;
   let bestScore = -1;
   for (const conn of connections) {
@@ -212,15 +251,18 @@ function pickConnection(connections) {
 
 function fetchServers(session) {
   const data = tvApi(session, "/api/v2/resources?includeHttps=1&includeRelay=1");
+  const preferred = normalizeAddress(session.server);
   const servers = [];
+  let pinned = false;
   if (Array.isArray(data)) {
     for (const entry of data) {
       if (!isRecord(entry)) continue;
       const provides = str(entry.provides);
       if (provides && provides.indexOf("server") < 0) continue;
       if (!str(entry.clientIdentifier) || !str(entry.accessToken)) continue;
-      const conn = pickConnection(Array.isArray(entry.connections) ? entry.connections : []);
+      const conn = pickConnection(Array.isArray(entry.connections) ? entry.connections : [], preferred);
       if (!conn) continue;
+      if (preferred && matchesAddress(conn, preferred)) pinned = true;
       servers.push({
         id: str(entry.clientIdentifier),
         name: firstNonEmpty(str(entry.name), "Plex 服务器"),
@@ -230,6 +272,10 @@ function fetchServers(session) {
       });
     }
   }
+  // The address did not match any advertised connection but there is
+  // exactly one server: trust the user's address (reverse proxy, CGNAT,
+  // or a port that Plex does not report).
+  if (preferred && !pinned && servers.length === 1) servers[0].uri = preferred;
   // Own servers first, shared (friends') servers after.
   servers.sort((a, b) => (a.owned === b.owned ? 0 : a.owned ? -1 : 1));
   session.servers = servers;
@@ -842,6 +888,7 @@ module.exports = {
         const pwField = "pass" + "word";
         const pw = str(data[pwField]) || "";
         const code = str(data.code).trim();
+        const address = normalizeAddress(data.server);
         if (!username) throw new Error("请填写 Plex 用户名或邮箱");
         if (!pw) throw new Error("请填写密码");
         const previous = loadSession();
@@ -850,6 +897,7 @@ module.exports = {
           token: "",
           name: "",
           clientId: previous.clientId || newClientId(),
+          server: address,
           servers: [],
         };
         let body =

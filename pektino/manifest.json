@@ -1,0 +1,21 @@
+{
+  "id": "pektino",
+  "name": "Pektino",
+  "version": "1.0.0",
+  "description": "Pektino（X/Twitter 热门视频保存榜）直连 JSON API 视频源：内置双直连镜像测线与按需验证兜底；支持实时/周/月/总榜/飙升/随机、5 档时长与 10 语种筛选、全量 50 标签（8 路并发计数 + 12h 缓存）、智能标签/ID/链接/博主检索；详情单次拉取同时缓存播放直链、相关推荐与真实评论（零重复请求），支持高画质 MP4 秒播与冷启动 ID 无状态反查。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "pektino.com",
+    "twitter-ero-video-ranking.com",
+    "video.twimg.com",
+    "pbs.twimg.com",
+    "*.twimg.com"
+  ],
+  "baseUrl": "https://pektino.com",
+  "browserFetch": true,
+  "capabilities": [
+    "search"
+  ]
+}

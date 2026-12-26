@@ -1,8 +1,8 @@
 {
   "adult": true,
   "aliases": [
-    "missav.live",
-    "www.missav.live"
+    "missav.live", "www.missav.live", "missav.ws", "missav.media", "missav.fans",
+    "missav.rest", "missav.forum", "www.thisav33.com", "www.thisav.pw"
   ],
   "allowEmptyCatalog": true,
   "api": 1,
@@ -10,47 +10,48 @@
     "bridge": false,
     "saveMode": "manual",
     "type": "browser",
-    "url": "https://missav01.com/saved"
+    "url": "https://missav.mrst.cc/saved"
   },
-  "authUrl": "https://missav01.com/saved",
-  "baseUrl": "https://missav01.com",
+  "authUrl": "https://missav.mrst.cc/saved",
+  "baseUrl": "https://missav.mrst.cc",
   "browserFingerprint": true,
   "capabilities": [
-    "search",
-    "suggestions",
-    "recommendations",
-    "cover",
-    "metadata",
-    "catalogState",
-    "account",
-    "library"
+    "search", "suggestions", "recommendations", "cover", "metadata", "catalogState",
+    "account", "library"
   ],
-  "description": "分类视频 · 在线搜索 · 账号收藏同步",
+  "continuousFeed": true,
+  "description": "分类视频 · 在线搜索 · 账号收藏同步 · 官方镜像自动切换",
+  "hostSuffixes": [
+    ".mrst.cc", ".mrst.one", ".missav.fans", ".missav.rest", ".missav.click",
+    ".missav.homes", ".missav.living", ".missav.forum", ".missav.media",
+    ".missav.watch", ".missav.art", ".missav.wtf", ".thisav33.com", ".thisav.pw",
+    ".bar", ".courses", ".study", ".surf", ".team", ".world"
+  ],
   "hosts": [
-    "missav01.com",
-    "www.missav01.com",
-    "missav.live",
-    "www.missav.live",
-    "surrit.com",
-    "*.surrit.com",
-    "wsrv.nl"
+    "missav01.com", "www.missav01.com", "missav.live", "www.missav.live", "missav.ws",
+    "www.missav.ws", "missav.ai", "www.missav.ai", "missav.wtf", "www.missav.wtf",
+    "missav.watch", "www.missav.watch", "surrit.com", "*.surrit.com",
+    "mrstcdn.store", "*.mrstcdn.store", "wsrv.nl", "pics.dmm.co.jp", "*.dmm.co.jp",
+    "missav.mrst.cc", "missav.mrst.one", "missav.click", "missav.study",
+    "missav.bar", "missav.surf", "thisav66.com", "www.thisav66.com",
+    "thisav33.com", "www.thisav33.com", "njavtv01.com", "www.njavtv01.com",
+    "missav.courses", "missav.homes", "missav.rest", "missav.media",
+    "missav.living", "missav.forum", "missav.world", "missav.team",
+    "missav.fans", "www-missav.com", "www.missav.art", "www.thisav.pw", "thisav.pw",
+    "*.missav.mrst.cc", "*.missav.mrst.one", "*.missav.fans", "*.thisav33.com",
+    "*.thisav.pw", "*.missav.click", "*.missav.homes", "*.missav.rest", "*.missav.study",
+    "*.missav.surf", "*.missav.bar", "*.missav.courses", "*.missav.team", "*.missav.world",
+    "*.missav.media", "*.missav.living", "*.missav.forum", "*.missav.watch", "*.missav.art",
+    "*.missav.wtf", "*.missav.ws", "*.missav.ai", "*.missav.live", "*.njavtv01.com"
   ],
   "id": "missav",
   "libraryKinds": [
-    {
-      "id": "favorites",
-      "name": "影片",
-      "style": "cover"
-    },
-    {
-      "id": "actresses",
-      "name": "女優",
-      "style": "avatar"
-    }
+    {"id": "favorites", "name": "影片", "style": "cover"},
+    {"id": "actresses", "name": "女優", "style": "avatar"}
   ],
   "name": "MissAV",
   "noHostRotation": true,
   "runtime": "js",
   "sameCodeVersions": true,
-  "version": "1.0.445"
+  "version": "1.0.447"
 }

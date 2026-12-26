@@ -1,0 +1,36 @@
+{
+  "id": "cg51",
+  "name": "51吃瓜",
+  "version": "1.0.0",
+  "description": "51吃瓜网（51cg1.com）视频源：首页最新更新、24 个分类频道、关键词搜索、标签筛选、详情多段播放（HLS，AES-128 分段交播放器处理），封面对齐站点 AES 解密；图文/活动类帖子自动过滤。",
+  "runtime": "js",
+  "api": 2,
+  "adult": true,
+  "hosts": [
+    "51cg1.com",
+    "pic.ksfwni.cn",
+    "*.ksfwni.cn",
+    "hls.ksfwni.cn",
+    "ts.zhixunkeji.xyz",
+    "*.zhixunkeji.xyz",
+    "mts.hhjd.mobi",
+    "*.hhjd.mobi",
+    "tx-vv.doudou520.online",
+    "*.doudou520.online",
+    "pic.sqbcn.cn"
+  ],
+  "baseUrl": "https://51cg1.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search",
+    "coverDecrypt"
+  ],
+  "coverDecrypt": [
+    {
+      "type": "aes-cbc",
+      "key": "66356439363564663735333336323730",
+      "iv": "39376236303339346162633266626531",
+      "padding": "pkcs7"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "madou-video",
+  "name": "麻豆视频",
+  "version": "1.0.0",
+  "description": "madou.io (MacCMS) 视频源，支持多传媒分类、最新/最热/评分排序、站内搜索、选集及 m3u8 直链播放",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "madou.io",
+    "*.madou.io",
+    "lbjx9.com",
+    "*.lbjx9.com",
+    "t27.cdn2020.com",
+    "*.cdn2020.com"
+  ],
+  "baseUrl": "https://madou.io",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

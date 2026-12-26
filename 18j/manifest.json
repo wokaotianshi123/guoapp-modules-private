@@ -1,0 +1,20 @@
+{
+  "id": "18j",
+  "name": "18j.tv",
+  "version": "1.0.0",
+  "description": "18j.tv 伦理及全站频道 SSR HTML 视频源，支持伦理/国产/短剧/日韩/欧美/另类频道、子分类筛选、排序、搜索与相关推荐",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "18j.tv",
+    "img.cdn202612.com",
+    "m3u8.cdn202612.com",
+    "*.cdn202612.com"
+  ],
+  "baseUrl": "https://18j.tv",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

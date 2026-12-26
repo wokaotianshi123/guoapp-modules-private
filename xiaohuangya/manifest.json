@@ -1,0 +1,20 @@
+{
+  "id": "xiaohuangya",
+  "name": "小黄鸭",
+  "version": "1.0.0",
+  "description": "小黄鸭最新视频、分类浏览与关键词搜索",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "xhytv955.biz",
+    "xiaohuangya824.xyz",
+    "*.xbp261111.top",
+    "*.xbv2608.com"
+  ],
+  "baseUrl": "https://xhytv955.biz",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

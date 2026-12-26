@@ -1,0 +1,17 @@
+{
+  "id": "moduapi",
+  "name": "TV-魔都动漫",
+  "version": "1.0.0",
+  "description": "MacCMS JSON · caiji.moduapi.cc",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "caiji.moduapi.cc"
+  ],
+  "baseUrl": "https://caiji.moduapi.cc",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

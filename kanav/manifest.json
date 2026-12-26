@@ -1,0 +1,19 @@
+{
+  "id": "kanav",
+  "name": "KanAV",
+  "version": "1.0.0",
+  "description": "首页精选、6 个主分类频道（含流出自拍与动漫番剧二级分类，最新/最多观看/本周热榜排序）、搜索、标签、热门榜单、相关推荐与 HLS 播放",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "kanav.ad",
+    "*.11yun.xyz",
+    "*.11yun.space"
+  ],
+  "baseUrl": "https://kanav.ad",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

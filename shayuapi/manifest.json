@@ -1,0 +1,23 @@
+{
+  "id": "shayuapi",
+  "name": "色花资源",
+  "version": "1.0.0",
+  "description": "色花 MacCMS · 约29万条。首页全站最新；港台/韩国伦理置顶；列表缓存；m3u8。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "shayuapi.com",
+    "www.shayuapi.com",
+    "un.shayu260522.top",
+    "2612.sysl2026.com",
+    "2610.sysl2026.com",
+    "2611.sysl2026.com",
+    "2609.sysl2026.com"
+  ],
+  "baseUrl": "https://shayuapi.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

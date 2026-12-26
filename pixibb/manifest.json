@@ -23,6 +23,6 @@
   "name": "PixiBB",
   "runtime": "js",
   "verifyUrl": "https://hub.pixibb.com/",
-  "version": "1.0.206",
+  "version": "1.0.207",
   "image": true
 }

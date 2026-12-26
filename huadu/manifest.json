@@ -32,7 +32,7 @@
   "id": "huadu",
   "name": "花都影视",
   "runtime": "js",
-  "version": "1.0.440",
+  "version": "1.0.441",
   "browserFingerprint": true,
   "sameCodeVersions": true,
   "coverAlign": "right"

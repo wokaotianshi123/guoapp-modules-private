@@ -1,0 +1,18 @@
+{
+  "id": "wanghuang",
+  "name": "网黄B",
+  "version": "1.0.0",
+  "description": "网黄B：24 个指定标签，首页只出这些档，剔除敏感关键词",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "dag29jmgma1g.site",
+    "d3g2ewvpv7xtb3.cloudfront.net"
+  ],
+  "baseUrl": "https://dag29jmgma1g.site",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

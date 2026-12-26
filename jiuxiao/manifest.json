@@ -1,0 +1,21 @@
+{
+  "id": "jiuxiao",
+  "name": "九霄中文网",
+  "version": "1.0.0",
+  "description": "九霄中文网（jiuxiaozw.com）小说站适配，含分类、搜索、目录与正文阅读",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "novel": true,
+  "coverAspect": "portrait",
+  "hosts": [
+    "jiuxiaozw.com",
+    "*.jiuxiaozw.com"
+  ],
+  "capabilities": [
+    "search",
+    "suggestions",
+    "novel"
+  ],
+  "baseUrl": "https://jiuxiaozw.com"
+}

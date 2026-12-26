@@ -1,0 +1,20 @@
+{
+  "id": "57duanju",
+  "name": "57吃瓜网",
+  "version": "1.0.0",
+  "description": "57吃瓜网（57cg9.com）全站频道与全部分类总表：全部、热门、成人AI短剧、今日吃瓜、每日大赛等分类，支持分页、搜索与多集播放",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "57cg9.com",
+    "*.chigua.media",
+    "*.megafile.media",
+    "s.chigua.media"
+  ],
+  "baseUrl": "https://57cg9.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "bl91",
+  "name": "91爆料",
+  "version": "1.0.1",
+  "description": "91爆料（91bl）短剧/爆料站：接入最新列表与 17 个导航频道，支持关键词搜索、详情分段选集、猜你喜欢相关推荐、评论与在线播放（服务端票据换流，分片为标准 HLS）。",
+  "runtime": "js",
+  "api": 2,
+  "adult": true,
+  "hosts": [
+    "d2bfeqd91h6ory.cloudfront.net",
+    "d3hbip72lnw1i8.cloudfront.net",
+    "pic.biacea.cn",
+    "*.biacea.cn",
+    "op.orwebn.cn",
+    "*.orwebn.cn",
+    "as.mkimfs.cn",
+    "*.mkimfs.cn"
+  ],
+  "baseUrl": "https://d2bfeqd91h6ory.cloudfront.net",
+  "browserFetch": false,
+  "capabilities": [
+    "search",
+    "coverDecrypt"
+  ],
+  "coverDecrypt": [
+    {
+      "type": "aes-cbc",
+      "key": "66356439363564663735333336323730",
+      "iv": "39376236303339346162633266626531",
+      "padding": "pkcs7"
+    }
+  ]
+}

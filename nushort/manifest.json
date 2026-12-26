@@ -1,0 +1,20 @@
+{
+  "id": "nushort",
+  "name": "NUShort 短剧",
+  "version": "1.0.0",
+  "description": "BL 短剧影视站，支持真人/AI短剧分类筛选、标签排行榜、多画质选集播放及账号收藏/历史/点赞/评论同步。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "nushort.net",
+    "nushort.cc",
+    "*.nushort.net",
+    "*.nushort.cc"
+  ],
+  "baseUrl": "https://nushort.net",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

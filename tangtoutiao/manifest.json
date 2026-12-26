@@ -1,0 +1,40 @@
+{
+  "id": "tangtoutiao",
+  "name": "汤头条",
+  "version": "1.0.0",
+  "description": "接入汤头条首页分区、24 个主频道与运行时全部分类、搜索、标签、女优目录、相关推荐及多集 HLS 播放。",
+  "runtime": "js",
+  "api": 2,
+  "adult": true,
+  "hosts": [
+    "ttt520.com",
+    "img.eracdn.com",
+    "*.eracdn.com",
+    "aim3u8.vip",
+    "*.aim3u8.vip",
+    "aits1.vip",
+    "*.aits1.vip",
+    "jpxm3u8.com",
+    "*.jpxm3u8.com",
+    "jpts1.top",
+    "*.jpts1.top",
+    "*.qrtuv.com",
+    "tsbfzy.com",
+    "*.tsbfzy.com",
+    "*.senlin2026.com"
+  ],
+  "baseUrl": "https://ttt520.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search",
+    "coverDecrypt"
+  ],
+  "coverDecrypt": [
+    {
+      "type": "aes-cbc",
+      "key": "f8156c827d7157bac470d6b620eb7211",
+      "iv": "ea30d1e7ec9b32f1c3393d2e1cb9e02f",
+      "padding": "pkcs7"
+    }
+  ]
+}

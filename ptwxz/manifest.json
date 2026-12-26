@@ -1,128 +1,98 @@
 {
   "id": "ptwxz",
-  "name": "飄天文學",
-  "version": "1.0.421",
-  "description": "飄天文學（piaotia.com / ptwxz.com）小說模組：十大分類、全本專區、篩選排序、八大排行榜、搜尋與聯想、推薦書流、作者跳轉、書架登入同步與正文閱讀",
+  "name": "飘天文学",
+  "version": "2.0.1",
+  "description": "飘天文学（ptwxz.net）小说模块：九大分类、全本专区、榜单、搜索、书籍详情、目录与正文阅读",
   "runtime": "js",
   "api": 1,
   "adult": false,
   "novel": true,
   "coverAspect": "portrait",
-  "baseUrl": "https://www.piaotia.com",
+  "baseUrl": "https://www.ptwxz.net",
   "aliases": [
     "ptwxz",
-    "piaotia",
-    "ptwxz.com",
-    "piaotia.com",
-    "www.ptwxz.com",
-    "www.piaotia.com"
+    "ptwxz.net",
+    "www.ptwxz.net",
+    "m.ptwxz.net",
+    "sg.ptwxz.net",
+    "tw.ptwxz.net",
+    "hk.ptwxz.net"
   ],
   "hostSuffixes": [
-    ".piaotia.com",
-    ".ptwxz.com"
+    ".ptwxz.net"
   ],
   "hosts": [
-    "www.piaotia.com",
-    "piaotia.com",
-    "www.ptwxz.com",
-    "ptwxz.com",
-    "*.piaotia.com",
-    "*.ptwxz.com"
+    "www.ptwxz.net",
+    "ptwxz.net",
+    "m.ptwxz.net",
+    "*.ptwxz.net"
   ],
+  "browserFingerprint": true,
   "capabilities": [
     "novel",
     "search",
-    "suggestions",
-    "recommendations",
     "rankings",
     "cover",
-    "metadata",
-    "account",
-    "library"
+    "metadata"
   ],
   "rankings": [
     {
-      "id": "ptwxz-toptime",
-      "name": "最新更新榜",
-      "description": "飄天文學最近更新小說排行"
+      "id": "allvisit",
+      "name": "总点击榜",
+      "description": "飘天文学总点击最高小说排行"
     },
     {
-      "id": "ptwxz-allvisit",
-      "name": "總點擊榜",
-      "description": "飄天文學總點擊最高小說排行"
+      "id": "allvote",
+      "name": "总推荐榜",
+      "description": "飘天文学总推荐票最多小说排行"
     },
     {
-      "id": "ptwxz-allvote",
-      "name": "總推薦榜",
-      "description": "飄天文學總推薦票最多小說排行"
+      "id": "goodnum",
+      "name": "总收藏榜",
+      "description": "飘天文学总收藏最多小说排行"
     },
     {
-      "id": "ptwxz-goodnum",
-      "name": "總收藏榜",
-      "description": "飄天文學總收藏最多小說排行"
+      "id": "lastupdate",
+      "name": "最近更新",
+      "description": "飘天文学最近更新小说排行"
     },
     {
-      "id": "ptwxz-monthvisit",
-      "name": "月點擊榜",
-      "description": "飄天文學本月熱門點擊排行"
+      "id": "postdate",
+      "name": "最新入库",
+      "description": "飘天文学最新入库小说排行"
     },
     {
-      "id": "ptwxz-weekvisit",
-      "name": "週點擊榜",
-      "description": "飄天文學本週熱門點擊排行"
-    },
-    {
-      "id": "ptwxz-size",
-      "name": "字數排行榜",
-      "description": "飄天文學總字數排行"
-    },
-    {
-      "id": "ptwxz-postdate",
-      "name": "最新入庫榜",
-      "description": "飄天文學新書入庫排行"
-    }
-  ],
-  "auth": {
-    "type": "form",
-    "label": "帳號登入",
-    "url": "https://www.piaotia.com/login.php",
-    "registerUrl": "https://www.piaotia.com/register.php",
-    "fields": [
-      {
-        "id": "username",
-        "label": "帳號",
-        "type": "text",
-        "required": true
-      },
-      {
-        "id": "password",
-        "label": "密碼",
-        "type": "password",
-        "required": true
-      }
-    ]
-  },
-  "libraryKinds": [
-    {
-      "id": "bookshelf",
-      "name": "書架",
-      "style": "cover"
+      "id": "size",
+      "name": "字数排行",
+      "description": "飘天文学总字数排行"
     }
   ],
   "settings": [
     {
       "id": "baseUrl",
-      "label": "站點域名",
+      "label": "站点域名",
       "type": "select",
-      "default": "https://www.piaotia.com",
+      "default": "https://www.ptwxz.net",
       "options": [
         {
-          "id": "https://www.piaotia.com",
-          "name": "piaotia.com（主站）"
+          "id": "https://www.ptwxz.net",
+          "name": "www.ptwxz.net（主站）"
         },
         {
-          "id": "https://www.ptwxz.com",
-          "name": "ptwxz.com（備用）"
+          "id": "https://m.ptwxz.net",
+          "name": "m.ptwxz.net（手机版）"
+        },
+        {
+          "id": "https://sg.ptwxz.net",
+          "name": "sg.ptwxz.net（新加坡）"
+        },
+        {
+          "id": "https://tw.ptwxz.net",
+          "name": "tw.ptwxz.net（台湾）"
+        },
+        {
+          "id": "https://hk.ptwxz.net",
+          "name": "hk.ptwxz.net（香港）"
         }
       ]
     }

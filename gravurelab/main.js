@@ -53,7 +53,6 @@ function isCfChallenge(status, body) {
     b.indexOf("cf-chl") >= 0 ||
     b.indexOf("cf-turnstile") >= 0 ||
     b.indexOf("cf-browser-verification") >= 0 ||
-    b.indexOf("challenge-platform") >= 0 ||
     b.indexOf("enable javascript and cookies") >= 0;
 }
 

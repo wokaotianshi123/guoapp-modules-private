@@ -1,0 +1,26 @@
+{
+  "id": "101movies",
+  "name": "101Movies",
+  "version": "1.0.0",
+  "description": "101Movies 影视与剧集点播源（多线路优选、实测探活与内嵌广告切片剔除）",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "hosts": [
+    "101movies.pages.dev",
+    "101movies.cc",
+    "101movies-backup.pages.dev",
+    "*.bfvvs.com",
+    "*.maowushi.com",
+    "*.ppqrrs.com",
+    "image.tmdb.org",
+    "*.ymuuy.com",
+    "bfikuncdn.com",
+    "*.kkzycdn.com"
+  ],
+  "baseUrl": "https://101movies.pages.dev",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

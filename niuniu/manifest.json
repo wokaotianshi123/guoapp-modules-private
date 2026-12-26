@@ -1,0 +1,39 @@
+{
+  "id": "niuniu",
+  "name": "牛牛视频",
+  "version": "1.2.1",
+  "description": "电影 · 剧集 · 综艺 · 动漫 · 短剧 · 直播 · 热舞 · 传媒 · 吃瓜 · 福利 · 午夜 · AI短剧 · 滴滴 · 嗒嗒 · 在线搜索 · 多线路",
+  "runtime": "js",
+  "api": 2,
+  "adult": true,
+  "hosts": [
+    "nn.123xiangshang.com",
+    "82.156.24.206",
+    "91.110.167.179",
+    "91.110.167.178",
+    "116.211.150.40",
+    "192.144.141.22",
+    "*.qgfhbtzekrm.cc",
+    "*.ufdewsvvv.com",
+    "*.brbhwohan.com"
+  ],
+  "capabilities": [
+    "search",
+    "cover",
+    "coverDecrypt"
+  ],
+  "aliases": [
+    "niuniu",
+    "nnsp"
+  ],
+  "baseUrl": "https://nn.123xiangshang.com:35620",
+  "allowEmptyCatalog": true,
+  "noHostRotation": true,
+  "skipVipPrompt": true,
+  "dynamicHosts": {
+    "mode": "script",
+    "max": 8,
+    "httpsOnly": false,
+    "includeSubdomains": false
+  }
+}

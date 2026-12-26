@@ -1,0 +1,20 @@
+{
+  "id": "badnews",
+  "name": "bad.news",
+  "version": "1.0.0",
+  "description": "bad.news 全站分类：短视频（热门/最新/得分/精选）、长视频、动漫及 3D/同人/Cosplay 子分类、新闻帖子、标签、榜单、搜索、详情、相关推荐与 HLS/MP4 播放。日本 AV 板块当前被 Cloudflare 验证拦截，未接入。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "bad.news",
+    "*.twimg.com",
+    "*.hersav.me",
+    "*.lvv2.com"
+  ],
+  "baseUrl": "https://bad.news",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

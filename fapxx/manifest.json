@@ -1,0 +1,18 @@
+{
+  "id": "fapxx",
+  "name": "FAPXX",
+  "version": "1.0.0",
+  "description": "fapxx.net：日本 X（Twitter）创作者自拍短片聚合站，频道含新着与人气排序，标签页收录站内全部标签与创作者（抓取时动态读取）。视频为 X 直链 mp4。",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "fapxx.net",
+    "video.twimg.com"
+  ],
+  "baseUrl": "https://fapxx.net",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

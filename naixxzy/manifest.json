@@ -1,0 +1,17 @@
+{
+  "id": "naixxzy",
+  "name": "AV-奶香香",
+  "version": "1.0.0",
+  "description": "MacCMS JSON · naixxzy.com",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "naixxzy.com"
+  ],
+  "baseUrl": "https://naixxzy.com",
+  "browserFetch": false,
+  "capabilities": [
+    "search"
+  ]
+}

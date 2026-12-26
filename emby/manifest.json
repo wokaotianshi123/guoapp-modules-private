@@ -12,7 +12,7 @@
     "metadata",
     "library"
   ],
-  "description": "连接你的 Emby / Jellyfin 服务器（在本应用的模块页登录后使用）",
+  "description": "连接你的 Emby / Jellyfin 服务器（在模块页登录时填写目标地址与账号）",
   "download": false,
   "hosts": [
     "*"
@@ -32,28 +32,29 @@
   ],
   "name": "Emby/Jellyfin",
   "runtime": "js",
-  "version": "1.0.287",
+  "version": "1.0.288",
   "auth": {
     "type": "form",
     "fields": [
       {
+        "hint": "http://192.168.1.10:8096 或 https://jellyfin.example.com",
         "id": "server",
         "label": "服务器地址",
-        "type": "text",
         "required": true,
-        "hint": "http://192.168.1.10:8096"
+        "type": "url"
       },
       {
         "id": "username",
         "label": "用户名",
-        "type": "text",
-        "required": true
+        "required": true,
+        "type": "text"
       },
       {
+        "hint": "没有密码可留空",
         "id": "password",
         "label": "密码（如有）",
-        "type": "password",
-        "hint": "没有密码可留空"
+        "required": false,
+        "type": "password"
       }
     ]
   }

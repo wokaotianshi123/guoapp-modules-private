@@ -696,6 +696,9 @@ function decodeObfuscated(input) {
 function decodeEntities(text) {
   return String(text || "")
     .replace(/&nbsp;/g, " ")
+    .replace(/&ensp;/gi, "\u2002")
+    .replace(/&emsp;/gi, "\u2003")
+    .replace(/&thinsp;/gi, "\u2009")
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")

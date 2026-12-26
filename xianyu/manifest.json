@@ -1,0 +1,17 @@
+{
+  "id": "xianyu",
+  "name": "咸鱼影视",
+  "version": "1.0.0",
+  "description": "咸鱼影视（jxw888.cn）影视站适配，含分类、搜索与播放解析",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "hosts": [
+    "www.jxw888.cn",
+    "*.jxw888.cn"
+  ],
+  "capabilities": [
+    "search"
+  ],
+  "baseUrl": "https://www.jxw888.cn"
+}
