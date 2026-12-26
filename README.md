@@ -2,7 +2,20 @@
 
 guoapp 站源模块的合集仓库，一个仓库发布多个模块。
 
+<<<<<<< HEAD
 ## 目录结构
+=======
+| 模块 | 名称 | 内容 | 播放方式 |
+| --- | --- | --- | --- |
+| `jise` | 基色短剧 | 真人剧、AI 剧、账号登录、自动签到、金币解锁 | 直接取流 |
+| `languo` | 蓝果短剧 | 男同短剧、AI 剧、男同 GV、自动找最新域名 | 直接取流 |
+| `javboys` | JavBoys | 日本 / 韩国 / 欧美男同影片 | gayporntube 嵌入页取 mp4 |
+| `gaypornhot` | GayPornHot | 欧美男同影片与片商合集 | gayporntube 嵌入页取 mp4 |
+| `netfuck` | Netfuck | 日本 JAV 男同影片，十余万条目 | gayporntube 嵌入页取 mp4 |
+| `horlover` | 4horLover | 日本男同影片合集 | 浏览器验证广告短链后取 MixDrop 直链 |
+| `fullboys` | FullBoys | 亚洲男同影片，63 个标签分类 | 取 jwplayer 页里的 R2 直链 |
+| `porngay` | PornGay | 欧美男同影片，115 个分类与关键词搜索 | 详情页取 720p mp4 直链 |
+>>>>>>> 3975f8dcf690661ef55db1cf5353f35736514f96
 
 每个模块占用根目录下的一个子目录，目录名与模块标识相同：
 
