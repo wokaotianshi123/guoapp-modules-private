@@ -1,0 +1,37 @@
+{
+  "id": "guodong",
+  "name": "果洞短剧",
+  "version": "0.5.1",
+  "description": "耽美短剧 · AI 漫剧 · 自动建号 · 账号登录 · 双镜像站自动择优 · App 内解密播放（修复音频）",
+  "runtime": "js",
+  "api": 1,
+  "adult": true,
+  "hosts": [
+    "jellyhollow.com",
+    "www.jellyhollow.com",
+    "*.jellyhollow.com",
+    "jellyhollow.cn",
+    "www.jellyhollow.cn",
+    "*.jellyhollow.cn",
+    "*.aliyuncs.com",
+    "*.cloakaigc.com"
+  ],
+  "capabilities": [
+    "search",
+    "account"
+  ],
+  "aliases": [
+    "jellyhollow.com",
+    "www.jellyhollow.com",
+    "jellyhollow.cn",
+    "www.jellyhollow.cn"
+  ],
+  "hostSuffixes": [
+    ".jellyhollow.com",
+    "jellyhollow.com",
+    ".jellyhollow.cn",
+    "jellyhollow.cn"
+  ],
+  "baseUrl": "https://jellyhollow.com",
+  "allowEmptyCatalog": true
+}

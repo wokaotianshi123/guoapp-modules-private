@@ -1,0 +1,33 @@
+{
+  "id": "xinpianchang",
+  "name": "新片场",
+  "version": "1.1.7",
+  "description": "新片场编辑精选、动态分类、搜索、官方详情接口、多清晰度播放与微信扫码登录（修复 403，使用 Windows Chrome 浏览器请求头）",
+  "runtime": "js",
+  "api": 1,
+  "adult": false,
+  "hosts": [
+    "www.xinpianchang.com",
+    "xinpianchang.com",
+    "passport.xinpianchang.com",
+    "mod-api.xinpianchang.com",
+    "*.xinpianchang.com",
+    "*.xpccdn.com",
+    "xpc-bj.cn-bj.ufileos.com"
+  ],
+  "aliases": [
+    "www.xinpianchang.com",
+    "xinpianchang.com",
+    "passport.xinpianchang.com",
+    "mod-api.xinpianchang.com"
+  ],
+  "hostSuffixes": [
+    ".xinpianchang.com"
+  ],
+  "browserFingerprint": false,
+  "capabilities": [
+    "search",
+    "account"
+  ],
+  "allowEmptyCatalog": false
+}

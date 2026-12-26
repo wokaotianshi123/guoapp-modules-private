@@ -3,8 +3,17 @@ const siteName = "JavBoys";
 const embedReferer = "https://www.gayporntube.net/";
 const embedPagePrefix = "https://www.gayporntube.net/embed/";
 const embedScheme = "javboys-embed://";
-const slugPattern = /^[A-Za-z0-9._~%-]{1,300}$/;
+// slug 允许百分号编码，也允许原始 Unicode——host.parseUrl 可能把假名/汉字解码回原样，
+// 只认 ASCII 会把这类视频整条过滤掉。
+const slugPattern = /^(?:[A-Za-z0-9._~%-]|[\u00a0-\uffff]){1,300}$/;
+// 拼 URL 前把 slug 统一回百分号编码：已是编码形式（含 %xx）的原样保留，原始假名/汉字重新编码。
+function encodeSlugSegment(value) {
+  return /%[0-9a-fA-F]{2}/.test(value) ? value : encodeURIComponent(value);
+}
 const declaredHosts = [
+  "my3cloud.com",
+  "www.my3cloud.com",
+  "*.my3cloud.com",
   "javboys.tv",
   "www.javboys.tv",
   "gayporntube.net",
@@ -39,6 +48,14 @@ const declaredHosts = [
   "*.cdn-centaurus.com",
   "portfoliodigital.cyou",
   "*.portfoliodigital.cyou",
+  "streamtape.com",
+  "*.streamtape.com",
+  "tapecontent.net",
+  "*.tapecontent.net",
+  "lulustream.com",
+  "*.lulustream.com",
+  "tnmr.org",
+  "*.tnmr.org",
 ];
 const categoriesList = [
   { id: "", name: "最新" },
@@ -155,7 +172,7 @@ function categoryPath(category) {
   if (!slugPattern.test(category)) {
     return "";
   }
-  return "/category/" + category + "/";
+  return "/category/" + encodeSlugSegment(category) + "/";
 }
 
 function pagePath(path, page) {
@@ -275,7 +292,7 @@ function postAddress(node) {
   if (/\/(category|tag|page)\//.test(path) || path === "/") {
     return null;
   }
-  const slug = path.replace(/^\/+/, "").replace(/\/+$/, "");
+  const slug = encodeSlugSegment(path.replace(/^\/+/, "").replace(/\/+$/, ""));
   if (!slugPattern.test(slug)) {
     return null;
   }
@@ -419,7 +436,11 @@ function isMediaAddress(address) {
   if (!/^https?:\/\//.test(lower)) {
     return false;
   }
-  return /\.(mp4|m3u8|webm|mpd)(?=[/?#]|$)/.test(lower) || /\/get_file\//.test(lower);
+  return (
+    /\.(mp4|m3u8|webm|mpd)(?=[/?#]|$)/.test(lower) ||
+    /\/get_file\//.test(lower) ||
+    /\/get_video(?=[?#]|$)/.test(lower)
+  );
 }
 
 function declaredHost(address) {
@@ -487,7 +508,7 @@ function mediaIn(body) {
   return "";
 }
 
-function configMedia(body, base) {
+function configMedia(body, base, trustHost) {
   const text = normalizeText(body);
   const linksMatch = /\blinks\s*=\s*\{([^}]*)\}/i.exec(text);
   const sourceMatch = /\bfile\s*:\s*((?:links\.[\w$]+\s*(?:\|\|\s*links\.[\w$]+\s*)*))/i.exec(text);
@@ -508,25 +529,27 @@ function configMedia(body, base) {
       continue;
     }
     const address = absoluteUrl(raw, base);
-    if (address !== "" && isMediaAddress(address) && declaredHost(address)) {
+    if (address !== "" && isMediaAddress(address) && (trustHost || declaredHost(address))) {
       return address;
     }
   }
   return "";
 }
 
-function keyedMedia(body, base) {
+function keyedMedia(body, base, trustHost) {
   const text = normalizeText(body);
-  const configured = configMedia(text, base);
+  const configured = configMedia(text, base, trustHost);
   if (configured !== "") {
     return configured;
   }
   const patterns = [
     /video_url\s*:\s*['"]([^'"]+)['"]/i,
     /["']file["']\s*:\s*["']([^"']+)["']/i,
-    /sources\s*:\s*\[\s*\{[^}]*["'](?:file|src)["']\s*:\s*["']([^"']+)["']/i,
+    /sources\s*:\s*\[\s*\{[^}]*["']?(?:file|src)["']?\s*:\s*["']([^"']+)["']/i,
+    /["']?hls["']?\s*:\s*["']([^"']+)["']/i,
     /https?:\/\/[^\s"'\\<>()]*\.m3u8[^\s"'\\<>()]*/i,
-    /https?:\/\/[^\s"'\\<>()]*\.mp4[^\s"'\\<>()]*/i,
+    /https?:\/\/[^\s"'\\<>()]*\.mp4[^\s"'\\<>()]*[?#][^\s"'\\<>()]*/i,
+    /https?:\/\/[^\s"'\\<>()]*\.mp4(?=[^\s"'\\<>().]|$)/i,
   ];
   for (const pattern of patterns) {
     const match = pattern.exec(text);
@@ -535,7 +558,10 @@ function keyedMedia(body, base) {
     }
     const raw = match.length > 1 && match[1] ? match[1] : match[0];
     const address = absoluteMedia(raw);
-    if (address !== "" && isMediaAddress(address) && declaredHost(address)) {
+    if (/test-videos\.co\.uk/i.test(address)) {
+      continue;
+    }
+    if (address !== "" && isMediaAddress(address) && (trustHost || declaredHost(address))) {
       return address;
     }
   }
@@ -579,7 +605,7 @@ function playerIn(body) {
   return match ? match[0].replace(/[\\.,;]+$/, "") : "";
 }
 
-const doodHosts = ["playmogo.com", "dood.to", "dood.watch", "doodstream.com", "dood.so", "ds2play.com"];
+const doodHosts = ["playmogo.com", "dood.to", "dood.watch", "doodstream.com", "dood.so", "ds2play.com", "my3cloud.com"];
 
 function isPlayerContainer(node) {
   const tokens = classTokens(node);
@@ -588,30 +614,34 @@ function isPlayerContainer(node) {
 
 function playerLabel(address) {
   const name = hostNameOf(address);
-  if (/gayporntube\./i.test(name)) {
-    return "嵌入";
+  if (/streamtape\./i.test(name)) {
+    return "StreamTape";
   }
-  if (/playmogo|dood|ds2play|1069jp|hgcloud|luluvdo/i.test(name)) {
+  if (/1069jp|lulustream/i.test(name)) {
+    return "LuluStream";
+  }
+  if (/playmogo|dood|ds2play|hgcloud|luluvdo|my3cloud/i.test(name)) {
     return "DOOD";
   }
-  if (/1069\.website|byse/i.test(name)) {
+  if (/1069\.website|jgvcdn|byse/i.test(name)) {
     return "BYSE";
   }
-  if (/hypeboy|voe\./i.test(name)) {
+  if (/hypeboy|voe|loritrainingstate|cloudwindow/i.test(name)) {
     return "VOE";
+  }
+  if (/gayporntube\./i.test(name)) {
+    return "嵌入";
   }
   return name;
 }
 
+// 按在当前网络环境下实际能播的概率排序：StreamTape 直链 mp4 最稳；VOE 的 HLS 走普通请求即可取到；
+// LuluStream 的嵌入页校验 TLS 指纹，部分环境会 403；BYSE 对代理/VPN 出口直接限制播放。
+const playerOrder = ["StreamTape", "VOE", "LuluStream", "DOOD", "嵌入", "BYSE"];
+
 function playerRank(address) {
-  const label = playerLabel(address);
-  if (label === "DOOD") {
-    return 0;
-  }
-  if (label === "嵌入") {
-    return 1;
-  }
-  return 2;
+  const index = playerOrder.indexOf(playerLabel(address));
+  return index < 0 ? playerOrder.length : index;
 }
 
 function playerEntries(body) {
@@ -664,7 +694,7 @@ function fetchPlayerPage(address, referer) {
     headers,
     followRedirects: true,
     anyStatus: true,
-    timeoutMs: 20000,
+    timeoutMs: 40000, // VOE 嵌入页从部分地区出口要 20s 以上才返回
     limit: 4 << 20,
   });
   const finalUrl = address;
@@ -721,68 +751,294 @@ function redirectTarget(body, base) {
   return replaced ? absoluteUrl(replaced[1], base) : "";
 }
 
-function packedMedia(body) {
-  const packed = /eval\(function\(p,a,c,k,e,d\)\{[\s\S]*?\}\('([\s\S]*?)',([0-9]+),([0-9]+),'([\s\S]*?)'\.split\('\|'\)/;
-  const match = packed.exec(String(body));
-  if (!match) {
-    return "";
-  }
-  const base = parseInt(match[2], 10) || 62;
-  const count = parseInt(match[3], 10) || 0;
-  const words = match[4].split("|");
-  const token = (value) => {
-    let text = "";
-    let number = value;
-    while (true) {
-      const digit = number % base;
-      text = (digit > 35 ? String.fromCharCode(digit + 29) : digit.toString(36)) + text;
-      number = Math.floor(number / base);
-      if (number <= 0) {
-        break;
+const packedPattern = /eval\(function\(p,a,c,k,e,d\)\{[\s\S]*?\}\('([\s\S]*?)',([0-9]+),([0-9]+),'([\s\S]*?)'\.split\('\|'\)/g;
+
+function unpackedScripts(body) {
+  const sources = [];
+  const text = String(body);
+  packedPattern.lastIndex = 0;
+  let match;
+  while ((match = packedPattern.exec(text)) !== null) {
+    const radix = parseInt(match[2], 10) || 62;
+    const count = parseInt(match[3], 10) || 0;
+    const words = match[4].split("|");
+    const token = (value) => {
+      let name = "";
+      let number = value;
+      while (true) {
+        const digit = number % radix;
+        name = (digit > 35 ? String.fromCharCode(digit + 29) : digit.toString(36)) + name;
+        number = Math.floor(number / radix);
+        if (number <= 0) {
+          break;
+        }
+      }
+      return name;
+    };
+    let source = match[1];
+    for (let index = count - 1; index >= 0; index--) {
+      if (words[index]) {
+        const replacement = words[index];
+        source = source.replace(new RegExp("\\b" + token(index) + "\\b", "g"), () => replacement);
       }
     }
-    return text;
-  };
-  let source = match[1];
-  for (let index = count - 1; index >= 0; index--) {
-    if (words[index]) {
-      const replacement = words[index];
-      source = source.replace(new RegExp("\\b" + token(index) + "\\b", "g"), () => replacement);
+    sources.push(source);
+  }
+  return sources;
+}
+
+function packedMedia(body) {
+  for (const source of unpackedScripts(body)) {
+    const media = keyedMedia(source, "", false);
+    if (media !== "") {
+      return media;
     }
   }
-  return keyedMedia(source);
+  return "";
 }
 
 function packedPlayerMedia(body, base) {
-  const packed = /eval\(function\(p,a,c,k,e,d\)\{[\s\S]*?\}\('([\s\S]*?)',([0-9]+),([0-9]+),'([\s\S]*?)'\.split\('\|'\)/;
-  const match = packed.exec(String(body));
-  if (!match) {
+  for (const source of unpackedScripts(body)) {
+    const media = keyedMedia(source, base, true);
+    if (media !== "") {
+      return media;
+    }
+  }
+  return "";
+}
+
+function evaluateLinkExpression(expression) {
+  const tokens = [];
+  const pattern = /'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"|(\()|(\))|(\+)|\.(\w+)\(\s*(-?\d+)\s*(?:,\s*(-?\d+)\s*)?\)/g;
+  let match;
+  while ((match = pattern.exec(expression)) !== null) {
+    if (match[1] !== undefined || match[2] !== undefined) {
+      const literal = match[1] !== undefined ? match[1] : match[2];
+      tokens.push({ kind: "text", value: literal.replace(/\\(["'\\])/g, "$1") });
+    } else if (match[3] !== undefined) {
+      tokens.push({ kind: "(" });
+    } else if (match[4] !== undefined) {
+      tokens.push({ kind: ")" });
+    } else if (match[5] !== undefined) {
+      tokens.push({ kind: "+" });
+    } else {
+      tokens.push({ kind: "cut", name: match[6], start: parseInt(match[7], 10), end: match[8] === undefined ? NaN : parseInt(match[8], 10) });
+    }
+  }
+  let index = 0;
+  let literals = 0;
+  const applyCut = (value, cut) => {
+    const length = Array.from(value).length;
+    const end = Number.isNaN(cut.end) ? undefined : cut.end;
+    if (cut.name === "slice") {
+      return value.slice(cut.start, end);
+    }
+    if (cut.name === "substring" || cut.name === "substr") {
+      const start = Math.max(0, Math.min(cut.start, length));
+      if (end === undefined) {
+        return value.substring(start);
+      }
+      return value.substring(start, Math.max(start, Math.min(end, length)));
+    }
+    return value;
+  };
+  const parseTerm = () => {
+    let value = "";
+    const token = tokens[index];
+    if (!token) {
+      return "";
+    }
+    if (token.kind === "text") {
+      index += 1;
+      value = token.value;
+      literals += 1;
+    } else if (token.kind === "(") {
+      index += 1;
+      value = parseExpression();
+      if (tokens[index] && tokens[index].kind === ")") {
+        index += 1;
+      }
+    } else {
+      return "";
+    }
+    while (tokens[index] && tokens[index].kind === "cut") {
+      value = applyCut(value, tokens[index]);
+      index += 1;
+    }
+    return value;
+  };
+  const parseExpression = () => {
+    let value = parseTerm();
+    while (tokens[index] && tokens[index].kind === "+") {
+      index += 1;
+      value += parseTerm();
+    }
+    return value;
+  };
+  const result = parseExpression();
+  return literals > 0 ? result : "";
+}
+
+const base64Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+function base64Bytes(text) {
+  const cleanText = String(text).replace(/[^A-Za-z0-9+/]/g, "");
+  const bytes = [];
+  let buffer = 0;
+  let bits = 0;
+  for (let index = 0; index < cleanText.length; index += 1) {
+    buffer = (buffer << 6) | base64Alphabet.indexOf(cleanText.charAt(index));
+    bits += 6;
+    if (bits >= 8) {
+      bits -= 8;
+      bytes.push((buffer >> bits) & 0xff);
+    }
+  }
+  return bytes;
+}
+
+function utf8Text(bytes) {
+  let text = "";
+  for (let index = 0; index < bytes.length; ) {
+    const first = bytes[index];
+    let code = first;
+    let length = 1;
+    if (first >= 0xf0 && first <= 0xf7) {
+      code = first & 0x07;
+      length = 4;
+    } else if (first >= 0xe0 && first <= 0xef) {
+      code = first & 0x0f;
+      length = 3;
+    } else if (first >= 0xc0 && first <= 0xdf) {
+      code = first & 0x1f;
+      length = 2;
+    }
+    for (let offset = 1; offset < length && index + offset < bytes.length; offset += 1) {
+      code = (code << 6) | (bytes[index + offset] & 0x3f);
+    }
+    index += length;
+    text += code > 0xffff ? String.fromCharCode(0xd800 + ((code - 0x10000) >> 10), 0xdc00 + ((code - 0x10000) & 0x3ff)) : String.fromCharCode(code);
+  }
+  return text;
+}
+
+// VOE 嵌入页：播放地址藏在 <script type="application/json">["…"]</script> 里，
+// 解码顺序与站点 loader 一致：ROT13 → 分隔符替换 → base64 → 每字节减 3 → 反转 → base64 → JSON。
+function voeConfig(body) {
+  const text = normalizeText(body);
+  const blob = /<script[^>]*type=["']application\/json["'][^>]*>\s*(\[[\s\S]*?\])\s*<\/script>/i.exec(text);
+  if (!blob) {
+    return null;
+  }
+  let cipher = "";
+  try {
+    const parsed = JSON.parse(blob[1]);
+    if (Array.isArray(parsed) && typeof parsed[0] === "string") {
+      cipher = parsed[0];
+    }
+  } catch (error) {
+    return null;
+  }
+  if (cipher.length < 40) {
+    return null;
+  }
+  const rotated = cipher.replace(/[A-Za-z]/g, (letter) => {
+    const base = letter <= "Z" ? 65 : 97;
+    return String.fromCharCode((letter.charCodeAt(0) - base + 13) % 26 + base);
+  });
+  let flat = rotated;
+  for (const separator of ["@$", "^^", "~@", "%?", "*~", "!!", "#&"]) {
+    flat = flat.split(separator).join("_");
+  }
+  flat = flat.split("_").join("");
+  const shifted = base64Bytes(flat).map((value) => value - 3);
+  if (shifted.some((value) => value < 0 || value > 0xff)) {
+    return null;
+  }
+  const reversed = shifted.reverse().map((value) => String.fromCharCode(value)).join("");
+  try {
+    const config = JSON.parse(utf8Text(base64Bytes(reversed)));
+    return config && typeof config === "object" ? config : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+function voeMedia(body, address) {
+  const config = voeConfig(body);
+  if (!config) {
     return "";
   }
-  const radix = parseInt(match[2], 10) || 62;
-  const count = parseInt(match[3], 10) || 0;
-  const words = match[4].split("|");
-  const token = (value) => {
-    let text = "";
-    let number = value;
-    while (true) {
-      const digit = number % radix;
-      text = (digit > 35 ? String.fromCharCode(digit + 29) : digit.toString(36)) + text;
-      number = Math.floor(number / radix);
-      if (number <= 0) {
-        break;
-      }
-    }
-    return text;
-  };
-  let source = match[1];
-  for (let index = count - 1; index >= 0; index--) {
-    if (words[index]) {
-      const replacement = words[index];
-      source = source.replace(new RegExp("\\b" + token(index) + "\\b", "g"), () => replacement);
+  const candidates = [];
+  if (typeof config.source === "string") {
+    candidates.push(config.source);
+  }
+  if (typeof config.file === "string") {
+    candidates.push(config.file);
+  }
+  if (typeof config.direct_access_url === "string" && config.direct_access_allowed === true) {
+    candidates.push(config.direct_access_url);
+  }
+  if (Array.isArray(config.fallback)) {
+    for (const item of config.fallback) {
+      candidates.push(typeof item === "string" ? item : item && item.file);
     }
   }
-  return configMedia(source, base) || keyedMedia(source, base);
+  for (const candidate of candidates) {
+    const media = absoluteMedia(candidate || "");
+    if (media !== "" && isMediaAddress(media)) {
+      return media;
+    }
+  }
+  return "";
+}
+
+function voeReferer(body, address) {
+  const text = normalizeText(body);
+  const roots = [/var\s+cdn_root\s*=\s*["']([^"']+)["']/i, /<meta[^>]*content=["']([^"']*\/e\/[^"']*)["'][^>]*>/i];
+  for (const pattern of roots) {
+    const match = pattern.exec(text);
+    const origin = match ? originOf(absoluteMedia(match[1]) || "") : "";
+    if (origin !== "") {
+      return origin + "/";
+    }
+  }
+  return originOf(address) ? originOf(address) + "/" : address;
+}
+
+function streamtapeMedia(body, address) {
+  const text = normalizeText(body);
+  if (!/streamtape\./i.test(text)) {
+    return "";
+  }
+  let link = "";
+  const assigned = /getElementById\(\s*["']robotlink["']\s*\)\s*\.innerHTML\s*=\s*([^;]+);/i.exec(text);
+  if (assigned) {
+    link = evaluateLinkExpression(assigned[1]);
+  }
+  if (link === "") {
+    const staticLink = /id=["']robotlink["'][^>]*>([^<]+)</i.exec(text);
+    link = staticLink ? clean(staticLink[1]) : "";
+  }
+  if (link === "") {
+    return "";
+  }
+  link = link.trim();
+  if (/^\/+(?:www\.)?streamtape\.com\//i.test(link)) {
+    link = "https://" + link.replace(/^\/+/, "");
+  } else if (/^\/\//.test(link)) {
+    link = "https:" + link;
+  } else if (link.charAt(0) === "/") {
+    link = "https://streamtape.com" + link;
+  }
+  if (!/^https?:\/\/(?:[\w-]+\.)*streamtape\.com\/get_video\?/i.test(link)) {
+    return "";
+  }
+  if (!/[?&]stream=/.test(link)) {
+    link += (link.indexOf("?") < 0 ? "?" : "&") + "stream=1";
+  }
+  const origin = originOf(address);
+  return origin !== "" && /streamtape\./i.test(origin) ? link : "";
 }
 
 function resolvePlayer(address, referer, depth) {
@@ -809,13 +1065,23 @@ function resolvePlayer(address, referer, depth) {
     if (media !== "") {
       return { media, referer: address, reason: "" };
     }
+    if (/captcha-player|turnstile|g-recaptcha/i.test(body)) {
+      return { media: "", referer: "", reason: name + " 要求人机验证（当前网络出口被 DoodStream 限制），换一条线路" };
+    }
     if (pass) {
       return { media: "", referer: "", reason: name + " 的 pass_md5 没有取到直链" };
     }
   }
-  const media = keyedMedia(body, address) || packedPlayerMedia(body, address) || packedMedia(body) || mediaIn(body);
+  const voe = voeMedia(body, address);
+  if (voe !== "") {
+    return { media: voe, referer: voeReferer(body, address), reason: "" };
+  }
+  const media = streamtapeMedia(body, address) || keyedMedia(body, address) || packedPlayerMedia(body, address) || packedMedia(body) || mediaIn(body);
   if (media !== "") {
     return { media, referer: address, reason: "" };
+  }
+  if (/vpn access is not allowed|VPN 连接/i.test(body)) {
+    return { media: "", referer: "", reason: name + " 限制代理/VPN 出口播放（发布者设置），换一条线路" };
   }
   if (/not allowed to watch/i.test(body)) {
     return { media: "", referer: "", reason: name + " 拒绝了这个请求（嵌入白名单），换一条线路" };
@@ -852,13 +1118,118 @@ function metaContent(body, property) {
   return other ? clean(other[1]) : "";
 }
 
+// 详情页字段（演员 / 片商 / 简介 / 时长）：javboys、gaypornhot、netfuck 共用同一套 WordPress 主题，
+// 下面 mainDetailNode / detailMetaEntries / detailDescription / detailDuration / detailPage 在三个模块里必须逐字一致，
+// 改一处就三处同步；站点 DOM 对照和变更步骤见仓库 docs/detail-fields.md。
+// 正文区：javboys 是 .single-detail（演员/片商在 .post-info 的 span.meta，简介在 .description-content，没有时长）；
+// gaypornhot/netfuck 是 aside.video-info-box（演员/片商在 .video-info-taxonomy 的 p 行，简介在 .video-info-description，
+// 时长在 .video-info-meta）。演员链接是 /tag/（或 /model/），片商链接是 /category/（或 /studio/、/series/）。
+// 页面下方"相关影片"的卡片也带 .video-categories/.video-tags/.time-desc，从全页取会把第一部相关影片的
+// 片商/演员/时长当成当前影片的（gaypornhot 0.1.6 与 netfuck 0.1.5 就是这么错的），所以字段一律限定在正文区里取。
+function mainDetailNode(doc) {
+  return first(doc, (node) => hasClass(node, "single-detail")) || first(doc, (node) => hasClass(node, "video-info-box"));
+}
+
+function detailMetaEntries(node) {
+  // javboys：.post-info 下每个 span.meta 是一行 "포르노 스타 ： <a>演员</a>" / "크리에이터 ： <a>片商</a>"。
+  // gaypornhot/netfuck：.video-info-taxonomy 下每个 p 是一行 "Stars:" / "Pornstars:" / "Studio:" / "Category:"。
+  const actors = [];
+  const makers = [];
+  if (!node) {
+    return { actors, makers };
+  }
+  const postInfo = first(node, (child) => hasClass(child, "post-info"));
+  const taxonomy = postInfo ? null : first(node, (child) => hasClass(child, "video-info-taxonomy"));
+  let rows = [];
+  if (postInfo) {
+    rows = collect(postInfo, (child) => hasClass(child, "meta") && !hasClass(child, "meta-info"), 8);
+  } else if (taxonomy) {
+    rows = collect(taxonomy, (child) => child.tag === "p", 8);
+  }
+  for (const row of rows) {
+    const labelNode = first(row, (child) => hasClass(child, "meta-info") || child.tag === "strong");
+    const label = labelNode ? clean(nodeText(labelNode)) : "";
+    const anchorTarget = /star|actor|model|演员|포르노/i.test(label) ? actors : makers;
+    for (const anchor of collect(row, (child) => child.tag === "a", 12)) {
+      const name = clean(nodeText(anchor));
+      if (name === "" || Array.from(name).length > 40) {
+        continue;
+      }
+      // 链接路径优先：/tag/、/model/ 是演员；/category/、/studio/、/series/ 是片商。
+      // 链接看不出来时按标签文字兜底，站点换语言只影响标签，不影响链接。
+      const href = attribute(anchor, "href");
+      let target;
+      if (/\/(tag|model)\//i.test(href)) {
+        target = actors;
+      } else if (/\/(category|studio|series)\//i.test(href)) {
+        target = makers;
+      } else {
+        target = anchorTarget;
+      }
+      if (target.indexOf(name) < 0) {
+        target.push(name);
+      }
+    }
+  }
+  // 兜底：正文区没有可识别的行时按链接路径区分。
+  if (actors.length === 0 && makers.length === 0) {
+    for (const anchor of collect(node, (child) => child.tag === "a" && /\/(tag|category|studio|series|model)\//i.test(attribute(child, "href")), 24)) {
+      const name = clean(nodeText(anchor));
+      if (name === "" || Array.from(name).length > 40) {
+        continue;
+      }
+      const target = /\/(tag|model)\//i.test(attribute(anchor, "href")) ? actors : makers;
+      if (target.indexOf(name) < 0) {
+        target.push(name);
+      }
+    }
+  }
+  return { actors, makers };
+}
+
+function detailDescription(node) {
+  if (!node) {
+    return "";
+  }
+  const content = first(node, (child) => hasClass(child, "description-content") || hasClass(child, "video-info-description"));
+  const paragraphs = [];
+  if (content) {
+    for (const paragraph of collect(content, (child) => child.tag === "p" || child.tag === "li", 40)) {
+      const text = clean(nodeText(paragraph));
+      if (text !== "" && !/^(show\s*more|더보기)\s*[:：]?$/i.test(text) && paragraphs.indexOf(text) < 0) {
+        paragraphs.push(text);
+      }
+    }
+  }
+  if (paragraphs.length === 0 && content) {
+    // 简介没有分段（或站点用 <br> 分行）时退回整块文本，去掉 "Show more" / "더보기 ：" 前缀。
+    const text = clean(nodeText(content)).replace(/^(show\s*more|더보기)\s*[:：]\s*/i, "");
+    if (text !== "") {
+      paragraphs.push(text);
+    }
+  }
+  return truncate(paragraphs.join("\n"), 1500);
+}
+
+function detailDuration(node) {
+  // gaypornhot/netfuck 的正文区里 .video-info-meta 是 "Duration: HD 32:18"；javboys 没有这一块，返回空，保留列表页时长。
+  const meta = node ? first(node, (child) => hasClass(child, "video-info-meta")) : null;
+  return meta ? durationText(clean(nodeText(meta))) : "";
+}
+
 function detailPage(slug) {
-  const address = site + "/" + slug + "/";
+  const address = site + "/" + encodeSlugSegment(slug) + "/";
   const response = host.fetchText({ url: address, referer: site + "/" });
   const body = response.body;
   const doc = documentOf(body);
-  const headings = collect(doc, (node) => node.tag === "h1", 2);
-  let title = headings.length > 0 ? clean(nodeText(headings[0])) : "";
+  const main = mainDetailNode(doc);
+  const scope = main || doc;
+  const mainTitle = first(scope, (node) => node.tag === "h1");
+  let title = mainTitle ? clean(nodeText(mainTitle)) : "";
+  if (title === "") {
+    const headings = collect(doc, (node) => node.tag === "h1", 2);
+    title = headings.length > 0 ? clean(nodeText(headings[0])) : "";
+  }
   if (title === "") {
     title = metaContent(body, "og:title").replace(/\s*[|｜]\s*[^|｜]*$/, "").trim();
   }
@@ -873,38 +1244,26 @@ function detailPage(slug) {
       cover = "";
     }
   }
-  const categories = [];
-  const categoryBlock = first(doc, (node) => hasClass(node, "video-categories"));
-  if (categoryBlock) {
-    for (const anchor of collect(categoryBlock, (node) => node.tag === "a", 10)) {
-      const name = clean(nodeText(anchor));
-      if (name !== "" && categories.indexOf(name) < 0) {
-        categories.push(name);
-      }
-    }
+  if (cover === "" && main) {
+    cover = cardCover(main);
   }
-  const tags = [];
-  const tagBlock = first(doc, (node) => hasClass(node, "video-tags"));
-  if (tagBlock) {
-    for (const anchor of collect(tagBlock, (node) => node.tag === "a", 16)) {
-      const name = clean(nodeText(anchor));
-      if (name !== "" && tags.indexOf(name) < 0) {
-        tags.push(name);
-      }
-    }
-  }
-  let duration = "";
-  const durationNodes = collect(doc, (node) => hasAnyClass(node, ["time-desc", "video-info-meta", "info-meta", "duration"]), 8);
-  for (const node of durationNodes) {
-    const text = durationText(clean(nodeText(node)));
-    if (text !== "") {
-      duration = text;
-      break;
-    }
-  }
-  const intro = categories.length > 0 || tags.length > 0
-    ? "分类：" + categories.join(" / ") + (tags.length > 0 ? "。演员：" + tags.join("、") : "")
+  const meta = detailMetaEntries(main);
+  const actors = meta.actors.slice(0, 12);
+  const categories = meta.makers.slice(0, 6);
+  const duration = detailDuration(main);
+  const description = detailDescription(main);
+  const intro = categories.length > 0 || actors.length > 0
+    ? "片商：" + categories.join(" / ") + (actors.length > 0 ? "。演员：" + actors.join("、") : "")
     : "";
+  const tags = categories.concat(actors).filter((entry, index, all) => all.indexOf(entry) === index).slice(0, 12);
+  const descParts = [];
+  if (intro !== "") {
+    descParts.push(intro);
+  }
+  if (description !== "") {
+    descParts.push(description);
+  }
+  const desc = descParts.join("\n");
   return {
     body,
     drama: {
@@ -913,13 +1272,13 @@ function detailPage(slug) {
       sourceId: slug,
       title: truncate(title, 512),
       name: truncate(title, 512),
-      desc: intro,
+      desc: truncate(desc, 1600),
       intro,
       cover,
       coverUrl: cover,
       channelName: siteName,
       categoryName: categories.length > 0 ? categories[0] : "",
-      tags: categories.concat(tags).filter((entry, index, all) => all.indexOf(entry) === index).slice(0, 12),
+      tags,
       remark: duration,
       duration,
       sourceUrl: address,
@@ -1022,7 +1381,7 @@ module.exports = {
         source: host.source,
         title: "线路 " + (chapters.length + 1) + " · " + playerLabel(address),
         currentEpisode: chapters.length + 1,
-        pageUrl: site + "/" + slug + "/",
+        pageUrl: site + "/" + encodeSlugSegment(slug) + "/",
         referer: site + "/",
         videoUrl: embedScheme + address,
       });
@@ -1033,7 +1392,7 @@ module.exports = {
         source: host.source,
         title: truncate(page.drama.title, 128),
         currentEpisode: 1,
-        pageUrl: site + "/" + slug + "/",
+        pageUrl: site + "/" + encodeSlugSegment(slug) + "/",
         referer: site + "/",
         videoUrl: "",
       });
