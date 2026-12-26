@@ -1,10 +1,7 @@
-# guoapp 模块合集
+# 小果影视站源合集（私有）
 
-guoapp 站源模块的合集仓库，一个仓库发布多个模块。
+小果影视（guoapp）站源模块的私有合集，支持接口第 1、2 版（`api` 为 1 或 2）。每个子目录是一个模块，包含 `manifest.json`、`main.js` 和 `README.md`。
 
-<<<<<<< HEAD
-## 目录结构
-=======
 | 模块 | 名称 | 内容 | 播放方式 |
 | --- | --- | --- | --- |
 | `jise` | 基色短剧 | 真人剧、AI 剧、账号登录、自动签到、金币解锁 | 直接取流 |
@@ -14,48 +11,25 @@ guoapp 站源模块的合集仓库，一个仓库发布多个模块。
 | `netfuck` | Netfuck | 日本 JAV 男同影片，十余万条目 | gayporntube 嵌入页取 mp4 |
 | `horlover` | 4horLover | 日本男同影片合集 | 浏览器验证广告短链后取 MixDrop 直链 |
 | `fullboys` | FullBoys | 亚洲男同影片，63 个标签分类 | 取 jwplayer 页里的 R2 直链 |
-| `porngay` | PornGay | 欧美男同影片，115 个分类与关键词搜索 | 详情页取 720p mp4 直链 |
->>>>>>> 3975f8dcf690661ef55db1cf5353f35736514f96
 
-每个模块占用根目录下的一个子目录，目录名与模块标识相同：
+## 安装
 
-```
-<id>/
-  manifest.json
-  main.js
-```
+应用内「模块」页支持从 zip 安装：把模块目录打成一个 zip（`manifest.json` 与 `main.js` 放在根目录），从文件或地址安装。也可以直接把目录放到数据目录的 `modules/<标识>/` 下。
 
-索引仓库 [zhao-zg/index](https://github.com/zhao-zg/index) 取本仓库最新 Release 的文件：根目录没有 `manifest.json` 与 `main.js` 时，会扫描第一层子目录逐个上架，因此新增模块只需增加一个目录。
+`dist/` 里是打包好的 zip，只作本地产物，不入库。
 
-## 发版
+## 发布
 
-标签形如 `v1.0.0`，须在 GitHub 上创建 Release。索引取最新 Release，模块目录内 `manifest.json` 的 `version` 用于商店展示，不要求与标签一致。
+`.github/workflows/release.yml` 负责自动发布：`main` 上有模块改动就打包并建 Release，每个模块一条，标签为 `<标识>-v<版本>`，附件为 `<标识>-<版本>.zip`（`manifest.json`、`main.js`、`README.md` 在根目录）。
 
-## 维护记录
+- 改完模块递增该模块 `manifest.json` 的 `version` 再推，就有新 Release；版本没变则跳过，不会覆盖已发布的包。
+- 重发同一版本：手动运行该工作流，勾选 `force`；只想发某几个模块，填 `only`（空格分隔）。
+- 本地打包走同一套校验和打包逻辑：`python .github/scripts/modules_release.py plan`，产物在 `dist/`。
+- 安装包地址：`https://github.com/jqk4388/guoapp-modules-private/releases/download/<标识>-v<版本>/<标识>-<版本>.zip`，私有仓库下载需要登录。
 
-已移除无法工作的模块：
+## 约定
 
-- `mangacopy`：拷贝漫画官方 API 全部失效（`code210`），所有镜像均无数据。
-- `ruyi`：`cj.rycjapi.com` 停止解析、`ryplay*.com` 全部 NXDOMAIN。
-- `tvlive`：默认播放列表取自 `raw.githubusercontent.com`，清单未声明且国内不可达；自訂列表同样会被清单拦下。
-- `duanju57`：播放域名 `s.chigua.media` 无法解析，媒体请求返回 403。
-- `duanjujui`：唯一播放 CDN `lzv34.com` 的所有分集直链均返回 404。
-- `nunuyy`：全部播放线路返回 000 或 502，无可用媒体。
-- `wenku8`：站点首页公告正式关闭。
-
-按要求移除的模块：`dreamshorts`（DS短劇）。
-
-已按站点迁移修正域名的模块：`komikindo`（komikindo.blog）、`idj-ffv1`（www.882nnn.com）、`yeshe`（huazhouren.net）。被墙、需 Cloudflare 人机验证、需登录（emby/plex/webdav）的模块保留。
-
-已并入商店新版实现的模块：`yeguo`（2.0.0，api 2，带 `coverDecrypt`）、`heitao`（1.0.1）、`taiquan`（1.0.0）。
-
-原 `guoapp-modules` 组织的单仓已全部退役，本站源合集是唯一来源；`duanju-one` 因 `duanju.one` 解析到 `0.0.0.0`（域名下线）不再收录。
-
-## 来源
-
-- 站源整合包（Hopeapp 133 个站源）中的模块，文本统一为 UTF-8；超长行按字符串拼接或对象换行展开，语义不变。
-- 原 zhao-zg 自有模块：`jinying`、`mdzy`、`mg`、`uku`、`zy360`，以及由 4kvm 仓库迁移来的 `fourkvm`。
-
-内置站源 `hongguo`、`zhibo` 不在本仓库，构建安装包时分别从各自仓库根目录获取。
-
-> AI生成
+- 模块标识（`manifest.json` 的 `id`）必须与目录同名，发布后不能改：剧集和分集的 ID 会写进用户的追剧、记录和下载。
+- 需要 TLS 指纹的站点在清单里开 `browserFingerprint`，并用 `aliases`（精确域名）、`hostSuffixes`（子域名）声明要走的域名；媒体也在这些域名上时，请求同样走 Chrome 指纹通道。
+- 播放地址藏在广告短链（Cloudflare 挑战）后面的站源，把分集 `videoUrl` 写成 `browser://<短链地址>`，应用会用隐藏浏览器走完验证，再把落地地址塞回 `pageUrl`。
+- 各模块的 `resolveMedia` 每次播放重新解析，不缓存带时效签名的直链。

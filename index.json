@@ -452,71 +452,33 @@
       }
     },
     {
-      "id": "gagaoolala",
-      "name": "GagaOOLala",
-      "version": "0.1.8",
-      "description": "LGBTQ+ 正版串流：竖屏微剧 · 免费 · 电影 · 短片 · BL · 男同 · 女同 · 酷儿，支持账号登录、Cookie 持久会话、VIP 角标、DRM 授权、多语字幕与分辨率切换、多季剧集与影片原名显示",
-      "api": 1,
-      "adult": true,
-      "repo": "wokaotianshi123/guoapp-modules-private",
-<<<<<<< HEAD
-      "tag": "gayfusion-v0.2.3",
-=======
-      "tag": "gagaoolala-v0.1.8",
-      "path": "gagaoolala",
-      "sha256": {
-        "manifest.json": "9cb3824b10b6ec171d91d57dc692c9c8856e10b8be304b70b7ed2e0094254a05",
-        "main.js": "ca056f03e3ec0e277002bcfc9232e939d85cb427575374f6f076da08df8c67e4"
-      }
-    },
-    {
       "id": "gayfusion",
       "name": "GayFusion",
-      "version": "0.2.5",
-      "description": "五个男同影片站点的分站浏览：点一个标签只加载一个站点",
+      "version": "0.2.3",
+      "description": "六个男同影片站点的分站浏览：点一个标签只加载一个站点",
       "api": 1,
       "adult": true,
       "repo": "wokaotianshi123/guoapp-modules-private",
-      "tag": "gayfusion-v0.2.5",
->>>>>>> 3975f8dcf690661ef55db1cf5353f35736514f96
+      "tag": "gayfusion-v0.2.3",
       "path": "gayfusion",
       "sha256": {
-        "manifest.json": "91cd5cc2fa3defb08545e34e7a07cfbb35e7a53f8a5ea678dbfc38e7febfa677",
-        "main.js": "c86eda24c3bda5f6e508f4b427fe4896f3a619c5a83bcc80ee71ddbb66e5a8a4"
+        "manifest.json": "8858619da3e0e1761057b91a980aed534d2598d763ad2c6cae39078b94ff93b8",
+        "main.js": "f8e575e9405c9e0efe0640b536ad1402924a6bf4f3c1f3e1603d0a34eeefd3f6"
       }
     },
     {
       "id": "gaypornhot",
       "name": "GayPornHot",
-      "version": "0.1.7",
+      "version": "0.1.5",
       "description": "欧美男同影片与片商合集，170+ 分类、排行榜与搜索",
       "api": 1,
       "adult": true,
       "repo": "wokaotianshi123/guoapp-modules-private",
-<<<<<<< HEAD
       "tag": "gaypornhot-v0.1.5",
-=======
-      "tag": "gaypornhot-v0.1.7",
->>>>>>> 3975f8dcf690661ef55db1cf5353f35736514f96
       "path": "gaypornhot",
       "sha256": {
-        "manifest.json": "ad306891f7634615e6fd0bc049f8a35bf9da2a463c1558ace2b7e89c48438611",
-        "main.js": "83121376a0b2738e5aa5692a2e897156ef95d558ea870796794f26d273cfd818"
-      }
-    },
-    {
-      "id": "guodong",
-      "name": "果洞短剧",
-      "version": "0.5.1",
-      "description": "耽美短剧 · AI 漫剧 · 自动建号 · 账号登录 · 双镜像站自动择优 · App 内解密播放（修复音频）",
-      "api": 1,
-      "adult": true,
-      "repo": "wokaotianshi123/guoapp-modules-private",
-      "tag": "guodong-v0.5.1",
-      "path": "guodong",
-      "sha256": {
-        "manifest.json": "844caf1c9f7be8864d45c757592e0d187c65329351824813fa67b900bb5979e8",
-        "main.js": "8bca4b37372aadcbd432b8b4af45d5115612d819efac8af3d366ad993baa144c"
+        "manifest.json": "7c2b71f0c433b404a3d1a7b846b05416ea051814f57975d4be39a51377bdbfc6",
+        "main.js": "b755e2383fcf9d5cef2a959b8364d1413b4817135dc6b40bb5991e406e418ecd"
       }
     },
     {
@@ -737,7 +699,6 @@
       "api": 1,
       "adult": true,
       "repo": "wokaotianshi123/guoapp-modules-private",
-<<<<<<< HEAD
       "tag": "hqporner-v1.0.253",
       "path": "hqporner",
       "sha256": {
@@ -769,9 +730,6 @@
       "adult": true,
       "repo": "wokaotianshi123/guoapp-modules-private",
       "tag": "huangdou-v1.0.317",
-=======
-      "tag": "huangdou-v0.1.3",
->>>>>>> 3975f8dcf690661ef55db1cf5353f35736514f96
       "path": "huangdou",
       "sha256": {
         "manifest.json": "653b986e9c201b585d381e8bf39d689252875201ed740f7ebcf419750a932ec4",
@@ -991,20 +949,16 @@
     {
       "id": "javboys",
       "name": "JavBoys",
-      "version": "0.1.9",
+      "version": "0.1.5",
       "description": "日本 · 韩国 · 欧美男同影片，按分类浏览与搜索",
       "api": 1,
       "adult": true,
       "repo": "wokaotianshi123/guoapp-modules-private",
-<<<<<<< HEAD
       "tag": "javboys-v0.1.5",
-=======
-      "tag": "javboys-v0.1.9",
->>>>>>> 3975f8dcf690661ef55db1cf5353f35736514f96
       "path": "javboys",
       "sha256": {
-        "manifest.json": "f024f419de1a4dd74cce4c33d181a02c9adee9aad967a60376cf3d3663866e83",
-        "main.js": "2bd00d59039c6ace6eeb929893becfe5bfb0cf04ecabd1058acce217b1e6ce2f"
+        "manifest.json": "9569acd9c92d3b09f68f9f5ff9a80c13c39501479cb696da6aed4d97d9d267b4",
+        "main.js": "212b1e21dbac82d6dc66d63991120d09070fade46ab021ea3f627f99cee3a2d1"
       }
     },
     {
@@ -1040,20 +994,16 @@
     {
       "id": "jise",
       "name": "基色短剧",
-      "version": "1.3.2",
+      "version": "1.3.1",
       "description": "真人剧 · AI 剧 · 账号登录 · 自动签到 · 金币解锁",
       "api": 1,
       "adult": true,
       "repo": "wokaotianshi123/guoapp-modules-private",
-<<<<<<< HEAD
       "tag": "jise-v1.3.1",
-=======
-      "tag": "jise-v1.3.2",
->>>>>>> 3975f8dcf690661ef55db1cf5353f35736514f96
       "path": "jise",
       "sha256": {
-        "manifest.json": "902afd7dcba25e9ee203762ab98727c76473bf9453c58c53a2d442d107f42a9b",
-        "main.js": "4a5523945c67d2bb881a4f1f870f9055209df3982a0fcdf832482388d59de52c"
+        "manifest.json": "5a196040842cbda2cc59599ada0081de90bd5830c6c5f90d3b1ed6db5155302e",
+        "main.js": "6f4ec688de9c89c6b093c58206b2f1017b07787e7271bf9a8656c1d1ec7c6df6"
       }
     },
     {
@@ -1134,20 +1084,16 @@
     {
       "id": "languo",
       "name": "蓝果短剧",
-      "version": "1.2.1",
+      "version": "1.2.0",
       "description": "男同短剧 · AI 剧 · 男同 GV · 自动找最新域名",
       "api": 1,
       "adult": true,
       "repo": "wokaotianshi123/guoapp-modules-private",
-<<<<<<< HEAD
       "tag": "languo-v1.2.0",
-=======
-      "tag": "languo-v1.2.1",
->>>>>>> 3975f8dcf690661ef55db1cf5353f35736514f96
       "path": "languo",
       "sha256": {
-        "manifest.json": "2598bd09aaa02f54dbf2937a96ff90f735adb96b23b8e31ab07c15f1e6c62d34",
-        "main.js": "91d3db7b62980801a310dbbac9aeab5977c468ef93b5e97113e485741ca28397"
+        "manifest.json": "7eec7a4a83a526a396c93683f6971ff097c66a9a0de4cc0d107c94ad0392ed1b",
+        "main.js": "0dbe4c7a94eda8db043516d6dc469caef13ef0d3baf62032214259876771a09c"
       }
     },
     {
@@ -1378,35 +1324,16 @@
     {
       "id": "netfuck",
       "name": "Netfuck",
-      "version": "0.1.10",
-      "description": "日本 JAV 男同影片：按首页栏目组织最新视频、新片、老片、TOP20 排行与厂牌，支持搜索",
+      "version": "0.1.4",
+      "description": "日本 JAV 男同影片，含片商与系列分类，支持搜索",
       "api": 1,
       "adult": true,
       "repo": "wokaotianshi123/guoapp-modules-private",
-<<<<<<< HEAD
       "tag": "netfuck-v0.1.4",
-=======
-      "tag": "netfuck-v0.1.10",
->>>>>>> 3975f8dcf690661ef55db1cf5353f35736514f96
       "path": "netfuck",
       "sha256": {
-        "manifest.json": "3034fdcdb2a50d3fa55b1cfea3524f3f5def021d82f91cf435461c0787a1589f",
-        "main.js": "a34f4507c72d1e0fc877b2cc4a5cb170175d9fdffbc04104e149269d9599ef7e"
-      }
-    },
-    {
-      "id": "porngay",
-      "name": "PornGay + GayPorn",
-      "version": "0.2.2",
-      "description": "欧美男同影片，合并 porngay.com 与 gayporn.com，分类/标签与关键词搜索，直接取 mp4 / HLS",
-      "api": 1,
-      "adult": true,
-      "repo": "wokaotianshi123/guoapp-modules-private",
-      "tag": "porngay-v0.2.2",
-      "path": "porngay",
-      "sha256": {
-        "manifest.json": "719fc9158c5e718ba4c79e44199a9f945092de5255562aab67757687302bf482",
-        "main.js": "5c26a47c164bd223a996fe82c4e54a3ad9edbdaff9e2eda1d078dc9093374dd6"
+        "manifest.json": "e0539006a49ab6f5e9dfc05414f0ba7f7b9cd1538e97ec0d6975847829ffeafb",
+        "main.js": "c5074b0568ca5444c686fc62ed032857b8edb910fe72b9a9dff3bedbc8c11291"
       }
     },
     {
@@ -1827,21 +1754,6 @@
       "sha256": {
         "manifest.json": "5f7e086d28bb45d2307c20707841726d8a6ad057b9e9d23e851f055ddfb4fe23",
         "main.js": "2f56aab3b1d89f729465cd98f847cab8bfa27c1e0fff560b529d1e5a1b9737c4"
-      }
-    },
-    {
-      "id": "xinpianchang",
-      "name": "新片场",
-      "version": "1.1.7",
-      "description": "新片场编辑精选、动态分类、搜索、官方详情接口、多清晰度播放与微信扫码登录（修复 403，使用 Windows Chrome 浏览器请求头）",
-      "api": 1,
-      "adult": false,
-      "repo": "wokaotianshi123/guoapp-modules-private",
-      "tag": "xinpianchang-v1.1.7",
-      "path": "xinpianchang",
-      "sha256": {
-        "manifest.json": "46e100fab4b94e4dec8b6ea068c3bdfb5eda78aa9354bf73e9ca29cb1889ce42",
-        "main.js": "b769156fb9fd1ee1a190cf262e8f0d102b03f2d25532f428797a0d34784b4642"
       }
     }
   ]
